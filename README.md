@@ -8,7 +8,7 @@ The full design is described in the design guide ("Mémo – System Design and B
 
 | Folder | Contents |
 | --- | --- |
-| `src/assets/` | `Assessment_Instructions_v1.txt` (the LLM instruction file, bundled into the app) and the sample assessment |
+| `src/assets/` | `Memo_Assessment_Instructions.txt` (the LLM instruction file, bundled into the app) and the sample assessment |
 | `src/parser/` | Finds the assessment in pasted text, splits it, and parses it with the parser for its `FORMAT` version |
 | `src/questionTypes/` | One folder per question type (MCQ, True/False, Match, Fill in the blanks, Name the following), plus `contract.ts` and `registry.ts` |
 | `src/engine/` | Answer normalisation, shuffling and scoring |

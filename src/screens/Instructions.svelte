@@ -1,20 +1,16 @@
 <script lang="ts">
   import TopBar from '../components/TopBar.svelte';
   import Icon from '../components/Icon.svelte';
-  import instructions from '../assets/Assessment_Instructions_v1.txt?raw';
+  import instructions from '../assets/Memo_Assessment_Instructions.txt?raw';
   import { toast } from '../lib/app.svelte';
+  import { copyText, shareTextFile } from '../lib/clipboard';
   import { t } from '../i18n/en';
 
   // The instruction file is bundled into the app, so it is always available offline.
-  const FILE_NAME = 'Assessment_Instructions_v1.txt';
+  const FILE_NAME = 'Memo_Assessment_Instructions.txt';
 
   async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      toast(t.common.copied);
-    } catch {
-      toast(t.instructions.shareFailed);
-    }
+    toast((await copyText(text)) ? t.common.copied : t.instructions.copyFailed);
   }
 
   function download() {
@@ -30,18 +26,10 @@
   }
 
   async function share() {
-    const file = new File([instructions], FILE_NAME, { type: 'text/plain' });
-    try {
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: FILE_NAME });
-      } else if (navigator.share) {
-        await navigator.share({ title: FILE_NAME, text: instructions });
-      } else {
-        toast(t.instructions.shareFailed);
-      }
-    } catch (e) {
-      if ((e as DOMException)?.name !== 'AbortError') toast(t.instructions.shareFailed);
-    }
+    const result = await shareTextFile(FILE_NAME, instructions);
+    if (result !== 'unavailable') return;
+    // No share sheet in this browser: copy instead, so the student can paste.
+    toast((await copyText(instructions)) ? t.instructions.sharedByCopy : t.instructions.copyFailed, undefined, undefined, 7000);
   }
 </script>
 
@@ -71,7 +59,7 @@
   </section>
 
   <details class="preview">
-    <summary>{t.instructions.preview}</summary>
+    <summary class="btn"><Icon name="eye" size={20} />{t.instructions.preview}<span class="chev"><Icon name="next" size={18} /></span></summary>
     <pre>{instructions}</pre>
   </details>
 </div>
@@ -129,14 +117,23 @@
     margin-top: 18px;
   }
   .preview summary {
-    cursor: pointer;
-    font-weight: 600;
-    min-height: 44px;
+    width: 100%;
+    list-style: none;
+  }
+  .preview summary::-webkit-details-marker {
+    display: none;
+  }
+  .chev {
     display: flex;
-    align-items: center;
+    margin-left: auto;
+    transition: transform 200ms var(--ease);
+  }
+  .preview[open] .chev {
+    transform: rotate(90deg);
   }
   pre {
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 0.78rem;
     background: var(--surface);
     border: 1px solid var(--border);

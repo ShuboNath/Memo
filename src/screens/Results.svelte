@@ -86,7 +86,7 @@
         <div class="num"><strong>{Math.round($shownScore)}</strong><span>/ {score.total}</span></div>
       </div>
       <h2>{message}</h2>
-      <p class="muted">{t.results.score(score.correct, score.total)} · {Math.round(pct * 100)}%</p>
+      <p class="muted">{t.results.score(score.correct, score.total)} ({Math.round(pct * 100)}%)</p>
       <div class="counts">
         <span class="c ok"><Icon name="check" size={16} stroke={3} />{score.correct}</span>
         <span class="c bad"><Icon name="cross" size={16} stroke={3} />{score.wrong}</span>

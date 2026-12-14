@@ -205,7 +205,8 @@
           <ProgressRing value={ring(item)} colour={item.answered === null && item.lastScore ? 'var(--correct)' : 'var(--accent)'} />
           <div class="grow">
             <strong>{item.assessment.label}</strong>
-            <span class="muted small">{t.home.questions(item.assessment.questionCount)} · {meta(item)}</span>
+            <span class="muted small">{t.home.questions(item.assessment.questionCount)}</span>
+            <span class="muted small">{meta(item)}</span>
           </div>
         </a>
         <button class="icon-btn" aria-label="{t.common.more}: {item.assessment.label}" onclick={() => itemMenu(item)}><Icon name="more" /></button>

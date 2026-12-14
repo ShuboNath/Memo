@@ -34,7 +34,7 @@ export const t = {
     emptyHint: 'Get the instructions, ask your AI to make an assessment, then import it here.',
     emptySearch: 'Nothing matches your search.',
     questions: (n: number) => `${n} question${n === 1 ? '' : 's'}`,
-    inProgress: (a: number, n: number) => `In progress · ${a}/${n} answered`,
+    inProgress: (a: number, n: number) => `In progress: ${a}/${n} answered`,
     lastScore: (c: number, n: number) => `Last score ${c}/${n}`,
     notStarted: 'Not started',
     moveTo: 'Move to folder',
@@ -96,7 +96,8 @@ export const t = {
     prompt: 'Using the attached instructions, create an assessment on the attached chapter.',
     copyPrompt: 'Copy message',
     preview: 'Show the instruction file',
-    shareFailed: 'Sharing is not available here. Use Copy or Download instead.'
+    copyFailed: 'This browser blocks copying. Use Download, or open Mémo in Chrome or Safari and try again.',
+    sharedByCopy: 'Sharing isn’t available in this browser, so the instructions were copied instead. Paste them into your AI app.'
   },
   outline: {
     start: 'Start',
@@ -109,11 +110,11 @@ export const t = {
     remaining: 'Remaining',
     flagged: 'Flagged',
     flaggedOnly: 'Flagged only',
-    sectionLine: (n: number, label: string, q: number) => `Section ${n} · ${label} · ${q} question${q === 1 ? '' : 's'}`,
+    sectionLine: (n: number, label: string, q: number) => `Section ${n}: ${label}, ${q} question${q === 1 ? '' : 's'}`,
     sectionOnly: (n: number) => `Section ${n}`,
     unsupported: 'This section needs a newer version of Mémo.',
     history: 'Past attempts',
-    attemptLine: (n: number, c: number, total: number) => `Attempt ${n} · ${c}/${total}`,
+    attemptLine: (n: number, c: number, total: number) => `Attempt ${n}: ${c}/${total}`,
     notFound: 'This assessment could not be opened.',
     noneFlagged: 'No flagged questions.'
   },
@@ -177,8 +178,8 @@ export const t = {
     deleteForever: 'Delete forever',
     deleteTitle: 'Delete permanently?',
     deleteMsg: 'This cannot be undone.',
-    folder: (n: number) => `Folder · ${n} assessment${n === 1 ? '' : 's'}`,
-    deleted: (d: string) => `Deleted ${d}`
+    folder: (n: number) => `Folder with ${n} assessment${n === 1 ? '' : 's'}`,
+    deleted: (d: string) => `deleted ${d}`
   },
   settings: {
     title: 'Settings',

@@ -15,7 +15,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/*.png', 'favicon.png'],
+      includeAssets: ['favicon.png', 'icons/logo.png', 'icons/splash.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png'],
       manifest: {
         id: './',
         name: 'Mémo',
@@ -43,6 +43,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,txt,webmanifest}'],
+        // The large install icons are only needed when installing, which happens online.
+        globIgnores: ['icons/icon-512.png', 'icons/icon-maskable-512.png'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true
       }

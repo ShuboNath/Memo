@@ -48,7 +48,7 @@ describe('instruction file example', () => {
   });
 
   it('reads the same assessment from the instruction file itself (code fences around it)', () => {
-    const r2 = parseAssessment(fixture('../../src/assets/Assessment_Instructions_v1.txt'));
+    const r2 = parseAssessment(fixture('../../src/assets/Memo_Assessment_Instructions.txt'));
     // The instruction file contains the example inside a code block.
     expect(r2.assessment?.title).toBe('Chapter 4 - Photosynthesis');
   });

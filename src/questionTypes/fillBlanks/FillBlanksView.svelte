@@ -94,7 +94,7 @@
       {#if !isRight(b.key)}
         <li class="answer-note">
           {t.question.correctAnswer} {question.blanks.length > 1 ? `(${b.key.slice(1)})` : ''}: {b.answers[0]}
-          {#if !bankMode && b.answers.length > 1}<span class="muted alt">· {t.question.accepted}: {b.answers.slice(1).join(', ')}</span>{/if}
+          {#if !bankMode && b.answers.length > 1}<span class="muted alt">({t.question.accepted}: {b.answers.slice(1).join(', ')})</span>{/if}
         </li>
       {/if}
     {/each}

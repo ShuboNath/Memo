@@ -208,7 +208,7 @@
                       size={16}
                       stroke={3}
                     />{t.results.wrong}{:else}{t.results.unanswered}{/if}
-                  {#if grade.detail && outcome !== 'unanswered'}<span class="detail">· {grade.detail}</span>{/if}
+                  {#if grade.detail && outcome !== 'unanswered'}<span class="detail">({grade.detail})</span>{/if}
                 </p>
               {/if}
               {#if View && viewType === info.module.type}

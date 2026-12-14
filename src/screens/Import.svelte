@@ -8,6 +8,7 @@
   import { parseAssessment, fixRequest, contentHash, type ParseResult } from '../parser';
   import { getModule } from '../questionTypes/registry';
   import { app, toast } from '../lib/app.svelte';
+  import { copyText } from '../lib/clipboard';
   import { go, href, route } from '../lib/router.svelte';
   import { duration } from '../theme/theme';
   import { t } from '../i18n/en';
@@ -74,10 +75,7 @@
 
   async function copyFix() {
     if (!result) return;
-    await navigator.clipboard.writeText(fixRequest(result.problems)).then(
-      () => toast(t.common.copied),
-      () => toast(t.importer.pasteFailed)
-    );
+    toast((await copyText(fixRequest(result.problems))) ? t.common.copied : t.instructions.copyFailed);
   }
 
   async function save() {
@@ -135,15 +133,16 @@
       {#if result.assessment}
         <h2>{result.assessment.title}</h2>
         <p class="muted">
-          {t.importer.summary(result.assessment.sections.length, result.questionCount)}{#if result.skippedCount}
-            · <span class="warn">{t.importer.skipped(result.skippedCount)}</span>{/if}
+          {t.importer.summary(result.assessment.sections.length, result.questionCount)}{#if result.skippedCount}<br /><span class="warn"
+              >{t.importer.skipped(result.skippedCount)}</span
+            >{/if}
         </p>
         <ul class="sections">
           {#each result.assessment.sections as s (s.key)}
             <li>
               <span class="dot" class:off={!s.supported}></span>
               {s.title}
-              <span class="muted">· {s.supported ? `${getModule(s.type)?.label} · ${s.questions.length}` : t.importer.unsupported}</span>
+              <span class="muted">({s.supported ? `${getModule(s.type)?.label}, ${t.home.questions(s.questions.length)}` : t.importer.unsupported})</span>
             </li>
           {/each}
         </ul>

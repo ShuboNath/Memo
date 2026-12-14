@@ -60,7 +60,7 @@
           <Icon name="folder" />
           <div class="grow">
             <strong>{f.name}</strong>
-            <span class="muted small">{t.bin.folder(f.count)} · {t.bin.deleted(when(f.deletedAt))}</span>
+            <span class="muted small">{t.bin.folder(f.count)}, {t.bin.deleted(when(f.deletedAt))}</span>
           </div>
           <button class="icon-btn" aria-label="{t.common.restore}: {f.name}" onclick={() => restore('folder', f.id)}><Icon name="restore" /></button>
           <button class="icon-btn del" aria-label="{t.bin.deleteForever}: {f.name}" onclick={() => forever('folder', f.id)}><Icon name="trash" /></button>
@@ -71,7 +71,7 @@
           <Icon name="book" />
           <div class="grow">
             <strong>{a.label}</strong>
-            <span class="muted small">{t.home.questions(a.questionCount)} · {t.bin.deleted(when(a.deletedAt))}</span>
+            <span class="muted small">{t.home.questions(a.questionCount)}, {t.bin.deleted(when(a.deletedAt))}</span>
           </div>
           <button class="icon-btn" aria-label="{t.common.restore}: {a.label}" onclick={() => restore('assessment', a.id)}><Icon name="restore" /></button>
           <button class="icon-btn del" aria-label="{t.bin.deleteForever}: {a.label}" onclick={() => forever('assessment', a.id)}><Icon name="trash" /></button>

@@ -65,7 +65,7 @@
 {#if showCorrect && !right}
   <p class="answer-note">
     {t.question.correctAnswer}: {question.answers[0]}
-    {#if !bankMode && question.answers.length > 1}<span class="muted alt">· {t.question.accepted}: {question.answers.slice(1).join(', ')}</span>{/if}
+    {#if !bankMode && question.answers.length > 1}<span class="muted alt">({t.question.accepted}: {question.answers.slice(1).join(', ')})</span>{/if}
   </p>
 {/if}
 
