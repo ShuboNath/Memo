@@ -453,9 +453,7 @@
     right: 0;
     bottom: 0;
     z-index: 15;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--bg);
     border-top: 1px solid var(--border);
     padding-bottom: env(safe-area-inset-bottom);
   }

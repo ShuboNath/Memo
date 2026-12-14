@@ -30,9 +30,8 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    /* Solid background so scrolled content never shows through the title. */
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     padding-top: env(safe-area-inset-top);
   }
