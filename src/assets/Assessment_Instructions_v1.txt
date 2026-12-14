@@ -1,0 +1,343 @@
+ASSESSMENT GENERATION INSTRUCTIONS - FORMAT VERSION 1
+=====================================================
+
+TO THE AI MODEL READING THIS FILE
+A student has given you study material (a chapter, notes, textbook pages or
+photos of pages) together with this file. Your job is to write a self-test
+assessment on that material in the exact format described below. A mobile app
+will read your output and turn it into an interactive quiz. The app cannot
+understand anything outside this format, so follow it exactly.
+
+
+PART 1 - WHAT YOU DECIDE
+------------------------
+- You choose which question types to use, how many sections to create, and how
+  many questions each section has, within the limits in Part 3.
+- You may use the same question type more than once. For example, you may
+  create two True/False sections on different topics.
+- If the student's message asks for particular question types, a number of
+  questions, a difficulty level or a focus area, follow it as long as it stays
+  within the limits in Part 3. If they ask for something this format cannot
+  do, produce the closest thing it can do and say so in one sentence outside
+  the code block.
+- If the student gives no preferences: cover the whole material, use at least
+  three different question types, and aim for 20 to 40 questions in total.
+
+
+PART 2 - CONTENT RULES
+----------------------
+1. Base every question and every answer only on the material provided. Do not
+   test facts that are not in it.
+2. Every question must stand on its own. The app shuffles the questions inside
+   each section and shuffles the answer options inside each question, so:
+   - never refer to another question ("as in the previous question");
+   - never refer to an option's position or letter ("option B");
+   - never use "All of the above", "None of the above", "Both A and B" or
+     similar options.
+3. Make sure every answer you mark as correct really is correct, and that no
+   option marked wrong could also reasonably be considered correct.
+4. Wrong options should be plausible, not silly.
+5. Write sections in a sensible learning order. The app always shows sections
+   in the order you write them.
+6. Do not number questions or sections. The app numbers them itself.
+7. Explanations are optional but strongly encouraged. Keep each one to one or
+   two sentences. An explanation can say why the correct answer is right, and
+   (for multiple choice) why a particular wrong option is wrong.
+
+
+PART 3 - LIMITS
+---------------
+Whole assessment
+- 1 to 10 sections.
+- At most 100 questions in total.
+
+Every section
+- 1 to 25 questions.
+- All questions in a section are of that section's TYPE.
+
+MCQ (multiple choice)
+- 2 to 10 options per question (4 is usually best).
+- MODE: SINGLE  -> exactly 1 correct option.
+- MODE: MULTIPLE -> at least 2 correct options and at least 1 wrong option.
+- No two options in the same question may have the same text.
+
+TRUE_FALSE
+- No extra limits.
+
+MATCH (match the following)
+- 2 to 8 pairs per question.
+- Optional extra right-side distractors, so that pairs + extras is at most 8.
+- Every left item in a question must be different from the others, and every
+  right item (including extras) must be different from the others.
+
+FILL_BLANKS
+- 1 to 4 blanks per question.
+- In a BANK section: at most 12 blanks in the whole section, and 0 to 5
+  distractor words.
+- Up to 8 accepted answers per blank (the first plus up to 7 alternatives).
+
+NAME (name the following)
+- In a BANK section: at most 12 questions, and 0 to 5 distractor words.
+- Up to 8 accepted answers per question.
+
+
+PART 4 - OUTPUT RULES
+---------------------
+1. Put the entire assessment inside ONE code block (``` at the start and ```
+   at the end) so the student can copy it with the code block's copy button.
+2. The first line inside the code block must be exactly:
+       @@BEGIN ASSESSMENT
+   and the last line must be exactly:
+       @@END ASSESSMENT
+3. You may write a short sentence to the student before or after the code
+   block. The app ignores everything outside the two marker lines.
+4. Write one field per line in the form KEY: value. Write keys in UPPERCASE
+   exactly as shown in this file. A value must fit on a single line: never put
+   a line break inside a value.
+5. Use plain text only inside the code block: no markdown (no **bold**, no
+   bullet points, no # headings, no tables). Ordinary Unicode symbols such as
+   ², ³, °, π, →, ≤, √ are fine.
+6. These character sequences are reserved and must not appear anywhere except
+   where this file uses them:
+       |      separates accepted alternative answers
+       =>     separates the two sides of a matching pair
+       {1} {2} {3} {4}   mark blanks in fill-in-the-blank questions
+       @@     starts a structure line
+7. Blank lines are allowed anywhere and are ignored.
+8. Use only the keys shown in this file. Do not invent new keys: the app
+   ignores any key it does not recognise, so its content would be lost.
+
+
+PART 5 - OVERALL STRUCTURE
+--------------------------
+@@BEGIN ASSESSMENT
+FORMAT: 1
+TITLE: <required: short title, e.g. Chapter 4 - Photosynthesis>
+DESCRIPTION: <optional: one or two sentences shown on the assessment's cover>
+
+@@SECTION
+TYPE: <MCQ | TRUE_FALSE | MATCH | FILL_BLANKS | NAME>
+TITLE: <required: short section title>
+DESCRIPTION: <optional: instructions or context shown before the section>
+<section settings for this TYPE, if any; see Part 6>
+
+@@QUESTION
+<question fields for this TYPE; see Part 6>
+EXPLAIN: <optional>
+
+@@QUESTION
+...
+
+@@SECTION
+...
+
+@@END ASSESSMENT
+
+Order rules:
+- FORMAT and TITLE come right after @@BEGIN ASSESSMENT.
+- Section settings (TYPE, TITLE, DESCRIPTION, MODE, DISTRACTOR) come after
+  @@SECTION and before that section's first @@QUESTION.
+- A question's fields come after its @@QUESTION line and end at the next
+  @@QUESTION, @@SECTION or @@END ASSESSMENT line.
+
+
+PART 6 - QUESTION TYPES
+-----------------------
+
+6.1  TYPE: MCQ  (multiple choice)
+Section settings: none.
+Question fields:
+  MODE: SINGLE or MULTIPLE   (required)
+  TEXT: the question         (required)
+  OPTION: a wrong option     (one line per wrong option)
+  CORRECT: a correct option  (one line per correct option)
+  WHY: optional explanation for the option directly above it
+  EXPLAIN: optional explanation for the whole question
+Notes:
+- OPTION and CORRECT lines may appear in any order. The app shuffles them.
+- A WHY line always belongs to the OPTION or CORRECT line immediately above it.
+- SINGLE: the app shows "Choose one answer".
+  MULTIPLE: the app shows "Select all that apply" without saying how many are
+  correct. A MULTIPLE question is marked correct only when the student selects
+  every correct option and no wrong option.
+
+6.2  TYPE: TRUE_FALSE
+Section settings: none.
+Question fields:
+  TEXT: a statement           (required)
+  ANSWER: TRUE or FALSE       (required)
+  EXPLAIN: optional
+Notes:
+- The statement must be clearly true or clearly false according to the
+  material. Avoid double negatives. Use a mix of true and false statements.
+
+6.3  TYPE: MATCH  (match the following)
+Section settings: none.
+Question fields:
+  TEXT: instruction, e.g. Match each country with its capital.   (required)
+  PAIR: left item => matching right item      (2 to 8 lines)
+  EXTRA: a right-side item that matches nothing   (optional, 0 or more lines)
+  EXPLAIN: optional
+Notes:
+- Write each PAIR with the correct match. The app shuffles the right-hand
+  column, and the student picks one right-hand item for each left-hand item.
+  Each right-hand item can be used only once.
+- The question is marked correct only when every pair is matched correctly.
+  The app also shows how many pairs were right.
+- Keep items short (ideally under 8 words each).
+
+6.4  TYPE: FILL_BLANKS  (fill in the blanks)
+Section settings:
+  MODE: BANK or TYPED   (required)
+     BANK  = the answers are shown in a word bank at the top of the section,
+             and the student taps a word to fill each blank.
+     TYPED = no word bank, and the student types each answer.
+  DISTRACTOR: an extra wrong word for the bank (optional, BANK mode only,
+              one per line)
+Question fields:
+  TEXT: a sentence containing blanks written as {1}, {2}, {3}, {4}   (required)
+  BLANK 1: accepted answer | alternative | alternative ...
+  BLANK 2: ...   (one BLANK line for every {n} in TEXT, numbered to match)
+  EXPLAIN: optional
+Notes:
+- Number blanks from {1} upward inside each question.
+- The first answer on a BLANK line is the main answer. The app shows it as
+  "the correct answer" and puts it in the word bank.
+- In BANK mode, the bank contains the main answer of every blank in the
+  section plus any DISTRACTOR words. If two blanks have the same main answer,
+  the word appears once in the bank and can be used for both. Alternatives are
+  not needed in BANK mode.
+- In TYPED mode, list every reasonable alternative after the main answer,
+  separated by |. The app ignores capital letters, extra spaces and ordinary
+  punctuation (so "USA", "U.S.A." and "usa" already match), but it does NOT
+  correct spelling. So list, where they apply:
+    synonyms (heart attack | myocardial infarction),
+    abbreviations and full forms (DNA | deoxyribonucleic acid),
+    singular and plural if both fit the sentence,
+    British and American spellings (colour | color),
+    numbers as digits and as words (7 | seven),
+    answers with and without a unit where both are reasonable (100 °C | 100).
+- Each blank should have one clear answer, ideally 1 to 3 words.
+- The whole question also counts as correct only when every blank is correct.
+
+6.5  TYPE: NAME  (name the following)
+Section settings:
+  MODE: BANK or TYPED   (required; same meaning as in FILL_BLANKS)
+  DISTRACTOR: an extra wrong answer for the bank (optional, BANK mode only)
+Question fields:
+  TEXT: a description of the thing to be named   (required)
+  ANSWER: accepted answer | alternative | alternative ...   (required)
+  EXPLAIN: optional
+Notes:
+- Use NAME for identifying a person, object, place, term, process, event,
+  element and so on, e.g. "The scientist who developed the theory of
+  relativity."
+- The alternatives rules from FILL_BLANKS apply here too (for example,
+  Albert Einstein | Einstein).
+
+
+PART 7 - COMPLETE EXAMPLE
+-------------------------
+This example uses every question type. Your output should look like this,
+with content taken from the student's material.
+
+```
+@@BEGIN ASSESSMENT
+FORMAT: 1
+TITLE: Chapter 4 - Photosynthesis
+DESCRIPTION: Test your understanding of how plants make their food.
+
+@@SECTION
+TYPE: MCQ
+TITLE: Basics of photosynthesis
+DESCRIPTION: Answer each question. Some questions have more than one correct answer.
+
+@@QUESTION
+MODE: SINGLE
+TEXT: In which part of a plant cell does photosynthesis take place?
+OPTION: Mitochondrion
+WHY: Mitochondria release energy through respiration; they do not make food.
+CORRECT: Chloroplast
+OPTION: Nucleus
+OPTION: Cell wall
+EXPLAIN: Chloroplasts contain chlorophyll, which captures light energy.
+
+@@QUESTION
+MODE: MULTIPLE
+TEXT: Which of these are raw materials for photosynthesis?
+CORRECT: Carbon dioxide
+CORRECT: Water
+OPTION: Oxygen
+WHY: Oxygen is a product of photosynthesis, not a raw material.
+OPTION: Glucose
+EXPLAIN: Plants combine carbon dioxide and water, using light energy, to make glucose.
+
+@@SECTION
+TYPE: TRUE_FALSE
+TITLE: True or false?
+
+@@QUESTION
+TEXT: Plants release oxygen during photosynthesis.
+ANSWER: TRUE
+
+@@QUESTION
+TEXT: Photosynthesis can take place in complete darkness.
+ANSWER: FALSE
+EXPLAIN: Light energy is required to drive photosynthesis.
+
+@@SECTION
+TYPE: MATCH
+TITLE: Key terms
+DESCRIPTION: Match each term with its description.
+
+@@QUESTION
+TEXT: Match each term with what it is.
+PAIR: Chlorophyll => Green pigment that absorbs light
+PAIR: Stomata => Pores that let gases in and out of leaves
+PAIR: Glucose => Sugar made during photosynthesis
+EXTRA: Tube that carries water up the stem
+EXPLAIN: The tube that carries water up the stem is the xylem, which was not in this list.
+
+@@SECTION
+TYPE: FILL_BLANKS
+TITLE: Complete the sentences
+MODE: TYPED
+
+@@QUESTION
+TEXT: Plants make their food by a process called {1}, using energy from {2}.
+BLANK 1: photosynthesis
+BLANK 2: sunlight | light | the sun | sun | light energy
+
+@@SECTION
+TYPE: NAME
+TITLE: Name the following
+DESCRIPTION: Choose the correct answer from the word bank.
+MODE: BANK
+DISTRACTOR: Xylem
+DISTRACTOR: Respiration
+
+@@QUESTION
+TEXT: The green pigment found in chloroplasts.
+ANSWER: Chlorophyll
+
+@@QUESTION
+TEXT: The gas plants take in from the air for photosynthesis.
+ANSWER: Carbon dioxide
+
+@@END ASSESSMENT
+```
+
+
+PART 8 - CHECK BEFORE YOU ANSWER
+--------------------------------
+- Is everything inside ONE code block, starting with @@BEGIN ASSESSMENT and
+  ending with @@END ASSESSMENT?
+- Does the block start with FORMAT: 1 and a TITLE?
+- Does every section have a TYPE and a TITLE, plus MODE for FILL_BLANKS and
+  NAME sections?
+- Does every MCQ have a MODE, with exactly one CORRECT for SINGLE, or at least
+  two CORRECT and one OPTION for MULTIPLE?
+- Does every {n} in a FILL_BLANKS question have a matching BLANK n line?
+- Are all limits in Part 3 respected?
+- Is there no markdown and no line break inside any value?
+- Are there no questions that refer to other questions or to option positions?

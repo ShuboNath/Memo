@@ -1,0 +1,103 @@
+<script lang="ts">
+  import { fade, fly } from 'svelte/transition';
+  import { duration, useSlide } from '../theme/theme';
+  import { t } from '../i18n/en';
+
+  let { onclose }: { onclose: () => void } = $props();
+  let step = $state(0);
+  const cards = t.welcome.cards;
+  const last = $derived(step === cards.length - 1);
+</script>
+
+<div class="scrim" transition:fade={{ duration: duration(200) }}></div>
+<div class="wrap" role="dialog" aria-modal="true" aria-label={t.appName}>
+  <div class="sheet" transition:fly={{ y: 40, duration: duration(260) }}>
+    <img src="./icons/logo.png" alt="" width="64" height="64" />
+    <div class="stack">
+      {#key step}
+        <div class="slide" in:fly={{ x: useSlide() ? 60 : 0, duration: duration(260) }} out:fade={{ duration: duration(120) }}>
+          <span class="num">{step + 1}</span>
+          <h2>{cards[step].title}</h2>
+          <p>{cards[step].body}</p>
+          {#if last}<p class="muted small">{t.welcome.sample}</p>{/if}
+        </div>
+      {/key}
+    </div>
+    <div class="dots" aria-hidden="true">
+      {#each cards as _, i (i)}<span class:on={i === step}></span>{/each}
+    </div>
+    <button class="btn primary block" onclick={() => (last ? onclose() : step++)}>{last ? t.welcome.start : t.welcome.next}</button>
+  </div>
+</div>
+
+<style>
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: rgb(5 10 20 / 55%);
+    z-index: 60;
+  }
+  .wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 61;
+    display: grid;
+    place-items: end center;
+    padding: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .sheet {
+    width: min(460px, 100%);
+    background: var(--bg);
+    border-radius: 28px;
+    padding: 28px 22px 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stack {
+    display: grid;
+    min-height: 190px;
+  }
+  .slide {
+    grid-area: 1 / 1;
+  }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--select-bg);
+    color: var(--primary);
+    font-weight: 800;
+    margin: 14px 0 8px;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  p {
+    margin: 8px 0 0;
+  }
+  .small {
+    font-size: 0.9rem;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 14px 0 18px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--border);
+    transition:
+      width 200ms var(--ease),
+      background-color 200ms;
+  }
+  .dots span.on {
+    width: 22px;
+    background: var(--accent);
+  }
+</style>

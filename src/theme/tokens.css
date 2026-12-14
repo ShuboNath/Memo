@@ -1,0 +1,331 @@
+/* Mémo design tokens. Every colour is a variable, so the theme switch only
+   changes the data-theme attribute on <html>. Blues come from the app icon. */
+
+:root,
+[data-theme='light'] {
+  --primary: #013ea7;
+  --accent: #0c65e0;
+  --highlight: #3e8dfd;
+  --on-primary: #ffffff;
+  --bg: #ffffff;
+  --surface: #f4f7fc;
+  --surface-2: #e8eef8;
+  --border: #d3dcec;
+  --text: #0b1220;
+  --text-2: #4a5670;
+  --correct: #1e8e3e;
+  --correct-bg: #e6f4ea;
+  --wrong: #c62828;
+  --wrong-bg: #fdecea;
+  --flag: #b07d00;
+  --flag-bg: #fff4d6;
+  --shadow: 0 1px 2px rgb(11 18 32 / 6%), 0 6px 20px rgb(11 18 32 / 8%);
+  --select-bg: #e3edfd;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary: #5b9bff;
+  --accent: #3e8dfd;
+  --highlight: #7db2ff;
+  --on-primary: #0b1220;
+  --bg: #0b1220;
+  --surface: #141d2e;
+  --surface-2: #1c2740;
+  --border: #2a3753;
+  --text: #e8eef8;
+  --text-2: #9aa8c2;
+  --correct: #4cc26e;
+  --correct-bg: #12301d;
+  --wrong: #ff6b6b;
+  --wrong-bg: #3a1618;
+  --flag: #ffc83d;
+  --flag-bg: #3a2f10;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  --select-bg: #1d3157;
+  color-scheme: dark;
+}
+
+:root {
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --max: 640px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  transition:
+    transform 120ms var(--ease),
+    background-color 150ms,
+    opacity 150ms;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn.danger {
+  color: var(--wrong);
+  border-color: var(--wrong);
+}
+
+.btn.danger.solid {
+  background: var(--wrong);
+  color: #fff;
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn.small {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  transition:
+    background-color 150ms,
+    transform 120ms var(--ease);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+  background: var(--surface-2);
+}
+
+/* ---------- layout ---------- */
+
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 16px 120px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.field > span {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input,
+textarea.input,
+select.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-current='page'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.segmented {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.segmented button {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.segmented button[aria-pressed='true'],
+.segmented button[aria-selected='true'] {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- motion ---------- */
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--correct) 60%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 1ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion='full'] *,
+  [data-motion='full'] *::before,
+  [data-motion='full'] *::after {
+    animation-duration: 1ms !important;
+  }
+}

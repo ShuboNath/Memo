@@ -1,0 +1,83 @@
+@@BEGIN ASSESSMENT
+FORMAT: 1
+TITLE: Chapter 4 - Photosynthesis
+DESCRIPTION: Test your understanding of how plants make their food.
+
+@@SECTION
+TYPE: MCQ
+TITLE: Basics of photosynthesis
+DESCRIPTION: Answer each question. Some questions have more than one correct answer.
+
+@@QUESTION
+MODE: SINGLE
+TEXT: In which part of a plant cell does photosynthesis take place?
+OPTION: Mitochondrion
+WHY: Mitochondria release energy through respiration; they do not make food.
+CORRECT: Chloroplast
+OPTION: Nucleus
+OPTION: Cell wall
+EXPLAIN: Chloroplasts contain chlorophyll, which captures light energy.
+
+@@QUESTION
+MODE: MULTIPLE
+TEXT: Which of these are raw materials for photosynthesis?
+CORRECT: Carbon dioxide
+CORRECT: Water
+OPTION: Oxygen
+WHY: Oxygen is a product of photosynthesis, not a raw material.
+OPTION: Glucose
+EXPLAIN: Plants combine carbon dioxide and water, using light energy, to make glucose.
+
+@@SECTION
+TYPE: TRUE_FALSE
+TITLE: True or false?
+
+@@QUESTION
+TEXT: Plants release oxygen during photosynthesis.
+ANSWER: TRUE
+
+@@QUESTION
+TEXT: Photosynthesis can take place in complete darkness.
+ANSWER: FALSE
+EXPLAIN: Light energy is required to drive photosynthesis.
+
+@@SECTION
+TYPE: MATCH
+TITLE: Key terms
+DESCRIPTION: Match each term with its description.
+
+@@QUESTION
+TEXT: Match each term with what it is.
+PAIR: Chlorophyll => Green pigment that absorbs light
+PAIR: Stomata => Pores that let gases in and out of leaves
+PAIR: Glucose => Sugar made during photosynthesis
+EXTRA: Tube that carries water up the stem
+EXPLAIN: The tube that carries water up the stem is the xylem, which was not in this list.
+
+@@SECTION
+TYPE: FILL_BLANKS
+TITLE: Complete the sentences
+MODE: TYPED
+
+@@QUESTION
+TEXT: Plants make their food by a process called {1}, using energy from {2}.
+BLANK 1: photosynthesis
+BLANK 2: sunlight | light | the sun | sun | light energy
+
+@@SECTION
+TYPE: NAME
+TITLE: Name the following
+DESCRIPTION: Choose the correct answer from the word bank.
+MODE: BANK
+DISTRACTOR: Xylem
+DISTRACTOR: Respiration
+
+@@QUESTION
+TEXT: The green pigment found in chloroplasts.
+ANSWER: Chlorophyll
+
+@@QUESTION
+TEXT: The gas plants take in from the air for photosynthesis.
+ANSWER: Carbon dioxide
+
+@@END ASSESSMENT

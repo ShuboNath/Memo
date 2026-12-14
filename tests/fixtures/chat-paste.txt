@@ -1,0 +1,65 @@
+Sure! Here is your assessment on the water cycle.
+
+```
+@@BEGIN ASSESSMENT
+FORMAT: 1
+TITLE: The Water Cycle
+DESCRIPTION: Check what you learned about evaporation, condensation and precipitation.
+
+@@SECTION
+TYPE: MCQ
+TITLE: Key processes
+- **TEXT:** placeholder
+@@QUESTION
+MODE: SINGLE
+TEXT: What is the process of water vapour turning into liquid
+water?
+OPTION: Evaporation
+CORRECT: Condensation
+OPTION: Precipitation
+OPTION: Transpiration
+
+@@QUESTION
+TEXT: Which of these are forms of precipitation?
+CORRECT: Rain
+CORRECT: Snow
+OPTION: Fog
+DIFFICULTY: easy
+
+@@SECTION
+TYPE: True/False
+TITLE: Quick checks
+
+@@QUESTION
+TEXT: The sun drives the water cycle.
+ANSWER: True
+
+@@QUESTION
+TEXT: Clouds are made of water vapour only.
+ANSWER: maybe
+
+@@SECTION
+TYPE: FILL_BLANKS
+TITLE: Complete it
+MODE: BANK
+DISTRACTOR: Lava
+
+@@QUESTION
+TEXT: Water {1} from oceans and later falls as {2}.
+BLANK 1: evaporates
+BLANK 2: rain
+
+@@QUESTION
+TEXT: Water vapour cools and {1} into clouds.
+BLANK 1: condenses
+
+@@SECTION
+TYPE: DIAGRAM_LABEL
+TITLE: Label the diagram
+@@QUESTION
+TEXT: Label it.
+
+@@END ASSESSMENT
+```
+
+Let me know if you want more questions!
