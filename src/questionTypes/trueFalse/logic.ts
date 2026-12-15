@@ -11,10 +11,15 @@ export type TrueFalseResponse = 'TRUE' | 'FALSE' | null;
 
 const KNOWN = new Set(['TEXT', 'ANSWER', 'EXPLAIN']);
 
+// The instruction file asks for TRUE or FALSE in English, but an AI writing in
+// another language sometimes translates them. These are accepted too.
+const TRUE_WORDS = ['TRUE', 'T', 'YES', 'VERDADERO', 'VERDAD', 'VRAI', 'VERO', 'DOĞRU', 'ПРАВДА', 'ІСТИНА', 'صحيح', 'صح', 'सत्य', 'सही', 'সত্য', '正确', '对', '是', '真'];
+const FALSE_WORDS = ['FALSE', 'F', 'NO', 'FALSO', 'FAUX', 'YANLIŞ', 'НЕПРАВДА', 'ХИБНО', 'خطأ', 'خاطئ', 'असत्य', 'गलत', 'মিথ্যা', '错误', '错', '否', '假'];
+
 function readAnswer(v: string): boolean | null {
-  const t = v.trim().toUpperCase().replace(/[.!]$/, '');
-  if (['TRUE', 'T', 'YES'].includes(t)) return true;
-  if (['FALSE', 'F', 'NO'].includes(t)) return false;
+  const t = v.trim().toUpperCase().replace(/[.!。！]$/, '');
+  if (TRUE_WORDS.includes(t)) return true;
+  if (FALSE_WORDS.includes(t)) return false;
   return null;
 }
 

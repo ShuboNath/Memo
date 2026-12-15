@@ -4,7 +4,7 @@
   import { bankText } from '../common';
   import { matchesAny } from '../../engine/normalise';
   import Icon from '../../components/Icon.svelte';
-  import { t } from '../../i18n/en';
+  import { t } from '../../i18n/index.svelte';
 
   let { question, section, sectionShuffle, response, locked, showCorrect, onchange }: ViewProps<NameQuestion, NameResponse> = $props();
 

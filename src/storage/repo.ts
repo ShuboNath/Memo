@@ -37,7 +37,7 @@ export async function setMeta(key: string, value: unknown): Promise<void> {
 /* -------------------------------------------------------------- profiles */
 
 const PROFILE_COLOURS = ['#0C65E0', '#1E8E3E', '#C2410C', '#7C3AED', '#DB2777', '#0F766E'];
-export const DEFAULT_SETTINGS: ProfileSettings = { theme: 'system', motion: 'full' };
+export const DEFAULT_SETTINGS: ProfileSettings = { theme: 'system', motion: 'full', language: '' };
 
 export async function createProfile(name: string): Promise<Profile> {
   const count = await db.profiles.count();

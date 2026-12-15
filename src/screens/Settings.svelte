@@ -2,10 +2,12 @@
   import { onMount } from 'svelte';
   import TopBar from '../components/TopBar.svelte';
   import * as repo from '../storage/repo';
-  import { app, changeSettings } from '../lib/app.svelte';
+  import Icon from '../components/Icon.svelte';
+  import { app, changeSettings, languagePicker } from '../lib/app.svelte';
+  import { lang, languageOf } from '../i18n/index.svelte';
   import { install, promptInstall } from '../pwa/install.svelte';
   import type { MotionSetting, ThemeSetting } from '../storage/db';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let status = $state<{ persisted: boolean; usage: number | null } | null>(null);
   const version = __APP_VERSION__;
@@ -21,6 +23,13 @@
 <TopBar title={t.settings.title} backTo="#/" />
 
 <div class="page">
+  <h2>{t.settings.language}</h2>
+  <button class="card langrow" onclick={() => (languagePicker.open = true)}>
+    <Icon name="globe" />
+    <span class="grow" lang={lang.code}>{languageOf(lang.code).native}</span>
+    <Icon name="next" size={20} />
+  </button>
+
   <h2>{t.settings.appearance}</h2>
   <div class="card">
     <p class="label">{t.settings.theme}</p>
@@ -92,6 +101,20 @@
   }
   .segmented + .label {
     margin-top: 16px !important;
+  }
+  .langrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    text-align: start;
+    min-height: 56px;
+  }
+  .grow {
+    flex: 1;
   }
   .about {
     display: flex;

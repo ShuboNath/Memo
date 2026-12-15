@@ -7,7 +7,7 @@
   import type { Assessment, Folder } from '../storage/repo';
   import { app, confirmDialog } from '../lib/app.svelte';
   import { duration } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { t, shortDate } from '../i18n/index.svelte';
 
   let folders = $state<(Folder & { count: number })[]>([]);
   let assessments = $state<Assessment[]>([]);
@@ -21,7 +21,7 @@
   }
   onMount(load);
 
-  const when = (ts: number | null) => (ts ? new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+  const when = (ts: number | null) => shortDate(ts, true);
 
   async function forever(kind: 'folder' | 'assessment', id: string) {
     const ok = await confirmDialog({ title: t.bin.deleteTitle, message: t.bin.deleteMsg, confirm: t.bin.deleteForever, danger: true });

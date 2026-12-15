@@ -22,8 +22,9 @@
   import { confirmDialog } from '../lib/app.svelte';
   import { go, href } from '../lib/router.svelte';
   import { duration, useSlide } from '../theme/theme';
+  import { lang } from '../i18n/index.svelte';
   import type { McqQuestion } from '../questionTypes/mcq/logic';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let {
     id,
@@ -140,7 +141,9 @@
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
     if (Math.abs(dx) > 70 && Math.abs(dy) < 50) {
-      if (dx < 0) navigate(nextKey, 1);
+      // In right-to-left languages the next question comes from the left.
+      const forward = lang.dir === 'rtl' ? dx > 0 : dx < 0;
+      if (forward) navigate(nextKey, 1);
       else navigate(prevKey, -1);
     }
   }
@@ -148,11 +151,12 @@
   function keydown(e: KeyboardEvent) {
     const el = e.target as HTMLElement;
     if (el.closest('input, textarea')) return;
-    if (e.key === 'ArrowRight') navigate(nextKey, 1);
-    if (e.key === 'ArrowLeft') navigate(prevKey, -1);
+    const rtl = lang.dir === 'rtl';
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) navigate(nextKey, 1);
+    if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) navigate(prevKey, -1);
   }
 
-  const slideX = (d: number) => (useSlide() ? d * 90 : 0);
+  const slideX = (d: number) => (useSlide() ? d * 90 * (lang.dir === 'rtl' ? -1 : 1) : 0);
 </script>
 
 <svelte:window onkeydown={keydown} />
@@ -181,7 +185,7 @@
 <div class="page qpage">
   {#if info}
     <div class="meta">
-      <span>{info.module.label}</span>
+      <span>{t.types[info.module.type] ?? info.module.label}</span>
       <span>{t.question.of(info.numberInSection, info.sectionSize)}</span>
     </div>
 
@@ -300,6 +304,9 @@
     height: 100%;
     background: linear-gradient(90deg, var(--primary), var(--highlight));
     transform-origin: left;
+  }
+  :global([dir='rtl']) .progress div {
+    transform-origin: right;
     transition: transform 300ms var(--ease);
   }
   .qpage {
@@ -412,12 +419,12 @@
     display: flex;
     flex-direction: column;
     padding: 10px 12px;
-    border-left: 4px solid var(--wrong);
+    border-inline-start: 4px solid var(--wrong);
     background: var(--bg);
     border-radius: 8px;
   }
   .whys li.right {
-    border-left-color: var(--correct);
+    border-inline-start-color: var(--correct);
   }
   .feedback {
     min-height: 48px;

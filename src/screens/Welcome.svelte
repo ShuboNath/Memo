@@ -1,7 +1,8 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
   import { duration, useSlide } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { lang } from '../i18n/index.svelte';
+  import { t } from '../i18n/index.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
   let step = $state(0);
@@ -15,7 +16,7 @@
     <img src="./icons/logo.png" alt="" width="64" height="64" />
     <div class="stack">
       {#key step}
-        <div class="slide" in:fly={{ x: useSlide() ? 60 : 0, duration: duration(260) }} out:fade={{ duration: duration(120) }}>
+        <div class="slide" in:fly={{ x: useSlide() ? (lang.dir === 'rtl' ? -60 : 60) : 0, duration: duration(260) }} out:fade={{ duration: duration(120) }}>
           <span class="num">{step + 1}</span>
           <h2>{cards[step].title}</h2>
           <p>{cards[step].body}</p>

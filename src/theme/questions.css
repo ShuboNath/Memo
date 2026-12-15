@@ -1,5 +1,22 @@
 /* Shared styles for the question-type views. */
 
+/* Assessment content comes from the AI and may not be in the app's language
+   (for example English questions in the Arabic interface). Each piece of it
+   takes its direction from its own text, so punctuation lands on the right side. */
+.qtext,
+.qhint,
+.opt .label,
+.item .txt,
+.word,
+.sentence,
+.results li,
+.answer-note,
+.explain,
+.whys li,
+.content-text {
+  unicode-bidi: plaintext;
+}
+
 .qtext {
   font-size: 1.2rem;
   font-weight: 650;
@@ -26,7 +43,7 @@
   width: 100%;
   min-height: 56px;
   padding: 12px 14px;
-  text-align: left;
+  text-align: start;
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--bg);

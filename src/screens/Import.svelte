@@ -11,7 +11,7 @@
   import { copyText } from '../lib/clipboard';
   import { go, href, route } from '../lib/router.svelte';
   import { duration } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let tab = $state<'paste' | 'upload'>('paste');
   let text = $state('');
@@ -142,7 +142,7 @@
             <li>
               <span class="dot" class:off={!s.supported}></span>
               {s.title}
-              <span class="muted">({s.supported ? `${getModule(s.type)?.label}, ${t.home.questions(s.questions.length)}` : t.importer.unsupported})</span>
+              <span class="muted">({s.supported ? `${t.types[s.type] ?? getModule(s.type)?.label}, ${t.home.questions(s.questions.length)}` : t.importer.unsupported})</span>
             </li>
           {/each}
         </ul>
@@ -254,7 +254,7 @@
     height: 8px;
     border-radius: 99px;
     background: var(--accent);
-    margin-right: 6px;
+    margin-inline-end: 6px;
     vertical-align: middle;
   }
   .dot.off {

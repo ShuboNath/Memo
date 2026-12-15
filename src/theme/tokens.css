@@ -104,6 +104,11 @@ h3 {
   outline-offset: 2px;
 }
 
+/* Right-to-left languages: arrows that mean back/next point the other way. */
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

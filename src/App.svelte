@@ -4,9 +4,10 @@
   import { route } from './lib/router.svelte';
   import { updates, applyUpdate } from './pwa/update.svelte';
   import { duration } from './theme/theme';
-  import { t } from './i18n/en';
+  import { t } from './i18n/index.svelte';
   import Dialog from './components/Dialog.svelte';
   import Toast from './components/Toast.svelte';
+  import LanguagePicker from './components/LanguagePicker.svelte';
   import Home from './screens/Home.svelte';
   import Import from './screens/Import.svelte';
   import Instructions from './screens/Instructions.svelte';
@@ -73,6 +74,7 @@
   </div>
 {/if}
 
+<LanguagePicker />
 <Dialog />
 <Toast />
 

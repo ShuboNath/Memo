@@ -1,0 +1,242 @@
+// Spanish
+import type { Strings } from './en';
+import { plural } from './plural';
+
+const p = plural('es');
+const preguntas = (n: number) => p(n, { one: '# pregunta', other: '# preguntas' });
+
+export const es: Strings = {
+  appName: 'Mémo',
+  language: { button: 'Idioma', title: 'Elige tu idioma', confirm: 'Confirmar' },
+  types: {
+    MCQ: 'Opción múltiple',
+    TRUE_FALSE: 'Verdadero o falso',
+    MATCH: 'Relacionar',
+    FILL_BLANKS: 'Completar los espacios',
+    NAME: 'Nombrar'
+  },
+  a11y: {
+    folders: 'Carpetas',
+    sort: 'Ordenar',
+    wordBank: 'Banco de palabras',
+    blank: (n) => `Espacio ${n}`,
+    leftItems: 'Elementos de la izquierda',
+    rightItems: 'Elementos de la derecha',
+    matchedWith: (text, n) => `${text}, relacionado con ${n}`,
+    question: (n) => `Pregunta ${n}`
+  },
+  common: {
+    back: 'Atrás',
+    cancel: 'Cancelar',
+    save: 'Guardar',
+    delete: 'Eliminar',
+    rename: 'Cambiar nombre',
+    restore: 'Restaurar',
+    undo: 'Deshacer',
+    close: 'Cerrar',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    more: 'Más acciones',
+    ok: 'Aceptar'
+  },
+  home: {
+    title: 'Tus evaluaciones',
+    search: 'Buscar evaluaciones',
+    all: 'Todas',
+    newFolder: 'Nueva carpeta',
+    folderName: 'Nombre de la carpeta',
+    renameFolder: 'Cambiar nombre de la carpeta',
+    deleteFolder: 'Mover la carpeta a la papelera',
+    deleteFolderMsg: (n) =>
+      n
+        ? p(n, {
+            one: 'La carpeta y la evaluación que contiene se moverán a la papelera.',
+            other: 'La carpeta y las # evaluaciones que contiene se moverán a la papelera.'
+          })
+        : 'La carpeta se moverá a la papelera.',
+    import: 'Importar',
+    sortNewest: 'Recientes',
+    sortName: 'A–Z',
+    empty: 'Todavía no hay evaluaciones',
+    emptyHint: 'Consigue las instrucciones, pide a tu IA que cree una evaluación y luego impórtala aquí.',
+    emptySearch: 'No hay resultados para tu búsqueda.',
+    questions: preguntas,
+    inProgress: (a, n) => `En curso: ${a}/${n} respondidas`,
+    lastScore: (c, n) => `Última puntuación: ${c}/${n}`,
+    notStarted: 'Sin empezar',
+    moveTo: 'Mover a una carpeta',
+    noFolder: 'Sin carpeta',
+    movedToBin: 'Movida a la papelera',
+    renameAssessment: 'Cambiar nombre de la evaluación',
+    label: 'Nombre',
+    instructions: 'Obtener instrucciones',
+    bin: 'Papelera',
+    settings: 'Ajustes',
+    install: 'Instalar Mémo',
+    installHint: 'Añade Mémo a tu pantalla de inicio para usarlo como una aplicación, incluso sin conexión.'
+  },
+  welcome: {
+    cards: [
+      { title: 'Consigue las instrucciones', body: 'Mémo tiene un pequeño archivo de instrucciones. Compártelo o cópialo en cualquier chat de IA.' },
+      { title: 'Pregunta a tu IA', body: 'Dale a la IA tu capítulo o tus apuntes junto con las instrucciones y pídele que cree una evaluación.' },
+      { title: 'Pégala aquí', body: 'Copia la respuesta de la IA en Mémo y practica donde quieras, incluso sin conexión.' }
+    ],
+    next: 'Siguiente',
+    start: 'Empezar',
+    sample: 'Ya tienes una evaluación de ejemplo en tu biblioteca para probar Mémo ahora.'
+  },
+  importer: {
+    title: 'Importar evaluación',
+    paste: 'Pegar',
+    upload: 'Subir archivo',
+    pasteButton: 'Pegar del portapapeles',
+    pasteFailed: 'Mantén pulsado el cuadro y elige Pegar.',
+    placeholder: 'Pega aquí la respuesta de la IA. No importa si incluye otro texto del chat.',
+    chooseFile: 'Elige un archivo .txt o .md',
+    readFailed: 'No se pudo leer ese archivo.',
+    summary: (s, q) => `${p(s, { one: '# sección', other: '# secciones' })}, ${preguntas(q)}`,
+    skipped: (n) => p(n, { one: '# pregunta omitida', other: '# preguntas omitidas' }),
+    noProblems: 'No se encontraron problemas.',
+    problems: 'Problemas',
+    fixRequest: 'Copiar petición de corrección',
+    fixHint: 'Pega este mensaje en la IA para recibir una evaluación corregida.',
+    label: 'Nombre',
+    folder: 'Carpeta',
+    save: 'Guardar evaluación',
+    duplicate: (label) => `Ya importaste esta evaluación como «${label}».`,
+    saved: 'Evaluación guardada',
+    unsupported: 'necesita una versión más reciente de Mémo',
+    severity: { fatal: 'No se puede importar', error: 'Omitida', warning: 'Aviso', info: 'Nota' }
+  },
+  instructions: {
+    title: 'Obtener instrucciones',
+    lead: 'Mémo funciona con cualquier chat de IA. Dale este archivo de instrucciones junto con tu material de estudio.',
+    steps: [
+      'Comparte, copia o descarga el archivo de instrucciones.',
+      'En tu chat de IA, adjunta tu capítulo, tus apuntes o fotos de las páginas, además del archivo de instrucciones.',
+      'Pídele que cree una evaluación. Después copia su bloque de código e impórtalo en Mémo.'
+    ],
+    copy: 'Copiar instrucciones',
+    download: 'Descargar',
+    share: 'Compartir con la IA',
+    promptTitle: 'Mensaje de ejemplo para tu IA',
+    prompt: 'Usando las instrucciones adjuntas, crea una evaluación sobre el capítulo adjunto.',
+    languageNote: (language) => `Se pedirá a la IA que escriba las preguntas en ${language}.`,
+    copyPrompt: 'Copiar mensaje',
+    preview: 'Ver el archivo de instrucciones',
+    copyFailed: 'Este navegador no permite copiar. Usa Descargar, o abre Mémo en Chrome o Safari y vuelve a intentarlo.',
+    sharedByCopy: 'Este navegador no permite compartir, así que se copiaron las instrucciones. Pégalas en tu aplicación de IA.'
+  },
+  outline: {
+    start: 'Empezar',
+    continue: 'Continuar',
+    submit: 'Entregar',
+    reset: 'Reiniciar evaluación',
+    resetTitle: '¿Reiniciar la evaluación?',
+    resetMsg: 'Se borrarán todas las respuestas, marcas y comprobaciones de esta evaluación. Las preguntas y opciones se volverán a mezclar. Las puntuaciones anteriores se conservan.',
+    answered: 'Respondidas',
+    remaining: 'Pendientes',
+    flagged: 'Marcadas',
+    flaggedOnly: 'Solo marcadas',
+    sectionLine: (n, label, q) => `Sección ${n}: ${label}, ${preguntas(q)}`,
+    sectionOnly: (n) => `Sección ${n}`,
+    unsupported: 'Esta sección necesita una versión más reciente de Mémo.',
+    history: 'Intentos anteriores',
+    attemptLine: (n, c, total) => `Intento ${n}: ${c}/${total}`,
+    notFound: 'No se pudo abrir esta evaluación.',
+    noneFlagged: 'No hay preguntas marcadas.'
+  },
+  question: {
+    of: (i, n) => `${i} / ${n}`,
+    check: 'Comprobar',
+    showAnswer: 'Ver respuesta',
+    explain: 'Explicación',
+    hideExplain: 'Volver a la pregunta',
+    retry: 'Reintentar pregunta',
+    flag: 'Marcar',
+    unflag: 'Quitar marca',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    outline: 'Índice',
+    submit: 'Entregar',
+    correct: '¡Correcto!',
+    wrong: 'No del todo, inténtalo de nuevo',
+    revealed: 'Se muestra la respuesta correcta',
+    locked: 'Respuesta bloqueada. Usa Reintentar para volver a intentarlo.',
+    chooseOne: 'Elige una respuesta',
+    chooseMany: 'Selecciona todas las correctas',
+    trueLabel: 'Verdadero',
+    falseLabel: 'Falso',
+    matchHint: 'Toca un elemento de la izquierda y después su pareja a la derecha.',
+    typeAnswer: 'Escribe tu respuesta',
+    bankHint: 'Toca una palabra para completar el espacio seleccionado.',
+    nameBankHint: 'Toca la respuesta correcta.',
+    explanation: 'Explicación',
+    yourAnswer: 'Tu respuesta',
+    correctAnswer: 'Respuesta correcta',
+    noAnswer: 'Sin respuesta',
+    review: 'Revisión',
+    submitTitle: '¿Entregar la evaluación?',
+    submitUnanswered: (n) =>
+      p(n, { one: 'Hay 1 pregunta sin responder. ¿Entregar de todos modos?', other: 'Hay # preguntas sin responder. ¿Entregar de todos modos?' }),
+    submitAll: 'Se calificarán tus respuestas.',
+    accepted: 'También válido'
+  },
+  results: {
+    title: 'Resultados',
+    score: (c, n) => `${c} de ${n} correctas`,
+    correct: 'Correctas',
+    wrong: 'Incorrectas',
+    unanswered: 'Sin responder',
+    flagged: 'Marcadas',
+    all: 'Todas',
+    bySection: 'Por sección',
+    again: 'Practicar de nuevo',
+    outline: 'Volver al índice',
+    none: 'No hay preguntas en esta lista.',
+    great: '¡Muy bien!',
+    good: '¡Buen trabajo!',
+    keepGoing: '¡Sigue practicando!'
+  },
+  bin: {
+    title: 'Papelera',
+    empty: 'La papelera está vacía.',
+    emptyBin: 'Vaciar papelera',
+    emptyTitle: '¿Vaciar la papelera?',
+    emptyMsg: 'Todo lo que hay en la papelera se eliminará para siempre. No se puede deshacer.',
+    deleteForever: 'Eliminar para siempre',
+    deleteTitle: '¿Eliminar para siempre?',
+    deleteMsg: 'No se puede deshacer.',
+    folder: (n) => p(n, { one: 'Carpeta con 1 evaluación', other: 'Carpeta con # evaluaciones' }),
+    deleted: (d) => `eliminado el ${d}`
+  },
+  settings: {
+    title: 'Ajustes',
+    appearance: 'Apariencia',
+    theme: 'Tema',
+    themes: { system: 'Sistema', light: 'Claro', dark: 'Oscuro' },
+    motion: 'Animaciones',
+    motions: { full: 'Completas', reduced: 'Reducidas', off: 'Desactivadas' },
+    language: 'Idioma',
+    profile: 'Perfil',
+    profileName: 'Tu nombre',
+    storage: 'Almacenamiento',
+    persisted: 'Protegido contra la limpieza automática del navegador.',
+    notPersisted: 'El navegador podría borrar los datos de Mémo si el teléfono se queda sin espacio. Instalar Mémo suele protegerlos.',
+    clearWarning: 'Si borras los datos del sitio en este navegador, se borrará todo lo que hay en Mémo.',
+    used: (mb) => `${mb} MB en uso`,
+    install: 'Instalar',
+    installed: 'Mémo está instalado.',
+    iosInstall: 'En iPhone o iPad: toca el botón Compartir en Safari y luego «Añadir a pantalla de inicio».',
+    about: 'Acerca de',
+    version: (v) => `Versión ${v}`,
+    privacy: 'Privacidad',
+    privacyText:
+      'Mémo guarda todo en este dispositivo y no envía nada a ningún sitio. No hay cuentas, ni seguimiento, ni servidores. Tus evaluaciones, respuestas y ajustes nunca salen de tu teléfono.'
+  },
+  update: {
+    ready: 'Hay una nueva versión de Mémo.',
+    reload: 'Recargar',
+    offlineReady: 'Mémo está listo para funcionar sin conexión.'
+  }
+};

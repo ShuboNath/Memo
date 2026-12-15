@@ -6,7 +6,7 @@
   import { confirmDialog } from '../lib/app.svelte';
   import { go, href } from '../lib/router.svelte';
   import { getModule } from '../questionTypes/registry';
-  import { t } from '../i18n/en';
+  import { t, shortDate } from '../i18n/index.svelte';
 
   let { id }: { id: string } = $props();
   let flaggedOnly = $state(false);
@@ -55,9 +55,7 @@
     if (ok) await resetCurrent();
   }
 
-  function when(ts: number | null): string {
-    return ts ? new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
-  }
+  const when = (ts: number | null) => shortDate(ts);
 </script>
 
 <TopBar title={session.assessment?.label ?? ''} backTo="#/">
@@ -73,7 +71,7 @@
     <p class="muted center">{t.outline.notFound}</p>
   {:else if ready && session.parsed}
     {@const parsed = session.parsed}
-    {#if parsed.description}<p class="desc">{parsed.description}</p>{/if}
+    {#if parsed.description}<p class="desc content-text">{parsed.description}</p>{/if}
 
     <div class="stats">
       <div><strong>{s.answered}</strong><span>{t.outline.answered}</span></div>
@@ -97,9 +95,9 @@
       {@const shown = flaggedOnly ? items.filter((o) => session.answers[o.questionKey]?.flagged) : items}
       {#if !flaggedOnly || shown.length}
         <section class="card sec" class:off={!sec.supported}>
-          <p class="eyebrow">{sec.supported ? t.outline.sectionLine(sec.index, getModule(sec.type)?.label ?? sec.type, sec.questions.length) : t.outline.sectionOnly(sec.index)}</p>
-          <h2>{sec.title}</h2>
-          {#if sec.description}<p class="muted">{sec.description}</p>{/if}
+          <p class="eyebrow">{sec.supported ? t.outline.sectionLine(sec.index, t.types[sec.type] ?? getModule(sec.type)?.label ?? sec.type, sec.questions.length) : t.outline.sectionOnly(sec.index)}</p>
+          <h2 class="content-text">{sec.title}</h2>
+          {#if sec.description}<p class="muted content-text">{sec.description}</p>{/if}
           {#if !sec.supported}
             <p class="muted"><Icon name="info" size={16} /> {t.outline.unsupported}</p>
           {:else}
@@ -108,7 +106,7 @@
                 {@const n = items.indexOf(o) + 1}
                 <button
                   class="q {chipState(o.questionKey)}"
-                  aria-label="Question {n}"
+                  aria-label={t.a11y.question(n)}
                   onclick={() => open(o.questionKey)}
                 >
                   {n}
@@ -245,7 +243,7 @@
   .flag {
     position: absolute;
     top: -7px;
-    right: -7px;
+    inset-inline-end: -7px;
     display: grid;
     place-items: center;
     width: 20px;

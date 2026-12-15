@@ -9,7 +9,7 @@
   import { confirmDialog } from '../lib/app.svelte';
   import { go, href } from '../lib/router.svelte';
   import { duration } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let { id, attemptId }: { id: string; attemptId: string } = $props();
 
@@ -124,7 +124,7 @@
                   stroke={3}
                 />{:else}–{/if}
             </span>
-            <span class="qt"><span class="muted">{item.n}.</span> {textOf(item.questionKey)}</span>
+            <span class="qt"><span class="muted">{item.n}.</span> <span class="content-text">{textOf(item.questionKey)}</span></span>
             {#if item.flagged}<span class="fl"><Icon name="flag" size={16} /></span>{/if}
             <Icon name="next" size={18} />
           </a>
@@ -216,6 +216,9 @@
     height: 100%;
     background: var(--correct);
     transform-origin: left;
+  }
+  :global([dir='rtl']) .track div {
+    transform-origin: right;
     transition: transform 700ms var(--ease);
   }
   .filters {

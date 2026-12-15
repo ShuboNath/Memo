@@ -2,7 +2,7 @@
   import type { ViewProps } from '../contract';
   import type { TrueFalseQuestion, TrueFalseResponse } from './logic';
   import Icon from '../../components/Icon.svelte';
-  import { t } from '../../i18n/en';
+  import { t } from '../../i18n/index.svelte';
 
   let { question, shuffle, response, locked, showCorrect, onchange }: ViewProps<TrueFalseQuestion, TrueFalseResponse> = $props();
 

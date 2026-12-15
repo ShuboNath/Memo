@@ -1,8 +1,30 @@
-// All on-screen text lives here, so Mémo can be translated by adding another
-// file with the same shape (e.g. fr.ts) and switching to it.
+// English text. Every other language file in this folder has exactly the same
+// shape (the Strings type below), so the app can switch between them.
 
-export const t = {
+export const en = {
   appName: 'Mémo',
+  language: {
+    button: 'Language',
+    title: 'Choose your language',
+    confirm: 'Confirm'
+  },
+  types: {
+    MCQ: 'Multiple choice',
+    TRUE_FALSE: 'True or false',
+    MATCH: 'Match the following',
+    FILL_BLANKS: 'Fill in the blanks',
+    NAME: 'Name the following'
+  } as Record<string, string>,
+  a11y: {
+    folders: 'Folders',
+    sort: 'Sort',
+    wordBank: 'Word bank',
+    blank: (n: number) => `Blank ${n}`,
+    leftItems: 'Left items',
+    rightItems: 'Right items',
+    matchedWith: (text: string, n: number) => `${text}, matched with ${n}`,
+    question: (n: number) => `Question ${n}`
+  },
   common: {
     back: 'Back',
     cancel: 'Cancel',
@@ -94,6 +116,8 @@ export const t = {
     share: 'Share to AI app',
     promptTitle: 'Example message for your AI',
     prompt: 'Using the attached instructions, create an assessment on the attached chapter.',
+    /** Shown above the instruction file: the AI writes the assessment in the app's language. */
+    languageNote: (language: string) => `The AI will be asked to write the questions in ${language}.`,
     copyPrompt: 'Copy message',
     preview: 'Show the instruction file',
     copyFailed: 'This browser blocks copying. Use Download, or open Mémo in Chrome or Safari and try again.',
@@ -188,6 +212,7 @@ export const t = {
     themes: { system: 'System', light: 'Light', dark: 'Dark' },
     motion: 'Animations',
     motions: { full: 'Full', reduced: 'Reduced', off: 'Off' },
+    language: 'Language',
     profile: 'Profile',
     profileName: 'Your name',
     storage: 'Storage',
@@ -210,3 +235,5 @@ export const t = {
     offlineReady: 'Mémo is ready to work offline.'
   }
 };
+
+export type Strings = typeof en;

@@ -3,7 +3,7 @@
   import type { FillQuestion, FillResponse, FillSettings } from './logic';
   import { bankText } from '../common';
   import { matchesAny } from '../../engine/normalise';
-  import { t } from '../../i18n/en';
+  import { t } from '../../i18n/index.svelte';
 
   let { question, section, sectionShuffle, response, locked, showCorrect, onchange }: ViewProps<FillQuestion, FillResponse> = $props();
 
@@ -46,7 +46,7 @@
 </script>
 
 {#if bankMode && !showCorrect}
-  <div class="bank" role="group" aria-label="Word bank">
+  <div class="bank" role="group" aria-label={t.a11y.wordBank}>
     {#each words as w (w.key)}
       <button class="word" class:used={usedHere.has(w.key)} disabled={locked} onclick={() => pickWord(w.key)}>{w.text}</button>
     {/each}
@@ -66,7 +66,7 @@
           class:correct={showCorrect && isRight(k)}
           class:wrong={showCorrect && !isRight(k)}
           disabled={locked}
-          aria-label="Blank {k.slice(1)}"
+          aria-label={t.a11y.blank(Number(k.slice(1)))}
           onclick={() => tapSlot(k)}>{given(k) || '   '}</button
         >
       {:else}
@@ -77,7 +77,7 @@
           style="width: {Math.max(6, Math.min(18, ans.length + 2))}ch"
           value={current[k] ?? ''}
           readonly={locked}
-          aria-label="Blank {k.slice(1)}"
+          aria-label={t.a11y.blank(Number(k.slice(1)))}
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"

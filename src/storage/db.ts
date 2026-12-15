@@ -13,6 +13,8 @@ export type MotionSetting = 'full' | 'reduced' | 'off';
 export interface ProfileSettings {
   theme: ThemeSetting;
   motion: MotionSetting;
+  /** Language code such as 'en' or 'ar'. Empty = not chosen yet (use the phone's language). */
+  language: string;
 }
 
 export interface Profile {

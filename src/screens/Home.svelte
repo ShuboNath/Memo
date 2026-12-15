@@ -8,11 +8,11 @@
   import Welcome from './Welcome.svelte';
   import * as repo from '../storage/repo';
   import type { Folder, LibraryItem } from '../storage/repo';
-  import { app, toast, promptDialog, confirmDialog, chooseDialog } from '../lib/app.svelte';
+  import { app, toast, promptDialog, confirmDialog, chooseDialog, languagePicker } from '../lib/app.svelte';
   import { go, href } from '../lib/router.svelte';
   import { install, promptInstall } from '../pwa/install.svelte';
   import { duration } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let { folderId }: { folderId: string | null } = $props();
 
@@ -138,6 +138,7 @@
 
 <TopBar title={folder ? folder.name : t.appName}>
   {#snippet actions()}
+    <button class="icon-btn" aria-label={t.language.button} title={t.language.button} onclick={() => (languagePicker.open = true)}><Icon name="globe" /></button>
     <a class="icon-btn" href={href('instructions')} aria-label={t.home.instructions}><Icon name="book" /></a>
     <a class="icon-btn" href={href('bin')} aria-label={t.home.bin}><Icon name="trash" /></a>
     <a class="icon-btn" href={href('settings')} aria-label={t.home.settings}><Icon name="settings" /></a>
@@ -164,7 +165,7 @@
     <input class="input" type="search" placeholder={t.home.search} bind:value={query} aria-label={t.home.search} />
   </div>
 
-  <div class="folders" role="toolbar" aria-label="Folders">
+  <div class="folders" role="toolbar" aria-label={t.a11y.folders}>
     <a class="chip" href="#/" aria-current={!folderId ? 'page' : undefined}>{t.home.all}</a>
     {#each folders as f (f.id)}
       <a class="chip" href={href('folder', f.id)} aria-current={folderId === f.id ? 'page' : undefined}><Icon name="folder" size={16} />{f.name}</a>
@@ -181,7 +182,7 @@
     {:else}
       <h2 class="section-title">{t.home.title}</h2>
     {/if}
-    <div class="segmented sort" role="group" aria-label="Sort">
+    <div class="segmented sort" role="group" aria-label={t.a11y.sort}>
       <button aria-pressed={sort === 'newest'} onclick={() => (sort = 'newest')}>{t.home.sortNewest}</button>
       <button aria-pressed={sort === 'name'} onclick={() => (sort = 'name')}>{t.home.sortName}</button>
     </div>
@@ -204,7 +205,7 @@
         <a class="item" href={href('a', item.assessment.id)}>
           <ProgressRing value={ring(item)} colour={item.answered === null && item.lastScore ? 'var(--correct)' : 'var(--accent)'} />
           <div class="grow">
-            <strong>{item.assessment.label}</strong>
+            <strong class="content-text">{item.assessment.label}</strong>
             <span class="muted small">{t.home.questions(item.assessment.questionCount)}</span>
             <span class="muted small">{meta(item)}</span>
           </div>
@@ -249,11 +250,11 @@
   }
   .search :global(svg) {
     position: absolute;
-    left: 14px;
+    inset-inline-start: 14px;
     top: 14px;
   }
   .search input {
-    padding-left: 44px;
+    padding-inline-start: 44px;
     border-radius: 999px;
     background: var(--surface);
   }
@@ -284,7 +285,7 @@
   .folder-actions {
     display: flex;
     gap: 4px;
-    margin-left: -12px;
+    margin-inline-start: -12px;
   }
   .sort {
     width: 170px;
@@ -307,7 +308,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
   .item {
     flex: 1;
@@ -345,7 +346,7 @@
   }
   .fab {
     position: fixed;
-    right: max(16px, calc((100vw - var(--max)) / 2 + 16px));
+    inset-inline-end: max(16px, calc((100vw - var(--max)) / 2 + 16px));
     bottom: calc(20px + env(safe-area-inset-bottom));
     min-height: 56px;
     padding: 0 22px 0 18px;

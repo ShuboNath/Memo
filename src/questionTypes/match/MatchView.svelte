@@ -3,7 +3,7 @@
   import type { MatchQuestion, MatchResponse } from './logic';
   import Icon from '../../components/Icon.svelte';
   import { normalise } from '../../engine/normalise';
-  import { t } from '../../i18n/en';
+  import { t } from '../../i18n/index.svelte';
 
   let { question, shuffle, response, locked, showCorrect, onchange }: ViewProps<MatchQuestion, MatchResponse> = $props();
 
@@ -74,7 +74,7 @@
 {:else}
   <p class="qhint">{t.question.matchHint}</p>
   <div class="cols">
-    <div class="col" role="group" aria-label="Left items">
+    <div class="col" role="group" aria-label={t.a11y.leftItems}>
       {#each left as l, i (l.key)}
         {@const paired = Boolean(current[l.key])}
         <button
@@ -91,7 +91,7 @@
         </button>
       {/each}
     </div>
-    <div class="col" role="group" aria-label="Right items">
+    <div class="col" role="group" aria-label={t.a11y.rightItems}>
       {#each right as r (r.key)}
         {@const owner = leftFor(r.key)}
         {@const n = owner ? numberOf(owner) : -1}
@@ -100,7 +100,7 @@
           class:paired={owner !== null}
           style="--c:{n >= 0 ? COLOURS[n % COLOURS.length] : 'var(--border)'}"
           disabled={locked}
-          aria-label={owner ? `${r.text}, matched with ${n + 1}` : r.text}
+          aria-label={owner ? t.a11y.matchedWith(r.text, n + 1) : r.text}
           onclick={() => tapRight(r.key)}
         >
           <span class="txt">{r.text}</span>
@@ -131,7 +131,7 @@
     border-radius: 12px;
     border: 1.5px solid var(--border);
     background: var(--bg);
-    text-align: left;
+    text-align: start;
     font-size: 0.95rem;
     transition:
       transform 120ms var(--ease),

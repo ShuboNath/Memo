@@ -2,7 +2,7 @@
   import { fade, scale } from 'svelte/transition';
   import { dialogs, closeDialog } from '../lib/app.svelte';
   import { duration } from '../theme/theme';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let value = $state('');
   let inputEl: HTMLInputElement | undefined = $state();

@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
   import { back } from '../lib/router.svelte';
-  import { t } from '../i18n/en';
+  import { t } from '../i18n/index.svelte';
 
   let {
     title,
@@ -18,7 +18,7 @@
         <Icon name="back" />
       </button>
     {/if}
-    <h1>{title}</h1>
+    <h1 class="content-text">{title}</h1>
     <div class="actions">
       {@render actions?.()}
     </div>

@@ -3,6 +3,7 @@
 import type { Profile, ProfileSettings } from '../storage/repo';
 import * as repo from '../storage/repo';
 import { setTheme } from '../theme/theme';
+import { applyLanguage, detectLanguage } from '../i18n/index.svelte';
 
 export const app = $state({
   ready: false,
@@ -11,6 +12,12 @@ export const app = $state({
 
 export async function startApp(): Promise<void> {
   const p = await repo.initStorage();
+  // First launch: use the phone's language if Mémo supports it, and remember it.
+  if (!p.settings.language) {
+    p.settings.language = detectLanguage();
+    await repo.updateProfileSettings(p.id, { language: p.settings.language });
+  }
+  await applyLanguage(p.settings.language);
   app.profile = p;
   setTheme(p.settings.theme, p.settings.motion);
   app.ready = true;
@@ -23,9 +30,16 @@ export function profileId(): string {
 export async function changeSettings(s: Partial<ProfileSettings>): Promise<void> {
   if (!app.profile) return;
   await repo.updateProfileSettings(app.profile.id, s);
+  if (s.language) {
+    await applyLanguage(s.language);
+    dismissToast();
+  }
   app.profile = { ...app.profile, settings: { ...app.profile.settings, ...s } };
   setTheme(app.profile.settings.theme, app.profile.settings.motion);
 }
+
+/** Whether the language picker is open. */
+export const languagePicker = $state({ open: false });
 
 /* --------------------------------------------------------------- toasts */
 

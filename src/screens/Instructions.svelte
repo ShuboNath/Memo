@@ -1,13 +1,14 @@
 <script lang="ts">
   import TopBar from '../components/TopBar.svelte';
   import Icon from '../components/Icon.svelte';
-  import instructions from '../assets/Memo_Assessment_Instructions.txt?raw';
   import { toast } from '../lib/app.svelte';
   import { copyText, shareTextFile } from '../lib/clipboard';
-  import { t } from '../i18n/en';
+  import { instructionsForAi, INSTRUCTIONS_FILE_NAME as FILE_NAME } from '../lib/instructions';
+  import { t, lang, languageOf } from '../i18n/index.svelte';
 
   // The instruction file is bundled into the app, so it is always available offline.
-  const FILE_NAME = 'Memo_Assessment_Instructions.txt';
+  // Students receive it with a line on top asking for the app's language.
+  const instructions = $derived(instructionsForAi(lang.code));
 
   async function copy(text: string) {
     toast((await copyText(text)) ? t.common.copied : t.instructions.copyFailed);
@@ -37,6 +38,7 @@
 
 <div class="page">
   <p class="lead">{t.instructions.lead}</p>
+  <p class="note">{t.instructions.languageNote(languageOf(lang.code).native)}</p>
 
   <ol class="steps">
     {#each t.instructions.steps as s, i (i)}
@@ -68,6 +70,11 @@
   .lead {
     font-size: 1.05rem;
     margin: 18px 0 8px;
+  }
+  .note {
+    margin: 0 0 12px;
+    color: var(--text-2);
+    font-size: 0.95rem;
   }
   .steps {
     list-style: none;
@@ -125,7 +132,7 @@
   }
   .chev {
     display: flex;
-    margin-left: auto;
+    margin-inline-start: auto;
     transition: transform 200ms var(--ease);
   }
   .preview[open] .chev {
