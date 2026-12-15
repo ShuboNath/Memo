@@ -241,6 +241,28 @@ export const it: Strings = {
     lead: "Nuovo su Mémo? Segui gli argomenti in ordine, partendo dal numero 1. Tocca un argomento per aprirlo.",
     instructionsButton: "Ottieni il file di istruzioni",
     howToRead: "Le parole in grassetto sono i nomi dei pulsanti di Mémo. I piccoli disegni mostrano come sono fatti quei pulsanti.",
+    demo: {
+      label: "Esempio animato di questi passaggi. Gli stessi passaggi sono scritti sotto.",
+      tapStep: "Tocca un passaggio per vederlo nell’esempio.",
+      play: "Avvia l’esempio",
+      pause: "Metti in pausa l’esempio",
+      browser: "Browser",
+      aiApp: "Chat IA",
+      installApp: "Installare l’app?",
+      addToHome: "Aggiungi alla schermata Home",
+      add: "Aggiungi",
+      share: "Condividi",
+      newChat: "Nuova chat",
+      message: "Messaggio",
+      photos: "Foto",
+      files: "File",
+      aiReply: "Ecco la tua verifica.",
+      quizName: "Le piante",
+      question: "Di cosa hanno bisogno le piante per produrre il loro cibo?",
+      options: ["Luce del sole", "Sabbia", "Sale"],
+      why: "Le piante usano l’energia della luce del sole per trasformare acqua e aria in zucchero.",
+      saved: "Risposta salvata"
+    },
     topics: [
       {
         title: "Cosa fa Mémo",

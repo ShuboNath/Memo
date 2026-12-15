@@ -31,7 +31,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - A library with folders, search and a recycle bin.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.
 - Ten interface languages: English, Spanish, French, Italian, Turkish, Ukrainian, Arabic (right to left), Hindi, Bengali and Simplified Chinese. Mémo starts in the phone's language when it is supported, and the globe button on the home screen switches at any time. The AI is asked to write assessments in the chosen language.
-- A built-in user manual behind the help button on the home screen: thirteen numbered topics, written for people new to apps, that name the real buttons and show their icons in every language.
+- A built-in user manual behind the help button on the home screen: thirteen numbered topics, written for people new to apps, that name the real buttons and show their icons in every language. Topics 2 to 7 open with an animated example: a small drawn phone where a fingertip taps through each step while the matching written step lights up.
 - Light, dark and system themes, and an animation setting (full, reduced or off).
 - Installable to the home screen, and fully usable offline.
 
@@ -98,6 +98,7 @@ When a new version is published, users who open the app while online see a "new 
 │  ├─ lib/                  Router, app state, the open assessment, clipboard helpers
 │  ├─ screens/              One component per screen
 │  ├─ components/           Shared interface pieces
+│  ├─ help/                 Animated examples for the user manual
 │  ├─ theme/                Colours, layout styles and motion settings
 │  ├─ i18n/                 All text shown on screen
 │  └─ pwa/                  Install prompt and update handling
@@ -362,6 +363,17 @@ Add the new type to `src/assets/Memo_Assessment_Instructions.txt`: its template,
 
 Assessments made before the change never contain the new type, so they keep working. An older copy of the app that receives the new type shows that section as needing an update and still runs the rest of the assessment.
 
+## The animated examples in Help
+
+The examples are drawn with HTML and CSS, not recorded, so they are tiny, work offline, use the student's language, follow light and dark mode, and mirror for right-to-left languages. They live in `src/help/`:
+
+- `DemoPlayer.svelte` moves the fingertip, taps, and moves on to the next step. With full animations it plays by itself; with reduced or no animations it waits for Play and the finger jumps instead of gliding. It pauses when the page is hidden or the example is out of view.
+- `demos/*.svelte` draw one topic each. A demo receives `step` (which written step) and `phase` (how many taps have happened) and marks the element to tap next with `data-tap="0"`, `"1"` and so on.
+- `demos/index.ts` maps topics to demos and says how many taps each step has.
+- Screens of other apps (the browser, the share menu, the AI chat) are simplified look-alikes, not copies of any real product, so they stay correct when those apps change.
+
+To add an example to another topic, write a view in `demos/`, give it one branch per written step, mark its tap targets, and add it to `DEMOS` with one `taps` entry per step. Labels come from the language packs (`help.demo` and the real button names), so a new example needs no new text unless it shows something new.
+
 ## Adding a language
 
 1. Copy `src/i18n/en.ts` to `src/i18n/<code>.ts`, for example `pt.ts`, and translate every value. Keep the keys and the shape. TypeScript reports anything missing.
@@ -392,7 +404,7 @@ New settings can be added to `ProfileSettings` with a default value in `DEFAULT_
 - `tests/unit/parser.test.ts` covers extraction, every question type, problem reporting, normalisation, shuffling and scoring.
 - `tests/unit/storage.test.ts` runs the storage layer against an in-memory IndexedDB: first launch, a full attempt with checks and retries, submit, reset, folders, the recycle bin and rebuilding the parse cache.
 - `tests/unit/help.test.ts` checks that every button name and icon in the user manual exists, in every language.
-- `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots. `tests/e2e/languages.mjs` covers language detection, the picker and right-to-left layout, and `tests/e2e/help.mjs` opens the user manual in English and Arabic.
+- `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots. `tests/e2e/languages.mjs` covers language detection, the picker and right-to-left layout, and `tests/e2e/help.mjs` opens the user manual in English and Arabic and checks that the animated examples play, follow a tapped step, pause, and wait for Play when the phone asks for reduced motion.
 
 To run the walkthrough:
 

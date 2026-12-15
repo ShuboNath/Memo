@@ -241,6 +241,28 @@ export const es: Strings = {
     lead: "¿Eres nuevo en Mémo? Sigue los temas en orden, empezando por el número 1. Toca un tema para abrirlo.",
     instructionsButton: "Obtener el archivo de instrucciones",
     howToRead: "Las palabras en negrita son nombres de botones de Mémo. Los dibujos pequeños muestran cómo son esos botones.",
+    demo: {
+      label: "Ejemplo animado de estos pasos. Los mismos pasos están escritos debajo.",
+      tapStep: "Toca un paso para verlo en el ejemplo.",
+      play: "Reproducir ejemplo",
+      pause: "Pausar ejemplo",
+      browser: "Navegador",
+      aiApp: "Chat de IA",
+      installApp: "¿Instalar la aplicación?",
+      addToHome: "Añadir a pantalla de inicio",
+      add: "Añadir",
+      share: "Compartir",
+      newChat: "Nuevo chat",
+      message: "Mensaje",
+      photos: "Fotos",
+      files: "Archivos",
+      aiReply: "Aquí tienes tu evaluación.",
+      quizName: "Las plantas",
+      question: "¿Qué necesitan las plantas para fabricar su alimento?",
+      options: ["Luz solar", "Arena", "Sal"],
+      why: "Las plantas usan la energía de la luz solar para convertir el agua y el aire en azúcar.",
+      saved: "Respuesta guardada"
+    },
     topics: [
       {
         title: "Qué hace Mémo",

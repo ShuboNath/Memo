@@ -236,6 +236,29 @@ export const en = {
     lead: 'New to Mémo? Follow the topics in order, starting with number 1. Tap a topic to open it.',
     instructionsButton: 'Get the instruction file',
     howToRead: 'Words in bold are the names of buttons in Mémo. The small pictures show what the buttons look like.',
+    /** The animated examples shown above the steps of some topics. */
+    demo: {
+      label: 'Animated example of these steps. The same steps are written below it.',
+      tapStep: 'Tap a step to see it in the example.',
+      play: 'Play example',
+      pause: 'Pause example',
+      browser: 'Browser',
+      aiApp: 'AI chat',
+      installApp: 'Install app?',
+      addToHome: 'Add to Home Screen',
+      add: 'Add',
+      share: 'Share',
+      newChat: 'New chat',
+      message: 'Message',
+      photos: 'Photos',
+      files: 'Files',
+      aiReply: 'Here is your assessment.',
+      quizName: 'Plants',
+      question: 'What do plants need to make their food?',
+      options: ['Sunlight', 'Sand', 'Salt'],
+      why: 'Plants use the energy in sunlight to turn water and air into sugar.',
+      saved: 'Answer saved'
+    },
     topics: [
       {
         title: 'What Mémo does',

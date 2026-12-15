@@ -231,6 +231,28 @@ export const tr: Strings = {
     lead: "Mémo’da yeni misin? Konuları 1 numaradan başlayarak sırayla izle. Açmak için bir konuya dokun.",
     instructionsButton: "Talimat dosyasını al",
     howToRead: "Kalın yazılan kelimeler Mémo’daki düğmelerin adlarıdır. Küçük resimler bu düğmelerin nasıl göründüğünü gösterir.",
+    demo: {
+      label: "Bu adımların hareketli örneği. Aynı adımlar aşağıda yazılıdır.",
+      tapStep: "Örnekte görmek için bir adıma dokun.",
+      play: "Örneği oynat",
+      pause: "Örneği duraklat",
+      browser: "Tarayıcı",
+      aiApp: "Yapay zeka sohbeti",
+      installApp: "Uygulama yüklensin mi?",
+      addToHome: "Ana Ekrana Ekle",
+      add: "Ekle",
+      share: "Paylaş",
+      newChat: "Yeni sohbet",
+      message: "Mesaj",
+      photos: "Fotoğraflar",
+      files: "Dosyalar",
+      aiReply: "İşte sınavın.",
+      quizName: "Bitkiler",
+      question: "Bitkiler besinlerini üretmek için neye ihtiyaç duyar?",
+      options: ["Güneş ışığı", "Kum", "Tuz"],
+      why: "Bitkiler, suyu ve havayı şekere dönüştürmek için güneş ışığının enerjisini kullanır.",
+      saved: "Yanıt kaydedildi"
+    },
     topics: [
       {
         title: "Mémo ne yapar",

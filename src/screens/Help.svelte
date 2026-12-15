@@ -6,10 +6,18 @@
   import { href } from '../lib/router.svelte';
   import { duration } from '../theme/theme';
   import { t } from '../i18n/index.svelte';
+  import DemoPlayer from '../help/DemoPlayer.svelte';
+  import { DEMOS } from '../help/demos';
 
   // The first topic starts open so a new user sees how the manual works.
   let open = $state<number | null>(0);
-  const toggle = (i: number) => (open = open === i ? null : i);
+  // The step the animated example is showing, so its written step lights up.
+  let demoStep = $state(0);
+  let player = $state<{ goTo: (s: number) => void } | undefined>();
+  const toggle = (i: number) => {
+    open = open === i ? null : i;
+    demoStep = 0;
+  };
 </script>
 
 <TopBar title={t.help.title} backTo="#/" />
@@ -30,11 +38,24 @@
           <span class="chev" aria-hidden="true"><Icon name="next" size={20} /></span>
         </button>
         {#if open === i}
-          <ol class="steps" id="topic-{i}" transition:slide={{ duration: duration(200) }}>
-            {#each topic.steps as step, s (s)}
-              <li><span class="snum">{s + 1}</span><span class="stext"><HelpText text={step} /></span></li>
-            {/each}
-          </ol>
+          <div id="topic-{i}" transition:slide={{ duration: duration(200) }}>
+            {#if DEMOS[i]}
+              <DemoPlayer demo={DEMOS[i]} bind:step={demoStep} bind:this={player} />
+            {/if}
+            <ol class="steps">
+              {#each topic.steps as step, s (s)}
+                {#if DEMOS[i]}
+                  <li class:now={demoStep === s}>
+                    <button class="steprow" onclick={() => player?.goTo(s)}>
+                      <span class="snum">{s + 1}</span><span class="stext"><HelpText text={step} /></span>
+                    </button>
+                  </li>
+                {:else}
+                  <li><span class="snum">{s + 1}</span><span class="stext"><HelpText text={step} /></span></li>
+                {/if}
+              {/each}
+            </ol>
+          </div>
         {/if}
       </li>
     {/each}
@@ -114,6 +135,28 @@
     gap: 12px;
     align-items: flex-start;
     line-height: 1.6;
+  }
+  .steprow {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    width: 100%;
+    margin: -6px -8px;
+    padding: 6px 8px;
+    box-sizing: content-box;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    text-align: start;
+    line-height: 1.6;
+    transition: background 200ms;
+  }
+  .now .steprow {
+    background: var(--select-bg);
+  }
+  .now .snum {
+    background: var(--primary);
+    color: var(--on-primary);
   }
   .snum {
     flex: none;

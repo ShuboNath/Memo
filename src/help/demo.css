@@ -1,0 +1,558 @@
+/* Mock phone screens for the animated examples in Help. Everything is scoped to
+   .demo so it can't leak into the real app, and uses the theme's colours so the
+   examples follow light and dark mode. Logical properties keep RTL correct. */
+
+.demo {
+  --frame: #1b2333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 2px;
+}
+[data-theme='dark'] .demo {
+  --frame: #3a4763;
+}
+.demo .phone {
+  position: relative;
+  width: 236px;
+  height: 420px;
+  border: 7px solid var(--frame);
+  border-radius: 32px;
+  background: var(--bg);
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text);
+  user-select: none;
+  box-shadow: var(--shadow);
+}
+.demo .screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.demo .status {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 20px;
+  padding-inline: 14px;
+  font-size: 9px;
+  font-weight: 700;
+  direction: ltr;
+}
+.demo .status i {
+  display: inline-block;
+  width: 22px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.demo .bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 12px;
+}
+.demo .bar .grow {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.demo .ib {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  flex: none;
+}
+.demo .body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  min-height: 0;
+}
+.demo .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+}
+.demo .btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.demo .btn.block {
+  display: flex;
+  width: 100%;
+}
+.demo .card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 8px;
+}
+.demo .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo .grow {
+  flex: 1;
+  min-width: 0;
+}
+.demo .muted {
+  color: var(--text-2);
+}
+.demo .b {
+  font-weight: 800;
+}
+.demo .line {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  width: var(--w, 100%);
+}
+.demo .lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.demo .ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 3px solid var(--surface-2);
+  flex: none;
+}
+.demo .fab {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 10px;
+  box-shadow: var(--shadow);
+}
+.demo .scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 35%);
+}
+.demo .sheet {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 10px 10px 14px;
+  border-radius: 16px 16px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -4px 20px rgb(0 0 0 / 20%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.demo .sheet .grip {
+  width: 30px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  align-self: center;
+}
+.demo .item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.demo .dialog {
+  position: absolute;
+  inset-inline: 18px;
+  top: 34%;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.demo .toast {
+  position: absolute;
+  inset-inline: 30px;
+  inset-block-end: 58px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #1b2333;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+.demo .apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 6px;
+  padding: 18px 10px;
+}
+.demo .app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  text-align: center;
+}
+.demo .app .tile {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  overflow: hidden;
+}
+.demo .app .tile img {
+  width: 100%;
+  height: 100%;
+}
+.demo .tile.ai {
+  background: #10a37f22;
+  color: #0f8a6c;
+}
+.demo .tile.web {
+  background: #3e8dfd22;
+  color: var(--accent);
+}
+.demo .homebg {
+  background: linear-gradient(160deg, #cfe0fb, #eef3fb 60%);
+}
+[data-theme='dark'] .demo .homebg {
+  background: linear-gradient(160deg, #1c2a48, #0f1728 60%);
+}
+.demo .url {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 10px;
+}
+.demo .toolbar {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 34px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+}
+.demo .composer {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 8px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.demo .composer .field {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 24px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.demo .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  font-size: 9px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.demo .chip.fname {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.demo .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.demo .thumb {
+  width: 34px;
+  height: 26px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #e9dcc0, #c9b48a);
+  flex: none;
+}
+.demo .bubble {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 7px 9px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.demo .code {
+  border-radius: 8px;
+  background: #0b1220;
+  color: #d7e3f7;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  overflow: hidden;
+  direction: ltr;
+  text-align: left;
+}
+.demo .code .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 4px 3px 8px;
+  background: #1b2740;
+  color: #9fb0cc;
+}
+.demo .code pre {
+  margin: 0;
+  padding: 6px 8px;
+  font: inherit;
+  white-space: pre;
+}
+.demo .pastebox {
+  border: 1.5px dashed var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 76px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  white-space: pre;
+  overflow: hidden;
+  direction: ltr;
+  text-align: left;
+}
+.demo .qcard {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.demo .opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  font-weight: 600;
+}
+.demo .opt .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  flex: none;
+}
+.demo .opt.sel {
+  border-color: var(--primary);
+  background: var(--select-bg);
+}
+.demo .opt.sel .dot {
+  border-color: var(--primary);
+  background: radial-gradient(var(--primary) 45%, transparent 50%);
+}
+.demo .opt.ok {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+}
+.demo .opt.bad {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+}
+.demo .banner {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.demo .banner.ok {
+  background: var(--correct-bg);
+  color: var(--correct);
+}
+.demo .banner.bad {
+  background: var(--wrong-bg);
+  color: var(--wrong);
+}
+.demo .banner.info {
+  background: var(--select-bg);
+  color: var(--primary);
+}
+.demo .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.demo .actions .btn {
+  min-height: 24px;
+  padding: 3px 8px;
+  font-size: 10px;
+}
+.demo .foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 12px;
+  border-top: 1px solid var(--border);
+}
+.demo .dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.demo .dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--text-2);
+  animation: demo-dot 1s infinite;
+}
+.demo .dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.demo .dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes demo-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+.demo .caret::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  margin-inline-start: 1px;
+  vertical-align: -2px;
+  background: var(--accent);
+}
+.demo .pop {
+  animation: demo-pop 400ms var(--ease) both;
+}
+@keyframes demo-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+[data-motion='off'] .demo .pop,
+[data-motion='off'] .demo .dots i {
+  animation: none;
+}
+
+/* The fingertip that shows where to tap. */
+.demo .finger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 55%);
+  border: 2px solid rgb(11 18 32 / 60%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    transform var(--move, 600ms) var(--ease),
+    opacity 200ms;
+}
+.demo .finger::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--accent);
+  opacity: 0;
+}
+.demo .finger.press::after {
+  animation: demo-ripple 500ms ease-out;
+}
+.demo .finger.press {
+  background: rgb(62 141 253 / 45%);
+}
+@keyframes demo-ripple {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Undo the real app's styles for classes the mock screens share with it. */
+.demo .btn {
+  border: none;
+  transition: none;
+  font-size: inherit;
+}
+.demo .opt {
+  width: auto;
+  min-height: 0;
+  transition: none;
+}
+.demo .chip {
+  min-height: 0;
+  border: none;
+}
+.demo .field {
+  margin: 0;
+}
+.demo .field > span {
+  font-weight: inherit;
+  font-size: inherit;
+}
+.demo .body > .url {
+  flex: none;
+}

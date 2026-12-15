@@ -229,6 +229,28 @@ export const zh: Strings = {
     lead: "第一次用 Mémo？请按顺序阅读下面的主题，从第 1 个开始。点一个主题即可打开。",
     instructionsButton: "获取说明文件",
     howToRead: "粗体字是 Mémo 中按钮的名称。小图标表示这些按钮的样子。",
+    demo: {
+      label: "这些步骤的动画示例。下面写有相同的步骤。",
+      tapStep: "点一个步骤，即可在示例中查看。",
+      play: "播放示例",
+      pause: "暂停示例",
+      browser: "浏览器",
+      aiApp: "AI 聊天",
+      installApp: "安装应用？",
+      addToHome: "添加到主屏幕",
+      add: "添加",
+      share: "分享",
+      newChat: "新对话",
+      message: "消息",
+      photos: "照片",
+      files: "文件",
+      aiReply: "这是你的测验。",
+      quizName: "植物",
+      question: "植物需要什么来制造自己的食物？",
+      options: ["阳光", "沙子", "盐"],
+      why: "植物利用阳光的能量，把水和空气变成糖。",
+      saved: "答案已保存"
+    },
     topics: [
       {
         title: "Mémo 能做什么",
