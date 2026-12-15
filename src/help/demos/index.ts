@@ -20,7 +20,7 @@ export type Demo = {
 export const DEMOS: Record<number, Demo> = {
   1: { view: Install, taps: [1, 2, 3, 1] },
   2: { view: GetFile, taps: [1, 2, 1, 0], hold: [1300, 1500, 1300, 2600] },
-  3: { view: AskAi, taps: [2, 3, 2, 1, 1], hold: [1300, 1300, 1300, 2800, 3000] },
+  3: { view: AskAi, taps: [2, 3, 2, 1, 1, 1], hold: [1300, 1300, 1300, 2800, 2200, 3000] },
   4: { view: Bring, taps: [1, 1, 1, 1, 2] },
   5: { view: Answer, taps: [1, 1, 1, 1, 0], hold: [1300, 1300, 1300, 1300, 2400] },
   6: { view: Check, taps: [1, 3, 1, 2, 1] }

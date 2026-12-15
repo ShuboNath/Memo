@@ -253,6 +253,7 @@ export const en = {
       photos: 'Photos',
       files: 'Files',
       aiReply: 'Here is your assessment.',
+      preference: "Only multiple choice, 15 questions.",
       quizName: 'Plants',
       question: 'What do plants need to make their food?',
       options: ['Sunlight', 'Sand', 'Salt'],
@@ -295,6 +296,7 @@ export const en = {
           'Tap the attach button in the AI app (usually + or a paper clip). Choose photos of your book pages, a document or your notes.',
           'Add the instruction file too. If you copied it, press and hold in the message box, then tap Paste.',
           'Write a short message, for example: “Using the attached instructions, create an assessment on the attached chapter.”',
+          "You can also tell the AI what you want. A quiz can have up to 100 questions. For example:\n- “Only multiple choice and true or false.”\n- “Make 15 questions.”\n- “Make it harder” or “Keep it simple.”\n- “Focus on the part about photosynthesis.”\n- “Let me type the answers instead of choosing from a list.”",
           'Send the message and wait until the AI has finished writing.'
         ]
       },

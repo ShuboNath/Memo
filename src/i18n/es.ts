@@ -257,6 +257,7 @@ export const es: Strings = {
       photos: "Fotos",
       files: "Archivos",
       aiReply: "Aquí tienes tu evaluación.",
+      preference: "Solo opción múltiple, 15 preguntas.",
       quizName: "Las plantas",
       question: "¿Qué necesitan las plantas para fabricar su alimento?",
       options: ["Luz solar", "Arena", "Sal"],
@@ -299,6 +300,7 @@ export const es: Strings = {
           "Toca el botón de adjuntar de la aplicación de IA (normalmente + o un clip). Elige fotos de las páginas de tu libro, un documento o tus apuntes.",
           "Añade también el archivo de instrucciones. Si lo copiaste, mantén pulsado el cuadro de mensaje y toca Pegar.",
           "Escribe un mensaje corto, por ejemplo: «Usando las instrucciones adjuntas, crea una evaluación sobre el capítulo adjunto».",
+          "También puedes decirle a la IA lo que quieres. Un cuestionario puede tener hasta 100 preguntas. Por ejemplo:\n- «Solo opción múltiple y verdadero o falso.»\n- «Haz 15 preguntas.»\n- «Hazlo más difícil» o «Que sea sencillo.»\n- «Céntrate en la parte sobre la fotosíntesis.»\n- «Déjame escribir las respuestas en lugar de elegirlas de una lista.»",
           "Envía el mensaje y espera a que la IA termine de escribir."
         ]
       },

@@ -52,3 +52,16 @@ describe('user manual', () => {
     });
   }
 });
+
+describe('animated examples', () => {
+  it('have one entry per written step', async () => {
+    // Read the table as text so the test does not need to load Svelte views.
+    const src = readFileSync(new URL('../../src/help/demos/index.ts', import.meta.url), 'utf8');
+    for (const m of src.matchAll(/^\s*(\d+): \{ view: \w+, taps: \[([\d, ]+)\](?:, hold: \[([\d, ]+)\])?/gm)) {
+      const topic = en.help.topics[Number(m[1])];
+      const taps = m[2].split(',').length;
+      expect(taps, `topic ${Number(m[1]) + 1} taps`).toBe(topic.steps.length);
+      if (m[3]) expect(m[3].split(',').length, `topic ${Number(m[1]) + 1} hold`).toBe(topic.steps.length);
+    }
+  });
+});

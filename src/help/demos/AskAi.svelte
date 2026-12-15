@@ -11,21 +11,24 @@
   let { step, phase }: { step: number; phase: number } = $props();
   const d = (ms: number) => ({ duration: duration(ms) });
 
-  // Step 4 types the message out letter by letter; step 5 shows the AI "thinking".
+  // Step 4 types the message out letter by letter, step 5 adds what the student
+  // wants, and step 6 sends it and shows the AI "thinking".
   let typed = $state(0);
   let replied = $state(false);
   const prompt = $derived(t.instructions.prompt);
+  const withPreference = $derived(`${prompt} ${t.help.demo.preference}`);
   $effect(() => {
-    if (step !== 3 || phase < 1) return void (typed = 0);
-    const full = prompt.length;
+    if ((step !== 3 && step !== 4) || phase < 1) return void (typed = 0);
+    const from = step === 3 ? 0 : prompt.length;
+    const full = step === 3 ? prompt.length : withPreference.length;
     if (!useSlide()) return void (typed = full);
-    typed = 0;
+    typed = from;
     const id = setInterval(() => (typed < full ? (typed += 1) : clearInterval(id)), 32);
     return () => clearInterval(id);
   });
   $effect(() => {
     replied = false;
-    if (step !== 4 || phase < 1) return;
+    if (step !== 5 || phase < 1) return;
     const id = setTimeout(() => (replied = true), useSlide() ? 1100 : 0);
     return () => clearTimeout(id);
   });
@@ -62,13 +65,21 @@
       {/if}
     {:else if step === 3}
       <AiChat photo file fieldTap={0} text={prompt.slice(0, typed)} caret={phase === 1 && typed < prompt.length} />
+    {:else if step === 4}
+      <AiChat
+        photo
+        file
+        fieldTap={0}
+        text={phase === 0 ? prompt : withPreference.slice(0, typed)}
+        caret={phase === 1 && typed < withPreference.length}
+      />
     {:else}
       <AiChat
         photo={phase === 0}
         file={phase === 0}
-        text={phase === 0 ? prompt : ''}
+        text={phase === 0 ? withPreference : ''}
         sendTap={0}
-        sent={phase >= 1 ? { photo: true, file: true, text: prompt } : null}
+        sent={phase >= 1 ? { photo: true, file: true, text: withPreference } : null}
         reply={phase < 1 ? 'none' : replied ? 'done' : 'typing'}
       />
     {/if}

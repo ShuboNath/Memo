@@ -257,6 +257,7 @@ export const it: Strings = {
       photos: "Foto",
       files: "File",
       aiReply: "Ecco la tua verifica.",
+      preference: "Solo scelta multipla, 15 domande.",
       quizName: "Le piante",
       question: "Di cosa hanno bisogno le piante per produrre il loro cibo?",
       options: ["Luce del sole", "Sabbia", "Sale"],
@@ -299,6 +300,7 @@ export const it: Strings = {
           "Tocca il pulsante per allegare nell’app di IA (di solito + o una graffetta). Scegli le foto delle pagine del libro, un documento o i tuoi appunti.",
           "Aggiungi anche il file di istruzioni. Se l’hai copiato, tieni premuto nella casella del messaggio e tocca Incolla.",
           "Scrivi un breve messaggio, per esempio: «Usando le istruzioni allegate, crea una verifica sul capitolo allegato.»",
+          "Puoi anche dire all’IA cosa vuoi. Un quiz può avere fino a 100 domande. Per esempio:\n- «Solo scelta multipla e vero o falso.»\n- «Fai 15 domande.»\n- «Rendilo più difficile» oppure «Tienilo semplice.»\n- «Concentrati sulla parte sulla fotosintesi.»\n- «Fammi scrivere le risposte invece di sceglierle da un elenco.»",
           "Invia il messaggio e aspetta che l’IA finisca di scrivere."
         ]
       },

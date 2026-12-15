@@ -11,7 +11,7 @@
   let { step, phase }: { step: number; phase: number } = $props();
   const d = (ms: number) => ({ duration: duration(ms) });
   const pasted = '@@BEGIN ASSESSMENT\nFORMAT: 1\nTITLE: ...\n@@SECTION\nTYPE: MCQ\nQ: ...';
-  const sent = $derived({ photo: true, file: true, text: t.instructions.prompt });
+  const sent = $derived({ photo: true, file: true, text: `${t.instructions.prompt} ${t.help.demo.preference}` });
 </script>
 
 {#snippet importer(filled: boolean, pasteTap?: number, saveTap?: number)}

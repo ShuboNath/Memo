@@ -247,6 +247,7 @@ export const tr: Strings = {
       photos: "Fotoğraflar",
       files: "Dosyalar",
       aiReply: "İşte sınavın.",
+      preference: "Yalnızca çoktan seçmeli, 15 soru.",
       quizName: "Bitkiler",
       question: "Bitkiler besinlerini üretmek için neye ihtiyaç duyar?",
       options: ["Güneş ışığı", "Kum", "Tuz"],
@@ -289,6 +290,7 @@ export const tr: Strings = {
           "Yapay zeka uygulamasındaki ekleme düğmesine dokun (genellikle + ya da ataş). Kitap sayfalarının fotoğraflarını, bir belgeyi ya da notlarını seç.",
           "Talimat dosyasını da ekle. Kopyaladıysan mesaj kutusuna uzun bas ve Yapıştır’a dokun.",
           "Kısa bir mesaj yaz, örneğin: “Ekteki talimatları kullanarak ekteki bölüm hakkında bir sınav hazırla.”",
+          "Yapay zekaya ne istediğini de söyleyebilirsin. Bir sınavda en fazla 100 soru olabilir. Örneğin:\n- “Yalnızca çoktan seçmeli ve doğru yanlış soruları.”\n- “15 soru hazırla.”\n- “Daha zor yap” ya da “Basit tut.”\n- “Fotosentez bölümüne odaklan.”\n- “Yanıtları listeden seçmek yerine yazayım.”",
           "Mesajı gönder ve yapay zeka yazmayı bitirene kadar bekle."
         ]
       },
