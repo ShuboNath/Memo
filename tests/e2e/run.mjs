@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.argv[2] || 'playwright');
 const SHOTS = process.argv[3] || '/tmp/memo-shots';
-const BASE = process.env.BASE || 'http://localhost:4173/';
+const BASE = 'http://localhost:4173/';
 mkdirSync(SHOTS, { recursive: true });
 
 const browser = await chromium.launch();
@@ -21,7 +21,7 @@ const step = (s) => console.log('•', s);
 const pause = (ms = 450) => page.waitForTimeout(ms);
 
 await page.goto(BASE);
-await page.waitForSelector('text=Pick your AI');
+await page.waitForSelector('text=Get the instructions');
 await pause(600);
 await shot('01-welcome');
 step('welcome shown');

@@ -193,7 +193,7 @@
       <h3>{query ? t.home.emptySearch : t.home.empty}</h3>
       {#if !query}
         <p class="muted">{t.home.emptyHint}</p>
-        <a class="btn primary" href={href('create')}><Icon name="plus" size={20} />{t.home.newAssessment}</a>
+        <a class="btn" href={href('instructions')}><Icon name="book" size={20} />{t.home.instructions}</a>
       {/if}
     </div>
   {/if}
@@ -215,7 +215,7 @@
   </ul>
 </div>
 
-<a class="fab btn primary" href={href('create')}><Icon name="plus" />{t.home.newAssessment}</a>
+<a class="fab btn primary" href={href('import')}><Icon name="plus" />{t.home.import}</a>
 
 {#if showWelcome}
   <Welcome onclose={closeWelcome} />
