@@ -28,10 +28,11 @@ export const t = {
     deleteFolderMsg: (n: number) =>
       n ? `The folder and the ${n} assessment${n === 1 ? '' : 's'} in it will move to the recycle bin.` : 'The folder will move to the recycle bin.',
     import: 'Import',
+    newAssessment: 'New assessment',
     sortNewest: 'Newest',
     sortName: 'A–Z',
     empty: 'No assessments yet',
-    emptyHint: 'Get the instructions, ask your AI to make an assessment, then import it here.',
+    emptyHint: 'Tap New assessment, choose your AI and send it your study material. Mémo imports the result for you.',
     emptySearch: 'Nothing matches your search.',
     questions: (n: number) => `${n} question${n === 1 ? '' : 's'}`,
     inProgress: (a: number, n: number) => `In progress: ${a}/${n} answered`,
@@ -50,13 +51,53 @@ export const t = {
   },
   welcome: {
     cards: [
-      { title: 'Get the instructions', body: 'Mémo has a small instruction file. Share or copy it into any AI chatbot.' },
-      { title: 'Ask your AI', body: 'Give the AI your chapter or notes plus the instructions, and ask it to create an assessment.' },
-      { title: 'Paste here', body: 'Copy the AI’s answer into Mémo and practise – anywhere, even offline.' }
+      { title: 'Pick your AI', body: 'Tap New assessment and choose ChatGPT, Gemini or another AI. Mémo copies a ready-made message and opens the AI for you.' },
+      { title: 'Attach and send', body: 'In the AI app, attach photos of your chapter or a document, paste the message and send it.' },
+      { title: 'Copy and come back', body: 'Copy the AI’s whole reply and return to Mémo. Mémo finds the assessment and imports it, ready to practise, even offline.' }
     ],
     next: 'Next',
     start: 'Get started',
     sample: 'A sample assessment is already in your library so you can try Mémo now.'
+  },
+  create: {
+    title: 'New assessment',
+    lead: 'Choose the AI you use. Mémo copies a ready-made message and opens the AI for you.',
+    wishes: 'Anything specific? (optional)',
+    wishesPlaceholder: 'For example: 25 questions, only chapter 3, no true or false',
+    opens: (site: string) => `Opens ${site}`,
+    copyOnly: 'Copies the message; you open the app',
+    copiedTitle: (name: string) => `Message copied. Now, in ${name}:`,
+    copiedTitleOther: 'Message copied. Now, in your AI app:',
+    steps: [
+      'Attach photos of your chapter, a document or your notes.',
+      'Paste the message and send it.',
+      'When the answer is ready, copy the whole reply and come back to Mémo.'
+    ],
+    open: (name: string) => `Open ${name}`,
+    openAgain: (name: string) => `Open ${name} again`,
+    paste: 'Paste the AI’s reply',
+    copyAgain: 'Copy the message again',
+    copyFailed: 'Mémo could not copy the message here. Select it below and copy it yourself.',
+    shareHint: 'On Android you can also use Share in the AI app and choose Mémo.',
+    haveOne: 'Already have an assessment?',
+    importIt: 'Import it',
+    manual: 'Prefer to do it by hand?',
+    manualLink: 'Get the instruction file'
+  },
+  detect: {
+    banner: 'Back from your AI? Copy its whole reply, then tap Paste.',
+    paste: 'Paste',
+    dismiss: 'Stop waiting',
+    foundTitle: 'Assessment found',
+    foundMsg: (title: string, n: number) => `“${title}” with ${n} question${n === 1 ? '' : 's'}. Import it?`,
+    import: 'Import',
+    problemsTitle: 'Assessment found, with problems',
+    problemsMsg: 'Some questions have problems. Review them before importing?',
+    review: 'Review',
+    imported: 'Assessment imported',
+    duplicate: 'You already have this assessment',
+    nothing: 'No assessment on the clipboard yet. Copy the AI’s whole reply, then tap Paste again.',
+    blocked: 'Mémo could not read the clipboard. Go to Import and paste the reply there.'
   },
   importer: {
     title: 'Import assessment',
