@@ -78,7 +78,8 @@ export const en = {
     ],
     next: 'Next',
     start: 'Get started',
-    sample: 'A sample assessment is already in your library so you can try Mémo now.'
+    sample: 'A sample assessment is already in your library so you can try Mémo now.',
+    helpHint: 'Need help? Tap {help} at the top of the home screen at any time.'
   },
   importer: {
     title: 'Import assessment',
@@ -228,6 +229,132 @@ export const en = {
     privacy: 'Privacy',
     privacyText:
       'Mémo stores everything on this device and sends nothing anywhere. There are no accounts, no tracking and no servers. Your assessments, answers and settings never leave your phone.'
+  },
+  help: {
+    title: 'Help',
+    button: 'Help',
+    lead: 'New to Mémo? Follow the topics in order, starting with number 1. Tap a topic to open it.',
+    instructionsButton: 'Get the instruction file',
+    howToRead: 'Words in bold are the names of buttons in Mémo. The small pictures show what the buttons look like.',
+    topics: [
+      {
+        title: 'What Mémo does',
+        steps: [
+          'Mémo turns your study material into practice quizzes.',
+          'An AI chat app, such as ChatGPT or Gemini, writes the questions for you.',
+          'Mémo shows the questions one at a time, checks your answers and gives you a score.',
+          'Once a quiz is in Mémo, you can practise it again and again, even without internet.'
+        ]
+      },
+      {
+        title: 'Put Mémo on your home screen',
+        steps: [
+          'Open Mémo in Chrome on Android, or in Safari on iPhone.',
+          'Android: when you see [[home.install]] on the home screen, tap [[settings.install]] {install}. Then confirm.',
+          'iPhone: tap the Share button {share} at the bottom of Safari. Scroll down, tap “Add to Home Screen”, then tap “Add”.',
+          'Mémo now has its own icon on your phone. Next time, open Mémo from that icon.'
+        ]
+      },
+      {
+        title: 'Get the instruction file',
+        steps: [
+          'Tap [[help.instructionsButton]] at the top of this page.',
+          'Tap [[instructions.share]] {share} and choose your AI app, for example ChatGPT or Gemini.',
+          'If sharing does not work, tap [[common.copy]] {clipboard}. You will paste it into the AI app later.',
+          'The instruction file tells the AI exactly how to write questions that Mémo can read.'
+        ]
+      },
+      {
+        title: 'Ask an AI to make your quiz',
+        steps: [
+          'Open your AI app, for example ChatGPT or Gemini, and start a new chat.',
+          'Tap the attach button in the AI app (usually + or a paper clip). Choose photos of your book pages, a document or your notes.',
+          'Add the instruction file too. If you copied it, press and hold in the message box, then tap Paste.',
+          'Write a short message, for example: “Using the attached instructions, create an assessment on the attached chapter.”',
+          'Send the message and wait until the AI has finished writing.'
+        ]
+      },
+      {
+        title: 'Bring the quiz into Mémo',
+        steps: [
+          'In the AI app, find the box that starts with @@BEGIN ASSESSMENT. Tap its copy button (usually two small squares).',
+          'Open Mémo and tap [[home.import]] {plus} at the bottom of the home screen.',
+          'Tap [[importer.pasteButton]] {clipboard}. If nothing appears, press and hold in the big box, then tap Paste.',
+          'Mémo shows the name of the quiz and how many questions it has. Check the name, then tap [[importer.save]].',
+          'On Android you can also tap Share in the AI app and choose Mémo. The quiz opens in Mémo, ready to save.'
+        ]
+      },
+      {
+        title: 'Answer the questions',
+        steps: [
+          'On the home screen, tap your quiz. You see the list of its sections.',
+          'Tap [[outline.start]]. The first question appears on a card.',
+          'Tap your answer. Some questions ask you to type a word, tap a word from a list, or match items on the left with items on the right.',
+          'Tap [[question.next]] {next} to go to the next question, or {back} to go back. You can also swipe the card sideways.',
+          'Your answers are saved straight away. If you close Mémo, you can continue later where you stopped.'
+        ]
+      },
+      {
+        title: 'Check an answer and learn from it',
+        steps: [
+          'Tap [[question.check]] {check} to see if your answer is right.',
+          'Green with a tick means correct. Red with a cross means not yet: change your answer and tap [[question.check]] again.',
+          'Stuck? Tap [[question.showAnswer]] {eye} to see the correct answer.',
+          'Tap [[question.explain]] {bulb} to turn the card over and read why. Tap [[question.hideExplain]] to turn it back.',
+          'Tap [[question.retry]] {refresh} to clear the question and try it again.'
+        ]
+      },
+      {
+        title: 'Mark questions to come back to',
+        steps: [
+          'Not sure about a question? Tap the flag {flag} at the top of the screen.',
+          'Tap the list button {list} at the top to see all the questions. Marked questions show a small flag.',
+          'Tap [[outline.flagged]] in the list to show only the marked questions, then tap a number to go to that question.'
+        ]
+      },
+      {
+        title: 'Finish and see your score',
+        steps: [
+          'When you have answered everything, tap [[question.submit]] on the last question, or in the list.',
+          'Mémo shows your score and how you did in each section.',
+          'Tap [[results.wrong]] to see only the questions you got wrong. Tap a question to see your answer, the correct answer and the explanation.'
+        ]
+      },
+      {
+        title: 'Practise again',
+        steps: [
+          'On the results screen, tap [[results.again]] {refresh}.',
+          'The questions and answers come in a new order, so you cannot simply remember where the right answer was.',
+          'Your earlier scores are kept under [[outline.history]] in the list of the quiz.'
+        ]
+      },
+      {
+        title: 'Keep your quizzes tidy',
+        steps: [
+          'To make a folder, tap {plus} next to [[home.all]] on the home screen, type a name and tap [[common.save]].',
+          'Tap the three dots {more} next to a quiz to rename it, move it to a folder or delete it.',
+          'Deleted quizzes go to the recycle bin {trash}. Open it from the top of the home screen to restore a quiz or delete it for good.',
+          'Use the search box {search} to find a quiz by its name.'
+        ]
+      },
+      {
+        title: 'Change the language or the look',
+        steps: [
+          'Tap the globe {globe} at the top of the home screen.',
+          'Tap your language, then tap [[language.confirm]] {check}.',
+          'Tap the settings button {settings} to choose a light or dark look, or fewer animations.'
+        ]
+      },
+      {
+        title: 'If something goes wrong',
+        steps: [
+          'Mémo says no assessment was found: go back to the AI app and copy its whole answer again, including the line @@BEGIN ASSESSMENT.',
+          'Mémo lists problems: tap [[importer.fixRequest]], paste it into the same AI chat and send it. Then bring the new answer into Mémo.',
+          'Copy or Share does not work: on the instruction page tap [[instructions.download]] {download}, then attach the downloaded file in the AI app.',
+          'Your quizzes are kept on this phone only. Clearing your browser’s data deletes them, so do not clear it.'
+        ]
+      }
+    ]
   },
   update: {
     ready: 'A new version of Mémo is ready.',

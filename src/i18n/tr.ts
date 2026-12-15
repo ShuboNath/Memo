@@ -74,7 +74,8 @@ export const tr: Strings = {
     ],
     next: 'İleri',
     start: 'Başla',
-    sample: 'Mémo’yu hemen deneyebilmen için kitaplığında örnek bir sınav var.'
+    sample: 'Mémo’yu hemen deneyebilmen için kitaplığında örnek bir sınav var.',
+    helpHint: "Yardım mı lazım? İstediğin zaman ana ekranın üstündeki {help} simgesine dokun."
   },
   importer: {
     title: 'Sınavı içe aktar',
@@ -223,6 +224,132 @@ export const tr: Strings = {
     privacy: 'Gizlilik',
     privacyText:
       'Mémo her şeyi bu cihazda saklar ve hiçbir yere bir şey göndermez. Hesap, izleme ya da sunucu yoktur. Sınavların, yanıtların ve ayarların telefonundan hiç çıkmaz.'
+  },
+  help: {
+    title: "Yardım",
+    button: "Yardım",
+    lead: "Mémo’da yeni misin? Konuları 1 numaradan başlayarak sırayla izle. Açmak için bir konuya dokun.",
+    instructionsButton: "Talimat dosyasını al",
+    howToRead: "Kalın yazılan kelimeler Mémo’daki düğmelerin adlarıdır. Küçük resimler bu düğmelerin nasıl göründüğünü gösterir.",
+    topics: [
+      {
+        title: "Mémo ne yapar",
+        steps: [
+          "Mémo, çalışma materyalini alıştırma sınavlarına dönüştürür.",
+          "ChatGPT ya da Gemini gibi bir yapay zeka sohbet uygulaması soruları senin için yazar.",
+          "Mémo soruları tek tek gösterir, yanıtlarını kontrol eder ve sana bir puan verir.",
+          "Bir sınav Mémo’ya girdikten sonra onu internet olmadan bile tekrar tekrar çalışabilirsin."
+        ]
+      },
+      {
+        title: "Mémo’yu ana ekranına ekle",
+        steps: [
+          "Mémo’yu Android’de Chrome’da, iPhone’da Safari’de aç.",
+          "Android: ana ekranda [[home.install]] yazısını görünce [[settings.install]] {install} düğmesine dokun. Sonra onayla.",
+          "iPhone: Safari’nin altındaki Paylaş düğmesine {share} dokun. Aşağı kaydır, “Ana Ekrana Ekle”ye ve sonra “Ekle”ye dokun.",
+          "Artık Mémo’nun telefonunda kendi simgesi var. Bir dahaki sefere Mémo’yu bu simgeden aç."
+        ]
+      },
+      {
+        title: "Talimat dosyasını al",
+        steps: [
+          "Bu sayfanın üstündeki [[help.instructionsButton]] düğmesine dokun.",
+          "[[instructions.share]] {share} düğmesine dokun ve ChatGPT ya da Gemini gibi yapay zeka uygulamanı seç.",
+          "Paylaşma çalışmazsa [[common.copy]] {clipboard} düğmesine dokun. Sonra onu yapay zeka uygulamasına yapıştıracaksın.",
+          "Talimat dosyası, yapay zekaya Mémo’nun okuyabileceği soruları tam olarak nasıl yazacağını söyler."
+        ]
+      },
+      {
+        title: "Yapay zekadan sınavını hazırlamasını iste",
+        steps: [
+          "ChatGPT ya da Gemini gibi yapay zeka uygulamanı aç ve yeni bir sohbet başlat.",
+          "Yapay zeka uygulamasındaki ekleme düğmesine dokun (genellikle + ya da ataş). Kitap sayfalarının fotoğraflarını, bir belgeyi ya da notlarını seç.",
+          "Talimat dosyasını da ekle. Kopyaladıysan mesaj kutusuna uzun bas ve Yapıştır’a dokun.",
+          "Kısa bir mesaj yaz, örneğin: “Ekteki talimatları kullanarak ekteki bölüm hakkında bir sınav hazırla.”",
+          "Mesajı gönder ve yapay zeka yazmayı bitirene kadar bekle."
+        ]
+      },
+      {
+        title: "Sınavı Mémo’ya getir",
+        steps: [
+          "Yapay zeka uygulamasında @@BEGIN ASSESSMENT ile başlayan kutuyu bul. Kopyalama düğmesine dokun (genellikle iki küçük kare).",
+          "Mémo’yu aç ve ana ekranın altındaki [[home.import]] {plus} düğmesine dokun.",
+          "[[importer.pasteButton]] {clipboard} düğmesine dokun. Bir şey çıkmazsa büyük kutuya uzun bas ve Yapıştır’a dokun.",
+          "Mémo sınavın adını ve kaç soru olduğunu gösterir. Adı kontrol et, sonra [[importer.save]] düğmesine dokun.",
+          "Android’de yapay zeka uygulamasında Paylaş’a dokunup Mémo’yu da seçebilirsin. Sınav kaydedilmeye hazır şekilde Mémo’da açılır."
+        ]
+      },
+      {
+        title: "Soruları yanıtla",
+        steps: [
+          "Ana ekranda sınavına dokun. Bölümlerinin listesini görürsün.",
+          "[[outline.start]] düğmesine dokun. İlk soru bir kartta görünür.",
+          "Yanıtına dokun. Bazı sorular bir kelime yazmanı, listeden bir kelimeye dokunmanı ya da soldaki öğeleri sağdakilerle eşleştirmeni ister.",
+          "Sonraki soruya geçmek için [[question.next]] {next} düğmesine, geri dönmek için {back} düğmesine dokun. Kartı yana da kaydırabilirsin.",
+          "Yanıtların hemen kaydedilir. Mémo’yu kapatırsan daha sonra kaldığın yerden devam edebilirsin."
+        ]
+      },
+      {
+        title: "Yanıtı kontrol et ve öğren",
+        steps: [
+          "Yanıtının doğru olup olmadığını görmek için [[question.check]] {check} düğmesine dokun.",
+          "Tik işaretli yeşil doğru demektir. Çarpılı kırmızı henüz değil demektir: yanıtını değiştir ve yeniden [[question.check]] düğmesine dokun.",
+          "Takıldın mı? Doğru yanıtı görmek için [[question.showAnswer]] {eye} düğmesine dokun.",
+          "Kartı çevirip nedenini okumak için [[question.explain]] {bulb} düğmesine dokun. Geri çevirmek için [[question.hideExplain]] düğmesine dokun.",
+          "Soruyu temizleyip yeniden denemek için [[question.retry]] {refresh} düğmesine dokun."
+        ]
+      },
+      {
+        title: "Dönmek istediğin soruları işaretle",
+        steps: [
+          "Bir sorudan emin değil misin? Ekranın üstündeki bayrağa {flag} dokun.",
+          "Tüm soruları görmek için üstteki liste düğmesine {list} dokun. İşaretli soruların yanında küçük bir bayrak olur.",
+          "Yalnızca işaretli soruları görmek için listede [[outline.flagged]] düğmesine dokun, sonra o soruya gitmek için bir numaraya dokun."
+        ]
+      },
+      {
+        title: "Bitir ve puanını gör",
+        steps: [
+          "Her şeyi yanıtladığında son soruda ya da listede [[question.submit]] düğmesine dokun.",
+          "Mémo puanını ve her bölümde nasıl yaptığını gösterir.",
+          "Yalnızca yanlış yaptığın soruları görmek için [[results.wrong]] düğmesine dokun. Yanıtını, doğru yanıtı ve açıklamayı görmek için bir soruya dokun."
+        ]
+      },
+      {
+        title: "Yeniden çalış",
+        steps: [
+          "Sonuçlar ekranında [[results.again]] {refresh} düğmesine dokun.",
+          "Sorular ve yanıtlar yeni bir sırayla gelir, bu yüzden doğru yanıtın yerini hatırlamak yetmez.",
+          "Önceki puanların sınavın listesinde [[outline.history]] bölümünde saklanır."
+        ]
+      },
+      {
+        title: "Sınavlarını düzenli tut",
+        steps: [
+          "Klasör oluşturmak için ana ekranda [[home.all]] yanındaki {plus} düğmesine dokun, bir ad yaz ve [[common.save]] düğmesine dokun.",
+          "Bir sınavın adını değiştirmek, onu bir klasöre taşımak ya da silmek için yanındaki üç noktaya {more} dokun.",
+          "Silinen sınavlar çöp kutusuna {trash} gider. Bir sınavı geri yüklemek ya da kalıcı olarak silmek için çöp kutusunu ana ekranın üstünden aç.",
+          "Bir sınavı adıyla bulmak için arama kutusunu {search} kullan."
+        ]
+      },
+      {
+        title: "Dili ya da görünümü değiştir",
+        steps: [
+          "Ana ekranın üstündeki küreye {globe} dokun.",
+          "Diline dokun, sonra [[language.confirm]] {check} düğmesine dokun.",
+          "Açık ya da koyu görünüm veya daha az animasyon seçmek için ayarlar düğmesine {settings} dokun."
+        ]
+      },
+      {
+        title: "Bir şey ters giderse",
+        steps: [
+          "Mémo sınav bulunamadı diyorsa: yapay zeka uygulamasına dön ve @@BEGIN ASSESSMENT satırı dahil tüm yanıtı yeniden kopyala.",
+          "Mémo sorunlar listeliyorsa: [[importer.fixRequest]] düğmesine dokun, aynı yapay zeka sohbetine yapıştır ve gönder. Sonra yeni yanıtı Mémo’ya getir.",
+          "Kopyala ya da Paylaş çalışmıyorsa: talimat sayfasında [[instructions.download]] {download} düğmesine dokun, sonra indirilen dosyayı yapay zeka uygulamasına ekle.",
+          "Sınavların yalnızca bu telefonda saklanır. Tarayıcı verilerini silmek onları da siler, bu yüzden silme."
+        ]
+      }
+    ]
   },
   update: {
     ready: 'Mémo’nun yeni sürümü hazır.',

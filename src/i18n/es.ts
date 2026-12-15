@@ -83,7 +83,8 @@ export const es: Strings = {
     ],
     next: 'Siguiente',
     start: 'Empezar',
-    sample: 'Ya tienes una evaluación de ejemplo en tu biblioteca para probar Mémo ahora.'
+    sample: 'Ya tienes una evaluación de ejemplo en tu biblioteca para probar Mémo ahora.',
+    helpHint: "¿Necesitas ayuda? Toca {help} arriba en la pantalla de inicio cuando quieras."
   },
   importer: {
     title: 'Importar evaluación',
@@ -233,6 +234,132 @@ export const es: Strings = {
     privacy: 'Privacidad',
     privacyText:
       'Mémo guarda todo en este dispositivo y no envía nada a ningún sitio. No hay cuentas, ni seguimiento, ni servidores. Tus evaluaciones, respuestas y ajustes nunca salen de tu teléfono.'
+  },
+  help: {
+    title: "Ayuda",
+    button: "Ayuda",
+    lead: "¿Eres nuevo en Mémo? Sigue los temas en orden, empezando por el número 1. Toca un tema para abrirlo.",
+    instructionsButton: "Obtener el archivo de instrucciones",
+    howToRead: "Las palabras en negrita son nombres de botones de Mémo. Los dibujos pequeños muestran cómo son esos botones.",
+    topics: [
+      {
+        title: "Qué hace Mémo",
+        steps: [
+          "Mémo convierte tu material de estudio en cuestionarios para practicar.",
+          "Una aplicación de chat con IA, como ChatGPT o Gemini, escribe las preguntas por ti.",
+          "Mémo muestra las preguntas una a una, comprueba tus respuestas y te da una puntuación.",
+          "Cuando un cuestionario está en Mémo, puedes practicarlo una y otra vez, incluso sin internet."
+        ]
+      },
+      {
+        title: "Pon Mémo en tu pantalla de inicio",
+        steps: [
+          "Abre Mémo en Chrome si tienes Android, o en Safari si tienes iPhone.",
+          "Android: cuando veas [[home.install]] en la pantalla de inicio, toca [[settings.install]] {install}. Después confirma.",
+          "iPhone: toca el botón Compartir {share} en la parte de abajo de Safari. Baja, toca «Añadir a pantalla de inicio» y luego «Añadir».",
+          "Ahora Mémo tiene su propio icono en tu teléfono. La próxima vez, ábrelo desde ese icono."
+        ]
+      },
+      {
+        title: "Consigue el archivo de instrucciones",
+        steps: [
+          "Toca [[help.instructionsButton]] arriba en esta página.",
+          "Toca [[instructions.share]] {share} y elige tu aplicación de IA, por ejemplo ChatGPT o Gemini.",
+          "Si compartir no funciona, toca [[common.copy]] {clipboard}. Después lo pegarás en la aplicación de IA.",
+          "El archivo de instrucciones le dice a la IA exactamente cómo escribir preguntas que Mémo pueda leer."
+        ]
+      },
+      {
+        title: "Pide a una IA que haga tu cuestionario",
+        steps: [
+          "Abre tu aplicación de IA, por ejemplo ChatGPT o Gemini, y empieza un chat nuevo.",
+          "Toca el botón de adjuntar de la aplicación de IA (normalmente + o un clip). Elige fotos de las páginas de tu libro, un documento o tus apuntes.",
+          "Añade también el archivo de instrucciones. Si lo copiaste, mantén pulsado el cuadro de mensaje y toca Pegar.",
+          "Escribe un mensaje corto, por ejemplo: «Usando las instrucciones adjuntas, crea una evaluación sobre el capítulo adjunto».",
+          "Envía el mensaje y espera a que la IA termine de escribir."
+        ]
+      },
+      {
+        title: "Lleva el cuestionario a Mémo",
+        steps: [
+          "En la aplicación de IA, busca el cuadro que empieza por @@BEGIN ASSESSMENT. Toca su botón de copiar (normalmente dos cuadraditos).",
+          "Abre Mémo y toca [[home.import]] {plus} abajo en la pantalla de inicio.",
+          "Toca [[importer.pasteButton]] {clipboard}. Si no aparece nada, mantén pulsado el cuadro grande y toca Pegar.",
+          "Mémo muestra el nombre del cuestionario y cuántas preguntas tiene. Revisa el nombre y toca [[importer.save]].",
+          "En Android también puedes tocar Compartir en la aplicación de IA y elegir Mémo. El cuestionario se abre en Mémo listo para guardar."
+        ]
+      },
+      {
+        title: "Responde las preguntas",
+        steps: [
+          "En la pantalla de inicio, toca tu cuestionario. Verás la lista de sus secciones.",
+          "Toca [[outline.start]]. La primera pregunta aparece en una tarjeta.",
+          "Toca tu respuesta. Algunas preguntas te piden escribir una palabra, tocar una palabra de una lista o relacionar elementos de la izquierda con los de la derecha.",
+          "Toca [[question.next]] {next} para pasar a la siguiente pregunta, o {back} para volver. También puedes deslizar la tarjeta hacia un lado.",
+          "Tus respuestas se guardan al momento. Si cierras Mémo, puedes seguir después donde lo dejaste."
+        ]
+      },
+      {
+        title: "Comprueba una respuesta y aprende de ella",
+        steps: [
+          "Toca [[question.check]] {check} para ver si tu respuesta es correcta.",
+          "Verde con una marca significa correcto. Rojo con una cruz significa que aún no: cambia tu respuesta y toca [[question.check]] otra vez.",
+          "¿Te has atascado? Toca [[question.showAnswer]] {eye} para ver la respuesta correcta.",
+          "Toca [[question.explain]] {bulb} para dar la vuelta a la tarjeta y leer por qué. Toca [[question.hideExplain]] para volver.",
+          "Toca [[question.retry]] {refresh} para borrar la pregunta e intentarlo de nuevo."
+        ]
+      },
+      {
+        title: "Marca preguntas para volver a ellas",
+        steps: [
+          "¿No estás seguro de una pregunta? Toca la bandera {flag} en la parte de arriba de la pantalla.",
+          "Toca el botón de lista {list} arriba para ver todas las preguntas. Las marcadas tienen una banderita.",
+          "Toca [[outline.flagged]] en la lista para ver solo las preguntas marcadas y luego toca un número para ir a esa pregunta."
+        ]
+      },
+      {
+        title: "Termina y mira tu puntuación",
+        steps: [
+          "Cuando hayas respondido todo, toca [[question.submit]] en la última pregunta o en la lista.",
+          "Mémo muestra tu puntuación y cómo te fue en cada sección.",
+          "Toca [[results.wrong]] para ver solo las preguntas que fallaste. Toca una pregunta para ver tu respuesta, la respuesta correcta y la explicación."
+        ]
+      },
+      {
+        title: "Practica de nuevo",
+        steps: [
+          "En la pantalla de resultados, toca [[results.again]] {refresh}.",
+          "Las preguntas y respuestas salen en otro orden, así que no basta con recordar dónde estaba la respuesta correcta.",
+          "Tus puntuaciones anteriores se guardan en [[outline.history]], en la lista del cuestionario."
+        ]
+      },
+      {
+        title: "Mantén tus cuestionarios ordenados",
+        steps: [
+          "Para crear una carpeta, toca {plus} junto a [[home.all]] en la pantalla de inicio, escribe un nombre y toca [[common.save]].",
+          "Toca los tres puntos {more} junto a un cuestionario para cambiarle el nombre, moverlo a una carpeta o eliminarlo.",
+          "Los cuestionarios eliminados van a la papelera {trash}. Ábrela desde arriba en la pantalla de inicio para restaurar un cuestionario o eliminarlo para siempre.",
+          "Usa el cuadro de búsqueda {search} para encontrar un cuestionario por su nombre."
+        ]
+      },
+      {
+        title: "Cambia el idioma o el aspecto",
+        steps: [
+          "Toca el globo {globe} arriba en la pantalla de inicio.",
+          "Toca tu idioma y luego [[language.confirm]] {check}.",
+          "Toca el botón de ajustes {settings} para elegir un aspecto claro u oscuro, o menos animaciones."
+        ]
+      },
+      {
+        title: "Si algo sale mal",
+        steps: [
+          "Mémo dice que no encontró ninguna evaluación: vuelve a la aplicación de IA y copia otra vez toda su respuesta, incluida la línea @@BEGIN ASSESSMENT.",
+          "Mémo muestra problemas: toca [[importer.fixRequest]], pégalo en el mismo chat de IA y envíalo. Después lleva la nueva respuesta a Mémo.",
+          "Copiar o Compartir no funciona: en la página de instrucciones toca [[instructions.download]] {download} y adjunta el archivo descargado en la aplicación de IA.",
+          "Tus cuestionarios se guardan solo en este teléfono. Si borras los datos del navegador, se borran, así que no los borres."
+        ]
+      }
+    ]
   },
   update: {
     ready: 'Hay una nueva versión de Mémo.',

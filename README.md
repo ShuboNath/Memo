@@ -31,12 +31,13 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - A library with folders, search and a recycle bin.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.
 - Ten interface languages: English, Spanish, French, Italian, Turkish, Ukrainian, Arabic (right to left), Hindi, Bengali and Simplified Chinese. Mémo starts in the phone's language when it is supported, and the globe button on the home screen switches at any time. The AI is asked to write assessments in the chosen language.
+- A built-in user manual behind the help button on the home screen: thirteen numbered topics, written for people new to apps, that name the real buttons and show their icons in every language.
 - Light, dark and system themes, and an animation setting (full, reduced or off).
 - Installable to the home screen, and fully usable offline.
 
 ## How it works
 
-1. The student opens **Get instructions** in Mémo and shares, copies or downloads the instruction file.
+1. The student opens **Help** in Mémo, taps **Get the instruction file**, and shares, copies or downloads it.
 2. They give the instruction file and their study material to an AI chatbot and ask it to create an assessment.
 3. The chatbot replies with a code block that starts with `@@BEGIN ASSESSMENT`.
 4. The student pastes or shares that reply into Mémo, which checks it, saves it and opens it as a quiz.
@@ -366,7 +367,9 @@ Assessments made before the change never contain the new type, so they keep work
 1. Copy `src/i18n/en.ts` to `src/i18n/<code>.ts`, for example `pt.ts`, and translate every value. Keep the keys and the shape. TypeScript reports anything missing.
 2. Use the `plural()` helper from `src/i18n/plural.ts` for text with numbers, so each language gets its own plural forms (Arabic has six, Ukrainian three, Chinese none).
 3. Add an entry to `LANGUAGES` in `src/i18n/index.svelte.ts` with the code, the language's own name, its English name (used in the message to the AI) and its direction (`ltr` or `rtl`).
-4. Add the pack to `tests/unit/i18n.test.ts`. The test checks that it has every entry English has, with nothing empty.
+4. Add the pack to `tests/unit/i18n.test.ts` and `tests/unit/help.test.ts`. The first checks that it has every entry English has, with nothing empty. The second checks the user manual: every step must name the same buttons and icons as the English step.
+
+In the user manual (`help` in each pack), `[[question.check]]` shows the label of a real button in bold and `{check}` shows its icon. Keep these tokens exactly as they are in English and translate the words around them.
 
 For a right-to-left language, use CSS logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) in any new styles, and check the screens in that language.
 
@@ -388,7 +391,8 @@ New settings can be added to `ProfileSettings` with a default value in `DEFAULT_
 
 - `tests/unit/parser.test.ts` covers extraction, every question type, problem reporting, normalisation, shuffling and scoring.
 - `tests/unit/storage.test.ts` runs the storage layer against an in-memory IndexedDB: first launch, a full attempt with checks and retries, submit, reset, folders, the recycle bin and rebuilding the parse cache.
-- `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots.
+- `tests/unit/help.test.ts` checks that every button name and icon in the user manual exists, in every language.
+- `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots. `tests/e2e/languages.mjs` covers language detection, the picker and right-to-left layout, and `tests/e2e/help.mjs` opens the user manual in English and Arabic.
 
 To run the walkthrough:
 

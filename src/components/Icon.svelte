@@ -1,6 +1,6 @@
 <script lang="ts" module>
   // Simple stroke icons (24×24), drawn for Mémo so no icon library is needed.
-  const PATHS: Record<string, string> = {
+  export const PATHS: Record<string, string> = {
     back: 'M15 18l-6-6 6-6',
     next: 'M9 18l6-6-6-6',
     plus: 'M12 5v14M5 12h14',
@@ -29,6 +29,7 @@
     edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
     move: 'M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM10 14h6M13 11l3 3-3 3',
     install: 'M12 3v12M7 10l5 5 5-5M5 21h14',
+    help: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01',
     globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'
   };
 </script>

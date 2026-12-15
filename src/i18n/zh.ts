@@ -73,7 +73,8 @@ export const zh: Strings = {
     ],
     next: '下一步',
     start: '开始使用',
-    sample: '你的资料库里已经有一份示例测验，现在就可以试用 Mémo。'
+    sample: '你的资料库里已经有一份示例测验，现在就可以试用 Mémo。',
+    helpHint: "需要帮助？随时点主页顶部的 {help}。"
   },
   importer: {
     title: '导入测验',
@@ -221,6 +222,132 @@ export const zh: Strings = {
     version: (v) => `版本 ${v}`,
     privacy: '隐私',
     privacyText: 'Mémo 把所有内容都保存在这台设备上，不会发送到任何地方。没有账户、没有跟踪、没有服务器。你的测验、答案和设置永远不会离开你的手机。'
+  },
+  help: {
+    title: "帮助",
+    button: "帮助",
+    lead: "第一次用 Mémo？请按顺序阅读下面的主题，从第 1 个开始。点一个主题即可打开。",
+    instructionsButton: "获取说明文件",
+    howToRead: "粗体字是 Mémo 中按钮的名称。小图标表示这些按钮的样子。",
+    topics: [
+      {
+        title: "Mémo 能做什么",
+        steps: [
+          "Mémo 把你的学习资料变成练习测验。",
+          "ChatGPT、Gemini 等 AI 聊天应用会帮你出题。",
+          "Mémo 一次显示一道题，检查你的答案，并给你打分。",
+          "测验进入 Mémo 之后，你可以反复练习，没有网络也可以。"
+        ]
+      },
+      {
+        title: "把 Mémo 添加到主屏幕",
+        steps: [
+          "在安卓手机上用 Chrome 打开 Mémo，在 iPhone 上用 Safari 打开。",
+          "安卓：在主页看到“[[home.install]]”时，点 [[settings.install]] {install}，然后确认。",
+          "iPhone：点 Safari 底部的分享按钮 {share}，向下滑动，点“添加到主屏幕”，再点“添加”。",
+          "现在手机上有了 Mémo 的图标。下次请从这个图标打开 Mémo。"
+        ]
+      },
+      {
+        title: "获取说明文件",
+        steps: [
+          "点本页顶部的 [[help.instructionsButton]]。",
+          "点 [[instructions.share]] {share}，选择你的 AI 应用，例如 ChatGPT 或 Gemini。",
+          "如果无法分享，请点 [[common.copy]] {clipboard}，之后再粘贴到 AI 应用中。",
+          "说明文件会准确告诉 AI 如何出 Mémo 能读懂的题目。"
+        ]
+      },
+      {
+        title: "请 AI 帮你出测验",
+        steps: [
+          "打开你的 AI 应用，例如 ChatGPT 或 Gemini，开始一个新对话。",
+          "点 AI 应用里的附件按钮（通常是 + 或回形针），选择课本页面的照片、文档或你的笔记。",
+          "把说明文件也加进去。如果你复制了说明，请长按消息输入框，然后点“粘贴”。",
+          "写一句简短的话，例如：“请按照附件中的说明，根据附上的章节生成一份测验。”",
+          "发送消息，等 AI 写完。"
+        ]
+      },
+      {
+        title: "把测验导入 Mémo",
+        steps: [
+          "在 AI 应用中找到以 @@BEGIN ASSESSMENT 开头的方框，点它的复制按钮（通常是两个小方块）。",
+          "打开 Mémo，点主页底部的 [[home.import]] {plus}。",
+          "点 [[importer.pasteButton]] {clipboard}。如果没有出现内容，请长按大输入框，然后点“粘贴”。",
+          "Mémo 会显示测验名称和题目数量。确认名称后，点 [[importer.save]]。",
+          "在安卓手机上，你也可以在 AI 应用里点“分享”，然后选择 Mémo。测验会在 Mémo 中打开，可直接保存。"
+        ]
+      },
+      {
+        title: "答题",
+        steps: [
+          "在主页点你的测验，会看到它的各个部分。",
+          "点 [[outline.start]]，第一道题会显示在卡片上。",
+          "点你的答案。有些题需要输入一个词、从列表中点一个词，或把左边的项目和右边的项目配对。",
+          "点 [[question.next]] {next} 进入下一题，点 {back} 返回上一题。也可以左右滑动卡片。",
+          "你的答案会立即保存。即使关闭 Mémo，之后也能从中断的地方继续。"
+        ]
+      },
+      {
+        title: "检查答案，从中学习",
+        steps: [
+          "点 [[question.check]] {check} 看看答案对不对。",
+          "绿色加对勾表示答对了。红色加叉号表示还不对：改一下答案，再点一次 [[question.check]]。",
+          "想不出来？点 [[question.showAnswer]] {eye} 查看正确答案。",
+          "点 [[question.explain]] {bulb} 翻转卡片阅读原因，点 [[question.hideExplain]] 翻回来。",
+          "点 [[question.retry]] {refresh} 清除这道题，重新作答。"
+        ]
+      },
+      {
+        title: "标记要回头再看的题",
+        steps: [
+          "对某道题没把握？点屏幕顶部的旗子 {flag}。",
+          "点顶部的列表按钮 {list} 查看所有题目，已标记的题目会有一面小旗子。",
+          "在列表中点 [[outline.flagged]]，只显示已标记的题目，然后点题号跳到那道题。"
+        ]
+      },
+      {
+        title: "完成并查看成绩",
+        steps: [
+          "全部答完后，在最后一道题或列表中点 [[question.submit]]。",
+          "Mémo 会显示你的分数和每个部分的表现。",
+          "点 [[results.wrong]] 只看答错的题。点一道题，可以看到你的答案、正确答案和解析。"
+        ]
+      },
+      {
+        title: "再练一次",
+        steps: [
+          "在成绩页面点 [[results.again]] {refresh}。",
+          "题目和选项会换一个顺序，所以只记住正确答案的位置是不够的。",
+          "以前的成绩保存在测验列表的 [[outline.history]] 中。"
+        ]
+      },
+      {
+        title: "整理你的测验",
+        steps: [
+          "要新建文件夹，请点主页 [[home.all]] 旁边的 {plus}，输入名称，然后点 [[common.save]]。",
+          "点测验旁边的三个点 {more}，可以重命名、移到文件夹或删除。",
+          "删除的测验会进入回收站 {trash}。从主页顶部打开回收站，可以恢复测验或永久删除。",
+          "用搜索框 {search} 按名称查找测验。"
+        ]
+      },
+      {
+        title: "更改语言或外观",
+        steps: [
+          "点主页顶部的地球图标 {globe}。",
+          "点你的语言，然后点 [[language.confirm]] {check}。",
+          "点设置按钮 {settings}，可以选择浅色或深色外观，或减少动画。"
+        ]
+      },
+      {
+        title: "遇到问题时",
+        steps: [
+          "Mémo 提示没有找到测验：回到 AI 应用，重新复制它的完整回复，包括 @@BEGIN ASSESSMENT 这一行。",
+          "Mémo 列出了问题：点 [[importer.fixRequest]]，粘贴到同一个 AI 对话中并发送，然后把新的回复导入 Mémo。",
+          "无法复制或分享：在说明页面点 [[instructions.download]] {download}，然后在 AI 应用中附上下载的文件。",
+          "你的测验只保存在这台手机上。清除浏览器数据会删除它们，所以请不要清除。"
+        ]
+      }
+    ]
   },
   update: {
     ready: 'Mémo 有新版本了。',

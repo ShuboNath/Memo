@@ -3,6 +3,7 @@
   import { duration, useSlide } from '../theme/theme';
   import { lang } from '../i18n/index.svelte';
   import { t } from '../i18n/index.svelte';
+  import HelpText from '../components/HelpText.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
   let step = $state(0);
@@ -20,7 +21,7 @@
           <span class="num">{step + 1}</span>
           <h2>{cards[step].title}</h2>
           <p>{cards[step].body}</p>
-          {#if last}<p class="muted small">{t.welcome.sample}</p>{/if}
+          {#if last}<p class="muted small">{t.welcome.sample}</p><p class="muted small"><HelpText text={t.welcome.helpHint} /></p>{/if}
         </div>
       {/key}
     </div>

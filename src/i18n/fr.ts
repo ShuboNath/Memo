@@ -83,7 +83,8 @@ export const fr: Strings = {
     ],
     next: 'Suivant',
     start: 'Commencer',
-    sample: 'Une évaluation d’exemple est déjà dans votre bibliothèque pour essayer Mémo tout de suite.'
+    sample: 'Une évaluation d’exemple est déjà dans votre bibliothèque pour essayer Mémo tout de suite.',
+    helpHint: "Besoin d’aide ? Touchez {help} en haut de l’écran d’accueil à tout moment."
   },
   importer: {
     title: 'Importer une évaluation',
@@ -233,6 +234,132 @@ export const fr: Strings = {
     privacy: 'Confidentialité',
     privacyText:
       'Mémo enregistre tout sur cet appareil et n’envoie rien nulle part. Pas de compte, pas de suivi, pas de serveur. Vos évaluations, réponses et réglages ne quittent jamais votre téléphone.'
+  },
+  help: {
+    title: "Aide",
+    button: "Aide",
+    lead: "Vous découvrez Mémo ? Suivez les sujets dans l’ordre, en commençant par le numéro 1. Touchez un sujet pour l’ouvrir.",
+    instructionsButton: "Obtenir le fichier d’instructions",
+    howToRead: "Les mots en gras sont les noms des boutons de Mémo. Les petits dessins montrent à quoi ressemblent ces boutons.",
+    topics: [
+      {
+        title: "Ce que fait Mémo",
+        steps: [
+          "Mémo transforme votre support de cours en quiz d’entraînement.",
+          "Une application de chat avec IA, comme ChatGPT ou Gemini, écrit les questions pour vous.",
+          "Mémo affiche les questions une par une, vérifie vos réponses et vous donne un score.",
+          "Une fois un quiz dans Mémo, vous pouvez vous entraîner encore et encore, même sans internet."
+        ]
+      },
+      {
+        title: "Mettez Mémo sur votre écran d’accueil",
+        steps: [
+          "Ouvrez Mémo dans Chrome sur Android, ou dans Safari sur iPhone.",
+          "Android : quand vous voyez [[home.install]] sur l’écran d’accueil, touchez [[settings.install]] {install}. Puis confirmez.",
+          "iPhone : touchez le bouton Partager {share} en bas de Safari. Faites défiler, touchez « Sur l’écran d’accueil », puis « Ajouter ».",
+          "Mémo a maintenant sa propre icône sur votre téléphone. La prochaine fois, ouvrez Mémo depuis cette icône."
+        ]
+      },
+      {
+        title: "Récupérez le fichier d’instructions",
+        steps: [
+          "Touchez [[help.instructionsButton]] en haut de cette page.",
+          "Touchez [[instructions.share]] {share} et choisissez votre application d’IA, par exemple ChatGPT ou Gemini.",
+          "Si le partage ne fonctionne pas, touchez [[common.copy]] {clipboard}. Vous le collerez ensuite dans l’application d’IA.",
+          "Le fichier d’instructions indique à l’IA exactement comment écrire des questions que Mémo peut lire."
+        ]
+      },
+      {
+        title: "Demandez à une IA de créer votre quiz",
+        steps: [
+          "Ouvrez votre application d’IA, par exemple ChatGPT ou Gemini, et commencez une nouvelle conversation.",
+          "Touchez le bouton pour joindre un fichier dans l’application d’IA (souvent + ou un trombone). Choisissez des photos des pages de votre livre, un document ou vos notes.",
+          "Ajoutez aussi le fichier d’instructions. Si vous l’avez copié, appuyez longuement dans la zone de message, puis touchez Coller.",
+          "Écrivez un court message, par exemple : « À l’aide des instructions jointes, crée une évaluation sur le chapitre joint. »",
+          "Envoyez le message et attendez que l’IA ait fini d’écrire."
+        ]
+      },
+      {
+        title: "Importez le quiz dans Mémo",
+        steps: [
+          "Dans l’application d’IA, trouvez le cadre qui commence par @@BEGIN ASSESSMENT. Touchez son bouton de copie (souvent deux petits carrés).",
+          "Ouvrez Mémo et touchez [[home.import]] {plus} en bas de l’écran d’accueil.",
+          "Touchez [[importer.pasteButton]] {clipboard}. Si rien n’apparaît, appuyez longuement dans la grande zone, puis touchez Coller.",
+          "Mémo affiche le nom du quiz et son nombre de questions. Vérifiez le nom, puis touchez [[importer.save]].",
+          "Sur Android, vous pouvez aussi toucher Partager dans l’application d’IA et choisir Mémo. Le quiz s’ouvre dans Mémo, prêt à être enregistré."
+        ]
+      },
+      {
+        title: "Répondez aux questions",
+        steps: [
+          "Sur l’écran d’accueil, touchez votre quiz. Vous voyez la liste de ses sections.",
+          "Touchez [[outline.start]]. La première question apparaît sur une carte.",
+          "Touchez votre réponse. Certaines questions demandent de taper un mot, de toucher un mot dans une liste ou d’associer des éléments de gauche à ceux de droite.",
+          "Touchez [[question.next]] {next} pour passer à la question suivante, ou {back} pour revenir. Vous pouvez aussi faire glisser la carte sur le côté.",
+          "Vos réponses sont enregistrées tout de suite. Si vous fermez Mémo, vous pourrez reprendre plus tard là où vous vous êtes arrêté."
+        ]
+      },
+      {
+        title: "Vérifiez une réponse et apprenez",
+        steps: [
+          "Touchez [[question.check]] {check} pour savoir si votre réponse est juste.",
+          "Vert avec une coche veut dire correct. Rouge avec une croix veut dire pas encore : changez votre réponse et touchez à nouveau [[question.check]].",
+          "Bloqué ? Touchez [[question.showAnswer]] {eye} pour voir la bonne réponse.",
+          "Touchez [[question.explain]] {bulb} pour retourner la carte et lire pourquoi. Touchez [[question.hideExplain]] pour la remettre.",
+          "Touchez [[question.retry]] {refresh} pour effacer la question et réessayer."
+        ]
+      },
+      {
+        title: "Marquez des questions pour y revenir",
+        steps: [
+          "Pas sûr d’une question ? Touchez le drapeau {flag} en haut de l’écran.",
+          "Touchez le bouton de liste {list} en haut pour voir toutes les questions. Les questions marquées ont un petit drapeau.",
+          "Touchez [[outline.flagged]] dans la liste pour n’afficher que les questions marquées, puis touchez un numéro pour aller à cette question."
+        ]
+      },
+      {
+        title: "Terminez et voyez votre score",
+        steps: [
+          "Quand vous avez tout répondu, touchez [[question.submit]] sur la dernière question ou dans la liste.",
+          "Mémo affiche votre score et vos résultats pour chaque section.",
+          "Touchez [[results.wrong]] pour voir seulement les questions ratées. Touchez une question pour voir votre réponse, la bonne réponse et l’explication."
+        ]
+      },
+      {
+        title: "Entraînez-vous à nouveau",
+        steps: [
+          "Sur l’écran des résultats, touchez [[results.again]] {refresh}.",
+          "Les questions et les réponses arrivent dans un nouvel ordre : il ne suffit donc pas de se souvenir de la place de la bonne réponse.",
+          "Vos scores précédents sont conservés dans [[outline.history]], dans la liste du quiz."
+        ]
+      },
+      {
+        title: "Rangez vos quiz",
+        steps: [
+          "Pour créer un dossier, touchez {plus} à côté de [[home.all]] sur l’écran d’accueil, tapez un nom et touchez [[common.save]].",
+          "Touchez les trois points {more} à côté d’un quiz pour le renommer, le déplacer dans un dossier ou le supprimer.",
+          "Les quiz supprimés vont dans la corbeille {trash}. Ouvrez-la depuis le haut de l’écran d’accueil pour restaurer un quiz ou le supprimer définitivement.",
+          "Utilisez la zone de recherche {search} pour trouver un quiz par son nom."
+        ]
+      },
+      {
+        title: "Changez la langue ou l’apparence",
+        steps: [
+          "Touchez le globe {globe} en haut de l’écran d’accueil.",
+          "Touchez votre langue, puis [[language.confirm]] {check}.",
+          "Touchez le bouton des réglages {settings} pour choisir un affichage clair ou sombre, ou moins d’animations."
+        ]
+      },
+      {
+        title: "En cas de problème",
+        steps: [
+          "Mémo ne trouve aucune évaluation : retournez dans l’application d’IA et copiez à nouveau toute sa réponse, y compris la ligne @@BEGIN ASSESSMENT.",
+          "Mémo affiche des problèmes : touchez [[importer.fixRequest]], collez-la dans la même conversation avec l’IA et envoyez-la. Puis importez la nouvelle réponse dans Mémo.",
+          "Copier ou Partager ne fonctionne pas : sur la page des instructions, touchez [[instructions.download]] {download}, puis joignez le fichier téléchargé dans l’application d’IA.",
+          "Vos quiz sont gardés sur ce téléphone uniquement. Effacer les données du navigateur les supprime, alors ne les effacez pas."
+        ]
+      }
+    ]
   },
   update: {
     ready: 'Une nouvelle version de Mémo est disponible.',

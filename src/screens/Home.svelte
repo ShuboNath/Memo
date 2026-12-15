@@ -139,7 +139,7 @@
 <TopBar title={folder ? folder.name : t.appName}>
   {#snippet actions()}
     <button class="icon-btn" aria-label={t.language.button} title={t.language.button} onclick={() => (languagePicker.open = true)}><Icon name="globe" /></button>
-    <a class="icon-btn" href={href('instructions')} aria-label={t.home.instructions}><Icon name="book" /></a>
+    <a class="icon-btn" href={href('help')} aria-label={t.help.button} title={t.help.button}><Icon name="help" /></a>
     <a class="icon-btn" href={href('bin')} aria-label={t.home.bin}><Icon name="trash" /></a>
     <a class="icon-btn" href={href('settings')} aria-label={t.home.settings}><Icon name="settings" /></a>
   {/snippet}

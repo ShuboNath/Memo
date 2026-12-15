@@ -11,6 +11,7 @@
   import Home from './screens/Home.svelte';
   import Import from './screens/Import.svelte';
   import Instructions from './screens/Instructions.svelte';
+  import Help from './screens/Help.svelte';
   import Outline from './screens/Outline.svelte';
   import Question from './screens/Question.svelte';
   import Results from './screens/Results.svelte';
@@ -29,6 +30,8 @@
         return 'import';
       case 'instructions':
         return 'instructions';
+      case 'help':
+        return 'help';
       case 'bin':
         return 'bin';
       case 'settings':
@@ -52,6 +55,8 @@
         <Import />
       {:else if screen === 'instructions'}
         <Instructions />
+      {:else if screen === 'help'}
+        <Help />
       {:else if screen === 'bin'}
         <Bin />
       {:else if screen === 'settings'}

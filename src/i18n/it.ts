@@ -83,7 +83,8 @@ export const it: Strings = {
     ],
     next: 'Avanti',
     start: 'Inizia',
-    sample: 'Nella tua raccolta c’è già una verifica di esempio, così puoi provare subito Mémo.'
+    sample: 'Nella tua raccolta c’è già una verifica di esempio, così puoi provare subito Mémo.',
+    helpHint: "Ti serve aiuto? Tocca {help} in alto nella schermata iniziale quando vuoi."
   },
   importer: {
     title: 'Importa verifica',
@@ -233,6 +234,132 @@ export const it: Strings = {
     privacy: 'Privacy',
     privacyText:
       'Mémo salva tutto su questo dispositivo e non invia nulla da nessuna parte. Niente account, niente tracciamento, niente server. Le tue verifiche, risposte e impostazioni non lasciano mai il telefono.'
+  },
+  help: {
+    title: "Aiuto",
+    button: "Aiuto",
+    lead: "Nuovo su Mémo? Segui gli argomenti in ordine, partendo dal numero 1. Tocca un argomento per aprirlo.",
+    instructionsButton: "Ottieni il file di istruzioni",
+    howToRead: "Le parole in grassetto sono i nomi dei pulsanti di Mémo. I piccoli disegni mostrano come sono fatti quei pulsanti.",
+    topics: [
+      {
+        title: "Cosa fa Mémo",
+        steps: [
+          "Mémo trasforma il tuo materiale di studio in quiz per esercitarti.",
+          "Un’app di chat con IA, come ChatGPT o Gemini, scrive le domande per te.",
+          "Mémo mostra le domande una alla volta, controlla le tue risposte e ti dà un punteggio.",
+          "Quando un quiz è in Mémo, puoi esercitarti tutte le volte che vuoi, anche senza internet."
+        ]
+      },
+      {
+        title: "Metti Mémo nella schermata Home",
+        steps: [
+          "Apri Mémo in Chrome su Android, oppure in Safari su iPhone.",
+          "Android: quando vedi [[home.install]] nella schermata iniziale, tocca [[settings.install]] {install}. Poi conferma.",
+          "iPhone: tocca il pulsante Condividi {share} in basso in Safari. Scorri, tocca «Aggiungi alla schermata Home», poi «Aggiungi».",
+          "Ora Mémo ha la sua icona sul telefono. La prossima volta, apri Mémo da quell’icona."
+        ]
+      },
+      {
+        title: "Ottieni il file di istruzioni",
+        steps: [
+          "Tocca [[help.instructionsButton]] in alto in questa pagina.",
+          "Tocca [[instructions.share]] {share} e scegli la tua app di IA, per esempio ChatGPT o Gemini.",
+          "Se la condivisione non funziona, tocca [[common.copy]] {clipboard}. Poi lo incollerai nell’app di IA.",
+          "Il file di istruzioni dice all’IA esattamente come scrivere domande che Mémo può leggere."
+        ]
+      },
+      {
+        title: "Chiedi a un’IA di creare il tuo quiz",
+        steps: [
+          "Apri la tua app di IA, per esempio ChatGPT o Gemini, e inizia una nuova chat.",
+          "Tocca il pulsante per allegare nell’app di IA (di solito + o una graffetta). Scegli le foto delle pagine del libro, un documento o i tuoi appunti.",
+          "Aggiungi anche il file di istruzioni. Se l’hai copiato, tieni premuto nella casella del messaggio e tocca Incolla.",
+          "Scrivi un breve messaggio, per esempio: «Usando le istruzioni allegate, crea una verifica sul capitolo allegato.»",
+          "Invia il messaggio e aspetta che l’IA finisca di scrivere."
+        ]
+      },
+      {
+        title: "Porta il quiz in Mémo",
+        steps: [
+          "Nell’app di IA, trova il riquadro che inizia con @@BEGIN ASSESSMENT. Tocca il suo pulsante per copiare (di solito due quadratini).",
+          "Apri Mémo e tocca [[home.import]] {plus} in basso nella schermata iniziale.",
+          "Tocca [[importer.pasteButton]] {clipboard}. Se non appare nulla, tieni premuto nel riquadro grande e tocca Incolla.",
+          "Mémo mostra il nome del quiz e quante domande ha. Controlla il nome, poi tocca [[importer.save]].",
+          "Su Android puoi anche toccare Condividi nell’app di IA e scegliere Mémo. Il quiz si apre in Mémo, pronto da salvare."
+        ]
+      },
+      {
+        title: "Rispondi alle domande",
+        steps: [
+          "Nella schermata iniziale, tocca il tuo quiz. Vedi l’elenco delle sue sezioni.",
+          "Tocca [[outline.start]]. La prima domanda appare su una scheda.",
+          "Tocca la tua risposta. Alcune domande chiedono di scrivere una parola, toccare una parola in un elenco o abbinare elementi a sinistra con elementi a destra.",
+          "Tocca [[question.next]] {next} per passare alla domanda successiva, oppure {back} per tornare indietro. Puoi anche far scorrere la scheda di lato.",
+          "Le tue risposte vengono salvate subito. Se chiudi Mémo, potrai continuare più tardi da dove ti sei fermato."
+        ]
+      },
+      {
+        title: "Controlla una risposta e impara",
+        steps: [
+          "Tocca [[question.check]] {check} per vedere se la risposta è giusta.",
+          "Verde con un segno di spunta vuol dire corretto. Rosso con una croce vuol dire non ancora: cambia la risposta e tocca di nuovo [[question.check]].",
+          "Sei bloccato? Tocca [[question.showAnswer]] {eye} per vedere la risposta corretta.",
+          "Tocca [[question.explain]] {bulb} per girare la scheda e leggere il perché. Tocca [[question.hideExplain]] per rigirarla.",
+          "Tocca [[question.retry]] {refresh} per cancellare la domanda e riprovare."
+        ]
+      },
+      {
+        title: "Segna le domande da rivedere",
+        steps: [
+          "Non sei sicuro di una domanda? Tocca la bandierina {flag} in alto sullo schermo.",
+          "Tocca il pulsante elenco {list} in alto per vedere tutte le domande. Quelle segnate hanno una piccola bandierina.",
+          "Tocca [[outline.flagged]] nell’elenco per vedere solo le domande segnate, poi tocca un numero per andare a quella domanda."
+        ]
+      },
+      {
+        title: "Finisci e guarda il punteggio",
+        steps: [
+          "Quando hai risposto a tutto, tocca [[question.submit]] nell’ultima domanda o nell’elenco.",
+          "Mémo mostra il tuo punteggio e come sei andato in ogni sezione.",
+          "Tocca [[results.wrong]] per vedere solo le domande sbagliate. Tocca una domanda per vedere la tua risposta, quella corretta e la spiegazione."
+        ]
+      },
+      {
+        title: "Esercitati di nuovo",
+        steps: [
+          "Nella schermata dei risultati, tocca [[results.again]] {refresh}.",
+          "Domande e risposte arrivano in un ordine nuovo, quindi non basta ricordare dove era la risposta giusta.",
+          "I punteggi precedenti restano in [[outline.history]], nell’elenco del quiz."
+        ]
+      },
+      {
+        title: "Tieni in ordine i tuoi quiz",
+        steps: [
+          "Per creare una cartella, tocca {plus} accanto a [[home.all]] nella schermata iniziale, scrivi un nome e tocca [[common.save]].",
+          "Tocca i tre puntini {more} accanto a un quiz per rinominarlo, spostarlo in una cartella o eliminarlo.",
+          "I quiz eliminati vanno nel cestino {trash}. Aprilo dall’alto della schermata iniziale per ripristinare un quiz o eliminarlo per sempre.",
+          "Usa la casella di ricerca {search} per trovare un quiz dal nome."
+        ]
+      },
+      {
+        title: "Cambia la lingua o l’aspetto",
+        steps: [
+          "Tocca il globo {globe} in alto nella schermata iniziale.",
+          "Tocca la tua lingua, poi [[language.confirm]] {check}.",
+          "Tocca il pulsante delle impostazioni {settings} per scegliere un aspetto chiaro o scuro, o meno animazioni."
+        ]
+      },
+      {
+        title: "Se qualcosa non va",
+        steps: [
+          "Mémo dice che non ha trovato nessuna verifica: torna nell’app di IA e copia di nuovo tutta la risposta, compresa la riga @@BEGIN ASSESSMENT.",
+          "Mémo elenca dei problemi: tocca [[importer.fixRequest]], incollala nella stessa chat con l’IA e inviala. Poi porta la nuova risposta in Mémo.",
+          "Copia o Condividi non funzionano: nella pagina delle istruzioni tocca [[instructions.download]] {download}, poi allega il file scaricato nell’app di IA.",
+          "I tuoi quiz sono salvati solo su questo telefono. Cancellare i dati del browser li elimina, quindi non cancellarli."
+        ]
+      }
+    ]
   },
   update: {
     ready: 'È disponibile una nuova versione di Mémo.',
