@@ -260,6 +260,7 @@ export const tr: Strings = {
           "Mémo, çalışma materyalini alıştırma sınavlarına dönüştürür.",
           "ChatGPT ya da Gemini gibi bir yapay zeka sohbet uygulaması soruları senin için yazar.",
           "Mémo soruları tek tek gösterir, yanıtlarını kontrol eder ve sana bir puan verir.",
+          "Mémo beş tür soru sorabilir:\n- Çoktan seçmeli: bir ya da birkaç yanıt seç.\n- Doğru mu yanlış mı.\n- Eşleştirme: bir taraftaki her öğeyi diğer taraftaki eşiyle birleştir.\n- Boşluk doldurma: eksik kelimeleri yaz ya da kelime listesinden seç.\n- Adını yazma: yanıtı yaz ya da listeden seç.",
           "Bir sınav Mémo’ya girdikten sonra onu internet olmadan bile tekrar tekrar çalışabilirsin."
         ]
       },

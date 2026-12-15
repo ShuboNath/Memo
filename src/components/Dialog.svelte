@@ -87,12 +87,14 @@
     z-index: 91;
     display: grid;
     place-items: center;
-    padding: 20px;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     pointer-events: none;
   }
   .dialog {
     pointer-events: auto;
     width: min(420px, 100%);
+    max-height: 80vh;
     max-height: 80dvh;
     overflow: auto;
     background: var(--bg);

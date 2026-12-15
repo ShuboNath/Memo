@@ -270,6 +270,7 @@ export const fr: Strings = {
           "Mémo transforme votre support de cours en quiz d’entraînement.",
           "Une application de chat avec IA, comme ChatGPT ou Gemini, écrit les questions pour vous.",
           "Mémo affiche les questions une par une, vérifie vos réponses et vous donne un score.",
+          "Mémo peut poser cinq types de questions :\n- Choix multiple : choisissez une réponse, ou plusieurs.\n- Vrai ou faux.\n- Associer : reliez chaque élément d’un côté à son partenaire de l’autre.\n- Texte à trous : tapez les mots manquants ou choisissez-les dans une banque de mots.\n- Nommer : tapez la réponse ou choisissez-la dans une liste.",
           "Une fois un quiz dans Mémo, vous pouvez vous entraîner encore et encore, même sans internet."
         ]
       },

@@ -20,6 +20,17 @@
   };
 </script>
 
+{#snippet stepText(step: string)}
+  <!-- A step can end with a short list: lines after the first that start with "- ". -->
+  {@const [first, ...rest] = step.split('\n- ')}
+  <HelpText text={first} />
+  {#if rest.length}
+    <ul class="sub">
+      {#each rest as item, k (k)}<li><HelpText text={item} /></li>{/each}
+    </ul>
+  {/if}
+{/snippet}
+
 <TopBar title={t.help.title} backTo="#/" />
 
 <div class="page">
@@ -47,11 +58,11 @@
                 {#if DEMOS[i]}
                   <li class:now={demoStep === s}>
                     <button class="steprow" onclick={() => player?.goTo(s)}>
-                      <span class="snum">{s + 1}</span><span class="stext"><HelpText text={step} /></span>
+                      <span class="snum">{s + 1}</span><span class="stext">{@render stepText(step)}</span>
                     </button>
                   </li>
                 {:else}
-                  <li><span class="snum">{s + 1}</span><span class="stext"><HelpText text={step} /></span></li>
+                  <li><span class="snum">{s + 1}</span><span class="stext">{@render stepText(step)}</span></li>
                 {/if}
               {/each}
             </ol>
@@ -173,5 +184,15 @@
   }
   .stext {
     flex: 1;
+  }
+  .sub {
+    margin: 6px 0 0;
+    padding-inline-start: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .steps .sub li {
+    display: list-item;
   }
 </style>

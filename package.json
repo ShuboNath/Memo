@@ -1,7 +1,7 @@
 {
   "name": "memo",
-  "version": "1.0.0",
-  "description": "Mémo – practise LLM-generated assessments offline",
+  "version": "1.4.0",
+  "description": "M\u00e9mo \u2013 practise LLM-generated assessments offline",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

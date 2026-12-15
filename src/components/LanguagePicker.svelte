@@ -71,13 +71,18 @@
     z-index: 91;
     display: grid;
     place-items: center;
-    padding: 16px;
+    /* Keep clear of the notch and of the phone's own navigation buttons. */
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     pointer-events: none;
   }
   .sheet {
     pointer-events: auto;
     width: min(420px, 100%);
-    max-height: 88dvh;
+    max-height: calc(100vh - 32px);
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     background: var(--bg);
@@ -94,7 +99,11 @@
     padding: 0 6px 12px;
   }
   .list {
+    /* The list scrolls so Cancel and Confirm always stay on screen. */
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -134,6 +143,7 @@
     flex: 1;
   }
   .buttons {
+    flex: none;
     display: flex;
     justify-content: flex-end;
     gap: 8px;

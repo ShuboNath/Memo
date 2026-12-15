@@ -270,6 +270,7 @@ export const it: Strings = {
           "Mémo trasforma il tuo materiale di studio in quiz per esercitarti.",
           "Un’app di chat con IA, come ChatGPT o Gemini, scrive le domande per te.",
           "Mémo mostra le domande una alla volta, controlla le tue risposte e ti dà un punteggio.",
+          "Mémo può fare cinque tipi di domande:\n- Scelta multipla: scegli una risposta, o più di una.\n- Vero o falso.\n- Abbinamento: unisci ogni elemento di un lato con quello giusto dell’altro.\n- Completa gli spazi: scrivi le parole mancanti o sceglile da un elenco di parole.\n- Indica il nome: scrivi la risposta o sceglila da un elenco.",
           "Quando un quiz è in Mémo, puoi esercitarti tutte le volte che vuoi, anche senza internet."
         ]
       },

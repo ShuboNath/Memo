@@ -266,6 +266,7 @@ export const en = {
           'Mémo turns your study material into practice quizzes.',
           'An AI chat app, such as ChatGPT or Gemini, writes the questions for you.',
           'Mémo shows the questions one at a time, checks your answers and gives you a score.',
+          "Mémo can ask five kinds of questions:\n- Multiple choice: pick one answer, or several.\n- True or false.\n- Match the following: pair each item on one side with its match on the other.\n- Fill in the blanks: type the missing words, or pick them from a word bank.\n- Name the following: type the answer, or pick it from a list.",
           'Once a quiz is in Mémo, you can practise it again and again, even without internet.'
         ]
       },

@@ -28,7 +28,7 @@
     <div class="dots" aria-hidden="true">
       {#each cards as _, i (i)}<span class:on={i === step}></span>{/each}
     </div>
-    <button class="btn primary block" onclick={() => (last ? onclose() : step++)}>{last ? t.welcome.start : t.welcome.next}</button>
+    <button class="btn primary block next" onclick={() => (last ? onclose() : step++)}>{last ? t.welcome.start : t.welcome.next}</button>
   </div>
 </div>
 
@@ -45,10 +45,15 @@
     z-index: 61;
     display: grid;
     place-items: end center;
-    padding: 16px;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
   }
   .sheet {
+    /* On short screens the text scrolls and the button stays on screen. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 100%;
+    min-height: 0;
     width: min(460px, 100%);
     background: var(--bg);
     border-radius: 28px;
@@ -58,7 +63,10 @@
   }
   .stack {
     display: grid;
-    min-height: 190px;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: min(190px, 100%);
+    overflow-y: auto;
   }
   .slide {
     grid-area: 1 / 1;
@@ -82,6 +90,11 @@
   }
   .small {
     font-size: 0.9rem;
+  }
+  .sheet img,
+  .dots,
+  .next {
+    flex: none;
   }
   .dots {
     display: flex;
