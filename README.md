@@ -6,7 +6,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 
 **Current version:** 2.1
 
-**Live app:** `https://<your-username>.github.io/<repository>/` (replace with your address)
+**Live app:** https://shubonath.github.io/Memo/
 
 ## Contents
 
