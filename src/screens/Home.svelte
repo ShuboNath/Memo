@@ -6,6 +6,8 @@
   import Icon from '../components/Icon.svelte';
   import ProgressRing from '../components/ProgressRing.svelte';
   import Welcome from './Welcome.svelte';
+  import { dragSort } from '../lib/dragSort';
+  import { customOrder, moveId } from '../lib/order';
   import * as repo from '../storage/repo';
   import type { Folder, LibraryItem } from '../storage/repo';
   import { app, toast, promptDialog, confirmDialog, chooseDialog, languagePicker } from '../lib/app.svelte';
@@ -20,7 +22,11 @@
   let folders = $state<Folder[]>([]);
   let loaded = $state(false);
   let query = $state('');
-  let sort = $state<'newest' | 'name'>((localStorage.getItem('memo-sort') as 'newest' | 'name') ?? 'newest');
+  type Sort = 'newest' | 'name' | 'custom';
+  let sort = $state<Sort>((localStorage.getItem('memo-sort') as Sort) ?? 'newest');
+  /** Saved custom order of each list, keyed by folder id ('' for All). */
+  let orders = $state<Record<string, string[]>>({});
+  let dragging = $state<string | null>(null);
   let showWelcome = $state(false);
   let installDismissed = $state(true);
 
@@ -30,14 +36,42 @@
     const q = query.trim().toLowerCase();
     let list = items.filter((i) => (folderId ? i.assessment.folderId === folderId : true));
     if (q) list = list.filter((i) => i.assessment.label.toLowerCase().includes(q));
+    if (sort === 'custom') {
+      const byId = new Map(list.map((i) => [i.assessment.id, i]));
+      return customOrder(list.map((i) => i.assessment), orders[folderId ?? ''] ?? []).map((a) => byId.get(a.id)!);
+    }
     return list.sort((a, b) =>
       sort === 'name' ? a.assessment.label.localeCompare(b.assessment.label) : b.assessment.createdAt - a.assessment.createdAt
     );
   });
 
+  // A search shows only part of a list, so it cannot be rearranged then.
+  const sortable = $derived(sort === 'custom' && !query.trim() && visible.length > 1);
+
+  function move(id: string, to: number) {
+    orders[folderId ?? ''] = moveId(visible.map((i) => i.assessment.id), id, to);
+  }
+
+  function saveOrder() {
+    dragging = null;
+    repo.saveCustomOrder(app.profile!.id, folderId, visible.map((i) => i.assessment.id));
+  }
+
+  /** Alt + arrow keys move an item, for keyboards. */
+  function onkey(e: KeyboardEvent, id: string, index: number) {
+    if (!sortable || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    move(id, index + (e.key === 'ArrowUp' ? -1 : 1));
+    saveOrder();
+  }
+
   async function load() {
     const pid = app.profile!.id;
-    [items, folders] = await Promise.all([repo.listLibrary(pid), repo.listFolders(pid)]);
+    const [library, found] = await Promise.all([repo.listLibrary(pid), repo.listFolders(pid)]);
+    const ids = [null, ...found.map((f) => f.id)];
+    const saved = await Promise.all(ids.map((id) => repo.getCustomOrder(pid, id)));
+    orders = Object.fromEntries(ids.map((id, i) => [id ?? '', saved[i]]));
+    [items, folders] = [library, found];
     loaded = true;
   }
 
@@ -185,6 +219,7 @@
     <div class="segmented sort" role="group" aria-label={t.a11y.sort}>
       <button aria-pressed={sort === 'newest'} onclick={() => (sort = 'newest')}>{t.home.sortNewest}</button>
       <button aria-pressed={sort === 'name'} onclick={() => (sort = 'name')}>{t.home.sortName}</button>
+      <button aria-pressed={sort === 'custom'} onclick={() => (sort = 'custom')}>{t.home.sortCustom}</button>
     </div>
   </div>
 
@@ -199,10 +234,17 @@
     </div>
   {/if}
 
-  <ul class="list">
-    {#each visible as item (item.assessment.id)}
-      <li animate:flip={{ duration: duration(220) }} out:fly={{ x: -40, duration: duration(180) }}>
-        <a class="item" href={href('a', item.assessment.id)}>
+  {#if sortable}<p class="muted drag-hint">{t.home.dragHint}</p>{/if}
+
+  <ul class="list" class:sortable use:dragSort={{ enabled: sortable, onstart: (id) => (dragging = id), onmove: move, onend: saveOrder }}>
+    {#each visible as item, index (item.assessment.id)}
+      <li
+        data-id={item.assessment.id}
+        class:dragging={dragging === item.assessment.id}
+        animate:flip={{ duration: dragging === item.assessment.id ? 0 : duration(220) }}
+        out:fly={{ x: -40, duration: duration(180) }}
+      >
+        <a class="item" draggable="false" href={href('a', item.assessment.id)} onkeydown={(e) => onkey(e, item.assessment.id, index)}>
           <ProgressRing value={ring(item)} colour={item.answered === null && item.lastScore ? 'var(--correct)' : 'var(--accent)'} />
           <div class="grow">
             <strong class="content-text">{item.assessment.label}</strong>
@@ -287,8 +329,31 @@
     gap: 4px;
     margin-inline-start: -12px;
   }
+  .row {
+    flex-wrap: wrap;
+  }
   .sort {
-    width: 170px;
+    min-width: 230px;
+    margin-inline-start: auto;
+  }
+  .drag-hint {
+    margin: 0 4px 8px;
+    font-size: 0.88rem;
+  }
+  .list {
+    position: relative;
+  }
+  .sortable li {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .list li.dragging {
+    position: relative;
+    z-index: 5;
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    cursor: grabbing;
   }
   .sort button {
     min-height: 34px;

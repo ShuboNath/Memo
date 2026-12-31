@@ -4,6 +4,7 @@
   import { bankText } from '../common';
   import { matchesAny } from '../../engine/normalise';
   import Icon from '../../components/Icon.svelte';
+  import { autoGrow, oneLine, doneOnEnter } from '../../lib/autoGrow';
   import { t } from '../../i18n/index.svelte';
 
   let { question, section, sectionShuffle, response, locked, showCorrect, onchange }: ViewProps<NameQuestion, NameResponse> = $props();
@@ -44,7 +45,11 @@
 {:else}
   <label class="typed">
     <span class="sr-only">{t.question.typeAnswer}</span>
-    <input
+    <textarea
+      rows="1"
+      use:autoGrow={response ?? ''}
+      onkeydown={doneOnEnter}
+      enterkeyhint="done"
       class="input big"
       class:correct={showCorrect && right}
       class:wrong={showCorrect && !right}
@@ -54,8 +59,8 @@
       autocomplete="off"
       autocapitalize="off"
       spellcheck="false"
-      oninput={(e) => !locked && onchange(e.currentTarget.value, true)}
-    />
+      oninput={(e) => !locked && onchange(oneLine(e.currentTarget.value), true)}
+    ></textarea>
     {#if showCorrect}
       <span class="state-icon {right ? 'correct' : 'wrong'}"><Icon name={right ? 'check' : 'cross'} size={15} stroke={3} /></span>
     {/if}
@@ -80,6 +85,12 @@
     font-size: 1.1rem;
     font-weight: 600;
     min-height: 56px;
+    max-height: 35dvh;
+    padding-block: 14px;
+    line-height: 1.4;
+    resize: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .correct {
     border-color: var(--correct);

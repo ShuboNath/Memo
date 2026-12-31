@@ -4,6 +4,8 @@ Mémo is an offline-first Progressive Web App for self-study. A student gives an
 
 Everything runs on the device. Mémo has no server, no accounts and no analytics, and once it has been opened online it works without a network connection.
 
+**Current version:** 2.1
+
 **Live app:** `https://<your-username>.github.io/<repository>/` (replace with your address)
 
 ## Contents
@@ -23,12 +25,15 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 
 ## Features
 
-- Five question types: multiple choice (single or multiple answers), true or false, match the following, fill in the blanks and name the following. Fill in the blanks and name the following can use a word bank or typed answers.
+- Five question types: multiple choice (single or multiple answers), true or false, match the following, fill in the blanks and name the following. Fill in the blanks and name the following can use a word bank or typed answers. Long typed answers wrap, and the box scrolls once it gets tall.
 - Questions shown as cards that slide in, respond to swipes and flip over to show the explanation.
 - Check a single question, try again, reveal the answer or retry it, or answer everything and submit at the end.
 - Sections keep the order the AI wrote them in. Questions and answer options are reshuffled on every new attempt.
 - Flags, an outline of every section and question, results by section, a review of each question and a history of past scores.
 - A library with folders, search and a recycle bin.
+- Sort by newest, name, or your own order: in **Custom**, press and hold an assessment and drag it (or use Alt + arrow keys). All and each folder keep separate orders.
+- Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress or scores. Restoring adds to the library and asks for new names where a name is already in use.
+- View an assessment's text from its outline, edit it, and share or download it as a `.txt` file that can be imported again.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.
 - Ten interface languages: English, Spanish, French, Italian, Turkish, Ukrainian, Arabic (right to left), Hindi, Bengali and Simplified Chinese. Mémo starts in the phone's language when it is supported, and the globe button on the home screen switches at any time. The AI is asked to write assessments in the chosen language.
 - A built-in user manual behind the help button on the home screen: thirteen numbered topics, written for people new to apps, that name the real buttons and show their icons in every language. Topics 2 to 7 open with an animated example: a small drawn phone where a fingertip taps through each step while the matching written step lights up.
@@ -95,7 +100,8 @@ When a new version is published, users who open the app while online see a "new 
 │  ├─ questionTypes/        One folder per question type, plus the contract and registry
 │  ├─ engine/               Shuffling, scoring and answer normalisation
 │  ├─ storage/              The database (db.ts) and the storage functions (repo.ts)
-│  ├─ lib/                  Router, app state, the open assessment, clipboard helpers
+│  ├─ lib/                  Router, app state, the open assessment, clipboard and download helpers,
+│  │                        backup file format, custom order, drag and auto-grow
 │  ├─ screens/              One component per screen
 │  ├─ components/           Shared interface pieces
 │  ├─ help/                 Animated examples for the user manual
@@ -103,7 +109,7 @@ When a new version is published, users who open the app while online see a "new 
 │  ├─ i18n/                 All text shown on screen
 │  └─ pwa/                  Install prompt and update handling
 └─ tests/
-   ├─ unit/                 Parser, grading and storage tests
+   ├─ unit/                 Parser, grading, storage, backup and ordering tests
    ├─ fixtures/             Sample assessment texts used by the tests
    └─ e2e/                  A scripted walkthrough of the whole app
 ```
@@ -154,10 +160,16 @@ Answers, flags and shuffles are stored by key, never by screen position, which i
 
 A few rules hold across the data:
 
-- `assessments.rawText` holds the imported text exactly as received and is never modified.
+- `assessments.rawText` holds the imported text and changes only when the student edits it. Saving an edit either creates a new copy or replaces the text and clears that assessment's answers, flags and scores (`replaceAssessmentText`), because these are stored by question position.
 - `parsedCache` can always be rebuilt from `rawText`. It is rebuilt automatically when `PARSER_VERSION` changes.
 - Records use random UUIDs, `createdAt` and `updatedAt` timestamps, and `deletedAt` for the recycle bin.
 - Every record belongs to a profile through `profileId`. Version 1 creates a single profile automatically.
+
+Custom sort orders are kept in `appMeta`, one list of assessment ids for All and one per folder (`order:<profileId>:<folderId or all>`). `src/lib/order.ts` applies them, and `src/lib/dragSort.ts` handles press-and-hold dragging.
+
+### Backup files
+
+`src/lib/backup.ts` defines the backup: JSON inside a `.txt` file, marked `"kind": "memo-backup"` with a `version` number. It holds folders, each assessment's name, folder, text and creation date, and the custom orders. It holds no progress, scores or recycle bin items, and does not record which sort button is selected. Restoring only adds records, in one transaction (`restoreLibrary`), so it either succeeds completely or changes nothing.
 
 Taps are saved immediately. Typed answers are saved after a 400 ms pause and whenever the app is hidden.
 
@@ -396,6 +408,7 @@ Saved assessments must keep working after every release. Before changing anythin
 - **Raise `PARSER_VERSION`** in `src/parser/index.ts` whenever parsing results change, so saved assessments are parsed again from their original text.
 - **Do not change how position keys are built.** Saved answers and flags depend on them.
 - **Keep every fixture** in `tests/fixtures/` and add real AI outputs as you collect them. Each release must still read all of them in the same way.
+- **Keep old backup files restorable.** Optional fields can be added to the backup. Raise `VERSION` in `src/lib/backup.ts` only when the layout changes, and keep reading earlier versions.
 
 New settings can be added to `ProfileSettings` with a default value in `DEFAULT_SETTINGS` in `repo.ts`. Existing profiles pick up the default automatically.
 
@@ -403,6 +416,8 @@ New settings can be added to `ProfileSettings` with a default value in `DEFAULT_
 
 - `tests/unit/parser.test.ts` covers extraction, every question type, problem reporting, normalisation, shuffling and scoring.
 - `tests/unit/storage.test.ts` runs the storage layer against an in-memory IndexedDB: first launch, a full attempt with checks and retries, submit, reset, folders, the recycle bin and rebuilding the parse cache.
+- `tests/unit/backup.test.ts` covers writing and restoring backups, rejected files, name clashes and custom orders.
+- `tests/unit/order.test.ts` covers custom ordering and moving items.
 - `tests/unit/help.test.ts` checks that every button name and icon in the user manual exists, in every language.
 - `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots. `tests/e2e/languages.mjs` covers language detection, the picker and right-to-left layout, and `tests/e2e/help.mjs` opens the user manual in English and Arabic and checks that the animated examples play, follow a tapped step, pause, and wait for Play when the phone asks for reduced motion.
 

@@ -3,6 +3,7 @@
   import type { FillQuestion, FillResponse, FillSettings } from './logic';
   import { bankText } from '../common';
   import { matchesAny } from '../../engine/normalise';
+  import { autoGrow, oneLine, doneOnEnter } from '../../lib/autoGrow';
   import { t } from '../../i18n/index.svelte';
 
   let { question, section, sectionShuffle, response, locked, showCorrect, onchange }: ViewProps<FillQuestion, FillResponse> = $props();
@@ -70,19 +71,23 @@
           onclick={() => tapSlot(k)}>{given(k) || '   '}</button
         >
       {:else}
-        <input
+        <textarea
+          rows="1"
+          use:autoGrow={current[k] ?? ''}
+          onkeydown={doneOnEnter}
+          enterkeyhint="done"
           class="blank-input"
           class:correct={showCorrect && isRight(k)}
           class:wrong={showCorrect && !isRight(k)}
-          style="width: {Math.max(6, Math.min(18, ans.length + 2))}ch"
+          style="width: {Math.max(6, Math.min(18, ans.length + 2), (current[k]?.length ?? 0) + 3)}ch"
           value={current[k] ?? ''}
           readonly={locked}
           aria-label={t.a11y.blank(Number(k.slice(1)))}
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
-          oninput={(e) => type(k, e.currentTarget.value)}
-        />
+          oninput={(e) => type(k, oneLine(e.currentTarget.value))}
+        ></textarea>
       {/if}
     {/if}
   {/each}
@@ -130,6 +135,12 @@
   }
   .blank-input {
     text-align: center;
+    max-width: calc(100% - 8px);
+    max-height: 30dvh;
+    vertical-align: middle;
+    resize: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .blank-input:focus {
     outline: none;

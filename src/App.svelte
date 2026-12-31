@@ -14,6 +14,7 @@
   import Help from './screens/Help.svelte';
   import Outline from './screens/Outline.svelte';
   import Question from './screens/Question.svelte';
+  import Source from './screens/Source.svelte';
   import Results from './screens/Results.svelte';
   import Bin from './screens/Bin.svelte';
   import Settings from './screens/Settings.svelte';
@@ -38,6 +39,7 @@
         return 'settings';
       case 'a':
         if (p[2] === 'q' || p[2] === 'review') return 'question';
+        if (p[2] === 'source') return 'source';
         if (p[2] === 'results') return 'results';
         return 'outline';
       default:
@@ -65,6 +67,8 @@
         <Outline id={p[1]} />
       {:else if screen === 'question'}
         <Question id={p[1]} mode={p[2] === 'review' ? 'review' : 'answer'} attemptId={p[2] === 'review' ? p[3] : null} questionKey={p[2] === 'review' ? p[4] : p[3]} />
+      {:else if screen === 'source'}
+        <Source id={p[1]} />
       {:else if screen === 'results'}
         <Results id={p[1]} attemptId={p[3]} />
       {/if}

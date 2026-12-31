@@ -88,10 +88,11 @@ export function confirmDialog(o: { title: string; message?: string; confirm: str
   });
 }
 
-export function promptDialog(o: { title: string; label: string; value?: string; confirm: string }): Promise<string | null> {
+export function promptDialog(o: { title: string; message?: string; label: string; value?: string; confirm: string }): Promise<string | null> {
   return new Promise((resolve) => {
     dialogs.current = {
       title: o.title,
+      message: o.message,
       confirm: o.confirm,
       input: { label: o.label, value: o.value ?? '' },
       resolve: (v) => resolve(typeof v === 'string' ? v : null)

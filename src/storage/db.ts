@@ -42,7 +42,7 @@ export interface Assessment {
   profileId: string;
   folderId: string | null;
   label: string;
-  /** The extracted assessment text exactly as imported. Never modified. */
+  /** The extracted assessment text. Changes only when the student edits it (replaceAssessmentText). */
   rawText: string;
   formatVersion: number;
   contentHash: string;

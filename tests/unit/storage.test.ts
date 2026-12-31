@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/storage/db';
 import * as repo from '../../src/storage/repo';
+import { parseAssessment } from '../../src/parser';
 import { getModule } from '../../src/questionTypes/registry';
 import { findSection } from '../../src/engine/attempt';
 
@@ -92,5 +93,25 @@ describe('storage layer', () => {
     const r = await repo.getParsed(item.assessment.id);
     expect(r?.parsed.sections).toHaveLength(5);
     expect((await db.parsedCache.get(item.assessment.id))?.parserVersion).toBe(1);
+  });
+
+  it('replaces edited text and clears only that assessment\'s progress', async () => {
+    const p = await repo.initStorage();
+    const [item] = await repo.listLibrary(p.id);
+    const id = item.assessment.id;
+    const { parsed } = (await repo.getParsed(id))!;
+    const other = await repo.importAssessment(p.id, item.assessment.rawText, parsed, [], 'Other', null);
+    const keep = await repo.startAttempt(other.id, p.id, parsed);
+    const at = await repo.startAttempt(id, p.id, parsed);
+    await repo.saveResponse(at.id, 's1.q1', ['o1'], true);
+
+    const r = parseAssessment(item.assessment.rawText.replace(/^TITLE:.*$/m, 'TITLE: Edited'));
+    await repo.replaceAssessmentText(id, r.text, r.assessment!, r.problems);
+
+    expect((await repo.getAssessment(id))?.rawText).toContain('TITLE: Edited');
+    expect((await repo.getParsed(id))?.parsed.title).toBe('Edited');
+    expect(await repo.getCurrentAttempt(id)).toBeUndefined();
+    expect(await repo.getAnswers(at.id)).toEqual({});
+    expect(await repo.getCurrentAttempt(other.id)).toMatchObject({ id: keep.id });
   });
 });

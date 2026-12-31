@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import TopBar from '../components/TopBar.svelte';
   import * as repo from '../storage/repo';
+  import BackupPanel from '../components/BackupPanel.svelte';
   import Icon from '../components/Icon.svelte';
   import { app, changeSettings, languagePicker } from '../lib/app.svelte';
   import { lang, languageOf } from '../i18n/index.svelte';
@@ -10,11 +11,13 @@
   import { t } from '../i18n/index.svelte';
 
   let status = $state<{ persisted: boolean; usage: number | null } | null>(null);
-  const version = __APP_VERSION__;
+  const version = __APP_VERSION__.replace(/\.0$/, ''); // 2.1.0 is shown as 2.1
 
-  onMount(async () => {
+  async function refreshStatus() {
     status = await repo.storageStatus();
-  });
+  }
+
+  onMount(refreshStatus);
 
   const themes: ThemeSetting[] = ['system', 'light', 'dark'];
   const motions: MotionSetting[] = ['full', 'reduced', 'off'];
@@ -53,6 +56,7 @@
       {#if status.usage !== null}<p class="muted">{t.settings.used((status.usage / 1048576).toFixed(1))}</p>{/if}
     {/if}
     <p class="muted">{t.settings.clearWarning}</p>
+    <BackupPanel onrestored={refreshStatus} />
   </div>
 
   <h2>{t.settings.install}</h2>

@@ -5,6 +5,7 @@
 import { db, type Answer, type Assessment, type Attempt, type Folder, type Profile, type ProfileSettings } from './db';
 import { parseAssessment, PARSER_VERSION, contentHash, type ParsedAssessment } from '../parser';
 import { createShuffle, reshuffleQuestion, scoreAttempt, findSection } from '../engine/attempt';
+import { customOrder } from '../lib/order';
 import { getModule } from '../questionTypes/registry';
 import type { Problem } from '../questionTypes/contract';
 import sampleText from '../assets/sample-assessment.txt?raw';
@@ -33,6 +34,17 @@ export async function getMeta<T>(key: string, fallback: T): Promise<T> {
 export async function setMeta(key: string, value: unknown): Promise<void> {
   await db.appMeta.put({ key, value });
 }
+
+/* ---------------------------------------------------------- custom order */
+
+/** The student's own arrangement of one list: a folder, or All (null). */
+const orderKey = (profileId: string, folderId: string | null) => `order:${profileId}:${folderId ?? 'all'}`;
+
+export const getCustomOrder = (profileId: string, folderId: string | null) =>
+  getMeta<string[]>(orderKey(profileId, folderId), []);
+
+export const saveCustomOrder = (profileId: string, folderId: string | null, ids: string[]) =>
+  setMeta(orderKey(profileId, folderId), ids);
 
 /* -------------------------------------------------------------- profiles */
 
@@ -200,6 +212,33 @@ export async function importAssessment(
     await db.parsedCache.put({ assessmentId: a.id, parserVersion: PARSER_VERSION, parsed, problems });
   });
   return a;
+}
+
+/**
+ * Replaces the text of an assessment after the student edited it. Answers,
+ * flags and scores are stored by each question's position in the text, so
+ * they are cleared: keeping them could attach them to different questions.
+ */
+export async function replaceAssessmentText(
+  id: string,
+  text: string,
+  parsed: ParsedAssessment,
+  problems: Problem[]
+): Promise<void> {
+  const hash = await contentHash(text); // before the transaction, which must not wait on non-database work
+  await db.transaction('rw', [db.assessments, db.parsedCache, db.attempts, db.answers], async () => {
+    const attempts = await db.attempts.where('assessmentId').equals(id).toArray();
+    for (const at of attempts) await db.answers.where('attemptId').equals(at.id).delete();
+    await db.attempts.where('assessmentId').equals(id).delete();
+    await db.assessments.update(id, {
+      rawText: text,
+      formatVersion: parsed.formatVersion,
+      contentHash: hash,
+      questionCount: parsed.sections.reduce((n, s) => n + s.questions.length, 0),
+      updatedAt: now()
+    });
+    await db.parsedCache.put({ assessmentId: id, parserVersion: PARSER_VERSION, parsed, problems });
+  });
 }
 
 export async function getAssessment(id: string): Promise<Assessment | undefined> {
@@ -402,6 +441,71 @@ export async function resetAssessment(assessmentId: string): Promise<void> {
   await db.transaction('rw', db.attempts, db.answers, async () => {
     await db.answers.where('attemptId').equals(current.id).delete();
     await db.attempts.delete(current.id);
+  });
+}
+
+/* ---------------------------------------------------------------- restore */
+
+export interface RestoreSet {
+  /** Custom orders, by the ids used in the backup file. */
+  order?: { all?: string[]; folders: Record<string, string[]> };
+  folders: { id: string; name: string }[];
+  assessments: {
+    id?: string;
+    label: string;
+    folder: string | null;
+    text: string;
+    createdAt: number;
+    parsed: ParsedAssessment;
+    problems: Problem[];
+  }[];
+}
+
+/** Adds everything from a backup as new records, all of it or nothing. */
+export async function restoreLibrary(profileId: string, set: RestoreSet): Promise<void> {
+  // Hashes are made first: a transaction must not wait on non-database work.
+  const hashes = await Promise.all(set.assessments.map((a) => contentHash(a.text)));
+  await db.transaction('rw', [db.folders, db.assessments, db.parsedCache, db.appMeta], async () => {
+    // Where the lists stand before anything is added.
+    const existing = await db.assessments.where('profileId').equals(profileId).filter((a) => !a.deletedAt).toArray();
+    const assessmentIds = new Map<string, string>();
+    const restored = (ids: string[]) => ids.flatMap((id) => assessmentIds.get(id) ?? []);
+    const order = await db.folders.where('profileId').equals(profileId).count();
+    const folderIds = new Map<string, string>();
+    for (const [i, f] of set.folders.entries()) {
+      const id = newId();
+      folderIds.set(f.id, id);
+      await db.folders.add({ id, profileId, name: f.name.trim(), order: order + i, createdAt: now(), updatedAt: now(), deletedAt: null });
+    }
+    for (const [i, a] of set.assessments.entries()) {
+      const id = newId();
+      if (a.id) assessmentIds.set(a.id, id);
+      await db.assessments.add({
+        id,
+        profileId,
+        folderId: a.folder ? (folderIds.get(a.folder) ?? null) : null,
+        label: a.label.trim(),
+        rawText: a.text,
+        formatVersion: a.parsed.formatVersion,
+        contentHash: hashes[i],
+        questionCount: a.parsed.sections.reduce((n, s) => n + s.questions.length, 0),
+        createdAt: a.createdAt,
+        updatedAt: now(),
+        deletedAt: null,
+        deletedWithFolder: null
+      });
+      await db.parsedCache.put({ assessmentId: id, parserVersion: PARSER_VERSION, parsed: a.parsed, problems: a.problems });
+    }
+
+    for (const [oldId, ids] of Object.entries(set.order?.folders ?? {})) {
+      const folderId = folderIds.get(oldId);
+      if (folderId) await saveCustomOrder(profileId, folderId, restored(ids));
+    }
+    // All: the restored ones on top in their own order, then what was already there, unchanged.
+    if (set.order?.all?.length) {
+      const before = customOrder(existing, await getCustomOrder(profileId, null)).map((a) => a.id);
+      await saveCustomOrder(profileId, null, [...restored(set.order.all), ...before]);
+    }
   });
 }
 

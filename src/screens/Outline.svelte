@@ -60,6 +60,9 @@
 
 <TopBar title={session.assessment?.label ?? ''} backTo="#/">
   {#snippet actions()}
+    {#if ready}
+      <a class="icon-btn" href={href('a', id, 'source')} aria-label={t.source.open} title={t.source.open}><Icon name="file" /></a>
+    {/if}
     {#if session.attempt}
       <button class="icon-btn" aria-label={t.outline.reset} onclick={doReset}><Icon name="refresh" /></button>
     {/if}
