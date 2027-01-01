@@ -3,7 +3,7 @@
 // be mistaken for a separator. This module only works with the file's content;
 // reading and saving data stays in the storage layer.
 
-import { isFolderColour } from './folderColours';
+import { folderColour } from './folderColours';
 import { parseAssessment, type ParsedAssessment } from '../parser';
 import type { Problem } from '../questionTypes/contract';
 import { customOrder } from './order';
@@ -113,7 +113,7 @@ export function readBackup(content: string): CheckedBackup | ReadError {
   const ids = new Set(data.folders.map((f: BackupFolder) => f.id));
   return checkAssessments({
     order: readOrder(data.order),
-    folders: data.folders.map((f: BackupFolder) => ({ id: f.id, name: f.name.trim(), ...(f.colour && isFolderColour(f.colour) ? { colour: f.colour } : {}) })),
+    folders: data.folders.map((f: BackupFolder) => ({ id: f.id, name: f.name.trim(), ...(folderColour(f.colour) ? { colour: folderColour(f.colour) } : {}) })),
     assessments: data.assessments.map((a: any) => ({
       id: typeof a.id === 'string' ? a.id : undefined,
       label: a.label.trim(),

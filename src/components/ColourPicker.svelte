@@ -57,8 +57,6 @@
     list-style: none;
     margin: 6px 0 0;
     padding: 4px;
-    max-height: 190px;
-    overflow: auto;
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }

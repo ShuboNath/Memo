@@ -14,7 +14,7 @@
   import Welcome from './Welcome.svelte';
   import { dragSort } from '../lib/dragSort';
   import { longPress } from '../lib/longPress';
-  import { colourVar } from '../lib/folderColours';
+  import { colourVar, folderColour } from '../lib/folderColours';
   import { customOrder, moveId } from '../lib/order';
   import * as repo from '../storage/repo';
   import type { Folder, LibraryItem } from '../storage/repo';
@@ -126,7 +126,7 @@
       ],
       colour: {
         label: t.home.colour,
-        value: f.colour ?? '',
+        value: folderColour(f.colour),
         onpick: async (c) => {
           closeDialog(null);
           await repo.setFolderColour(f.id, c);
@@ -241,7 +241,7 @@
     {#each folders as f (f.id)}
       <a
         class="chip folder-chip"
-        class:coloured={f.colour}
+        class:coloured={folderColour(f.colour)}
         style:--fc={colourVar(f.colour)}
         href={href('folder', f.id)}
         draggable="false"
@@ -361,16 +361,14 @@
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
+  /* A solid fill with dark text; the open folder also gets a thick ring. */
   .folders .coloured {
-    border-color: var(--fc);
-    background: color-mix(in srgb, var(--fc) 14%, var(--bg));
-  }
-  .coloured:not([aria-current]) :global(svg) {
-    color: var(--fc);
+    border: 3px solid var(--fc);
+    background: var(--fc);
+    color: var(--folder-text);
   }
   .folders .coloured[aria-current] {
-    background: var(--fc);
-    color: var(--on-primary);
+    border-color: var(--text);
   }
   .chip.add {
     padding: 0 10px;
