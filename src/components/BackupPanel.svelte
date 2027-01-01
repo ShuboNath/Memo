@@ -60,7 +60,7 @@
       if (!all.length && !folders.length) return toast(t.backup.nothing);
 
       // Check before asking: every assessment must open, and the finished file must read back.
-      const checked = checkAssessments({ folders: folders.map((f) => ({ id: f.id, name: f.name })), assessments: all });
+      const checked = checkAssessments({ folders: folders.map((f) => ({ id: f.id, name: f.name, colour: f.colour })), assessments: all });
       const saved: Record<string, string[]> = {};
       for (const id of [null, ...ids]) saved[id ?? ''] = await repo.getCustomOrder(profileId(), id);
       const content = writeBackup({
@@ -143,7 +143,7 @@
 
       await repo.restoreLibrary(profileId(), {
         order: b.order,
-        folders: b.folders.map((f, i) => ({ id: f.id, name: names.folders[i] })),
+        folders: b.folders.map((f, i) => ({ id: f.id, name: names.folders[i], colour: f.colour })),
         assessments: b.assessments.map((a, i) => ({ ...a, label: names.assessments[i] }))
       });
       pending = null;

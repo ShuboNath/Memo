@@ -58,6 +58,9 @@ export const fr: Strings = {
     sortNewest: 'Récentes',
     sortName: 'A–Z',
     sortCustom: 'Manuel',
+    unfiledOnly: 'Sans dossier',
+    allFiled: 'Tout est rangé dans un dossier.',
+    colour: 'Couleur',
     dragHint: 'Appuyez longuement sur une évaluation, puis faites-la glisser.',
     empty: 'Aucune évaluation pour l’instant',
     emptyHint: 'Récupérez les instructions, demandez à votre IA de créer une évaluation, puis importez-la ici.',
@@ -403,6 +406,7 @@ export const fr: Strings = {
         title: "Rangez vos quiz",
         steps: [
           "Pour créer un dossier, touchez {plus} à côté de [[home.all]] sur l’écran d’accueil, tapez un nom et touchez [[common.save]].",
+          'Pour renommer, colorer ou supprimer un dossier, appuyez longuement sur son nom.',
           "Touchez les trois points {more} à côté d’un quiz pour le renommer, le déplacer dans un dossier ou le supprimer.",
           "Les quiz supprimés vont dans la corbeille {trash}. Ouvrez-la depuis le haut de l’écran d’accueil pour restaurer un quiz ou le supprimer définitivement.",
           "Utilisez la zone de recherche {search} pour trouver un quiz par son nom."

@@ -2,14 +2,17 @@
   import { fade, scale } from 'svelte/transition';
   import { dialogs, closeDialog } from '../lib/app.svelte';
   import { duration } from '../theme/theme';
+  import ColourPicker from './ColourPicker.svelte';
   import { t } from '../i18n/index.svelte';
 
   let value = $state('');
+  let colour = $state('');
   let inputEl: HTMLInputElement | undefined = $state();
   let firstButton: HTMLButtonElement | undefined = $state();
 
   $effect(() => {
     const d = dialogs.current;
+    colour = d?.colour?.value ?? '';
     if (d?.input) {
       value = d.input.value;
       queueMicrotask(() => inputEl?.select());
@@ -48,6 +51,18 @@
           <span>{d.input.label}</span>
           <input class="input" bind:this={inputEl} bind:value maxlength="120" />
         </label>
+      {/if}
+
+      {#if d.colour}
+        {@const field = d.colour}
+        <ColourPicker
+          label={field.label}
+          value={colour}
+          onpick={(c) => {
+            colour = c;
+            field.onpick(c);
+          }}
+        />
       {/if}
 
       {#if d.choices}

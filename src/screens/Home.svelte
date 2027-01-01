@@ -1,3 +1,9 @@
+<script lang="ts" module>
+  // Kept while the app is open, so the filter survives a visit to an assessment.
+  // It starts off on each launch, so nothing seems to be missing.
+  const filter = $state({ unfiledOnly: false });
+</script>
+
 <script lang="ts">
   import { onMount } from 'svelte';
   import { flip } from 'svelte/animate';
@@ -7,10 +13,12 @@
   import ProgressRing from '../components/ProgressRing.svelte';
   import Welcome from './Welcome.svelte';
   import { dragSort } from '../lib/dragSort';
+  import { longPress } from '../lib/longPress';
+  import { colourVar } from '../lib/folderColours';
   import { customOrder, moveId } from '../lib/order';
   import * as repo from '../storage/repo';
   import type { Folder, LibraryItem } from '../storage/repo';
-  import { app, toast, promptDialog, confirmDialog, chooseDialog, languagePicker } from '../lib/app.svelte';
+  import { app, toast, promptDialog, confirmDialog, chooseDialog, closeDialog, languagePicker } from '../lib/app.svelte';
   import { go, href } from '../lib/router.svelte';
   import { install, promptInstall } from '../pwa/install.svelte';
   import { duration } from '../theme/theme';
@@ -32,9 +40,13 @@
 
   const folder = $derived(folders.find((f) => f.id === folderId) ?? null);
 
+  // The filter belongs to the All view only.
+  const unfiledOnly = $derived(!folderId && filter.unfiledOnly);
+
   const visible = $derived.by(() => {
     const q = query.trim().toLowerCase();
     let list = items.filter((i) => (folderId ? i.assessment.folderId === folderId : true));
+    if (unfiledOnly) list = list.filter((i) => !i.assessment.folderId);
     if (q) list = list.filter((i) => i.assessment.label.toLowerCase().includes(q));
     if (sort === 'custom') {
       const byId = new Map(list.map((i) => [i.assessment.id, i]));
@@ -45,8 +57,8 @@
     );
   });
 
-  // A search shows only part of a list, so it cannot be rearranged then.
-  const sortable = $derived(sort === 'custom' && !query.trim() && visible.length > 1);
+  // A search or filter shows only part of a list, so it cannot be rearranged then.
+  const sortable = $derived(sort === 'custom' && !query.trim() && !unfiledOnly && visible.length > 1);
 
   function move(id: string, to: number) {
     orders[folderId ?? ''] = moveId(visible.map((i) => i.assessment.id), id, to);
@@ -91,30 +103,55 @@
   }
 
   async function newFolder() {
-    const name = await promptDialog({ title: t.home.newFolder, label: t.home.folderName, confirm: t.common.save });
+    let colour = '';
+    const name = await promptDialog({
+      title: t.home.newFolder,
+      label: t.home.folderName,
+      confirm: t.common.save,
+      colour: { label: t.home.colour, value: colour, onpick: (c) => (colour = c) }
+    });
     if (!name) return;
-    const f = await repo.createFolder(app.profile!.id, name);
+    const f = await repo.createFolder(app.profile!.id, name, colour);
     await load();
     go(href('folder', f.id));
   }
 
-  async function renameFolder() {
-    if (!folder) return;
-    const name = await promptDialog({ title: t.home.renameFolder, label: t.home.folderName, value: folder.name, confirm: t.common.save });
+  /** Press and hold on a folder. Picking a colour saves it and closes the window. */
+  async function folderMenu(f: Folder) {
+    const choice = await chooseDialog({
+      title: f.name,
+      choices: [
+        { label: t.common.rename, value: 'rename' },
+        { label: t.common.delete, value: 'delete' }
+      ],
+      colour: {
+        label: t.home.colour,
+        value: f.colour ?? '',
+        onpick: async (c) => {
+          closeDialog(null);
+          await repo.setFolderColour(f.id, c);
+          await load();
+        }
+      }
+    });
+    if (choice === 'rename') await renameFolder(f);
+    else if (choice === 'delete') await deleteFolder(f);
+  }
+
+  async function renameFolder(f: Folder) {
+    const name = await promptDialog({ title: t.home.renameFolder, label: t.home.folderName, value: f.name, confirm: t.common.save });
     if (name) {
-      await repo.renameFolder(folder.id, name);
+      await repo.renameFolder(f.id, name);
       await load();
     }
   }
 
-  async function deleteFolder() {
-    if (!folder) return;
-    const f = folder;
+  async function deleteFolder(f: Folder) {
     const n = items.filter((i) => i.assessment.folderId === f.id).length;
     const ok = await confirmDialog({ title: t.home.deleteFolder, message: t.home.deleteFolderMsg(n), confirm: t.common.delete, danger: true });
     if (!ok) return;
     await repo.moveFolderToBin(f.id);
-    go('#/', { replace: true });
+    if (folderId === f.id) go('#/', { replace: true });
     await load();
     toast(t.home.movedToBin, t.common.undo, async () => {
       await repo.restoreFolder(f.id);
@@ -202,32 +239,38 @@
   <div class="folders" role="toolbar" aria-label={t.a11y.folders}>
     <a class="chip" href="#/" aria-current={!folderId ? 'page' : undefined}>{t.home.all}</a>
     {#each folders as f (f.id)}
-      <a class="chip" href={href('folder', f.id)} aria-current={folderId === f.id ? 'page' : undefined}><Icon name="folder" size={16} />{f.name}</a>
+      <a
+        class="chip folder-chip"
+        class:coloured={f.colour}
+        style:--fc={colourVar(f.colour)}
+        href={href('folder', f.id)}
+        draggable="false"
+        aria-current={folderId === f.id ? 'page' : undefined}
+        use:longPress={() => folderMenu(f)}><Icon name="folder" size={16} />{f.name}</a
+      >
     {/each}
     <button class="chip add" onclick={newFolder} aria-label={t.home.newFolder}><Icon name="plus" size={18} /></button>
   </div>
 
   <div class="row">
-    {#if folder}
-      <div class="folder-actions">
-        <button class="btn small ghost" onclick={renameFolder}><Icon name="edit" size={18} />{t.common.rename}</button>
-        <button class="btn small ghost" onclick={deleteFolder}><Icon name="trash" size={18} />{t.common.delete}</button>
-      </div>
-    {:else}
-      <h2 class="section-title">{t.home.title}</h2>
+    {#if !folder}
+      <label class="unfiled">
+        <input type="checkbox" bind:checked={filter.unfiledOnly} />
+        {t.home.unfiledOnly}
+      </label>
     {/if}
-    <div class="segmented sort" role="group" aria-label={t.a11y.sort}>
-      <button aria-pressed={sort === 'newest'} onclick={() => (sort = 'newest')}>{t.home.sortNewest}</button>
-      <button aria-pressed={sort === 'name'} onclick={() => (sort = 'name')}>{t.home.sortName}</button>
-      <button aria-pressed={sort === 'custom'} onclick={() => (sort = 'custom')}>{t.home.sortCustom}</button>
-    </div>
+    <select class="sort" bind:value={sort} aria-label={t.a11y.sort}>
+      <option value="newest">{t.home.sortNewest}</option>
+      <option value="name">{t.home.sortName}</option>
+      <option value="custom">{t.home.sortCustom}</option>
+    </select>
   </div>
 
   {#if loaded && visible.length === 0}
     <div class="empty">
       <img src="./icons/logo.png" alt="" width="72" height="72" />
-      <h3>{query ? t.home.emptySearch : t.home.empty}</h3>
-      {#if !query}
+      <h3>{query ? t.home.emptySearch : unfiledOnly && items.length ? t.home.allFiled : t.home.empty}</h3>
+      {#if !query && !(unfiledOnly && items.length)}
         <p class="muted">{t.home.emptyHint}</p>
         <a class="btn" href={href('instructions')}><Icon name="book" size={20} />{t.home.instructions}</a>
       {/if}
@@ -309,7 +352,25 @@
   }
   .folders a {
     text-decoration: none;
+  }
+  .folders a:not([aria-current]) {
     color: inherit;
+  }
+  .folder-chip {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .folders .coloured {
+    border-color: var(--fc);
+    background: color-mix(in srgb, var(--fc) 14%, var(--bg));
+  }
+  .coloured:not([aria-current]) :global(svg) {
+    color: var(--fc);
+  }
+  .folders .coloured[aria-current] {
+    background: var(--fc);
+    color: var(--on-primary);
   }
   .chip.add {
     padding: 0 10px;
@@ -321,20 +382,32 @@
     gap: 8px;
     margin: 12px 0 8px;
   }
-  .section-title {
-    font-size: 1.05rem;
-  }
-  .folder-actions {
+  .unfiled {
     display: flex;
-    gap: 4px;
-    margin-inline-start: -12px;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .unfiled input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--primary);
   }
   .row {
     flex-wrap: wrap;
   }
   .sort {
-    min-width: 230px;
+    min-height: 40px;
     margin-inline-start: auto;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
   }
   .drag-hint {
     margin: 0 4px 8px;
@@ -354,10 +427,6 @@
     border-color: var(--accent);
     box-shadow: var(--shadow);
     cursor: grabbing;
-  }
-  .sort button {
-    min-height: 34px;
-    font-size: 0.88rem;
   }
   .list {
     list-style: none;

@@ -6,7 +6,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 
 **Current version:** 2.1
 
-**Live app:** `https://<your-username>.github.io/<repository>/` (replace with your address)
+**Live app:** https://shubonath.github.io/Memo/
 
 ## Contents
 
@@ -31,7 +31,9 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - Sections keep the order the AI wrote them in. Questions and answer options are reshuffled on every new attempt.
 - Flags, an outline of every section and question, results by section, a review of each question and a history of past scores.
 - A library with folders, search and a recycle bin.
-- Sort by newest, name, or your own order: in **Custom**, press and hold an assessment and drag it (or use Alt + arrow keys). All and each folder keep separate orders.
+- Press and hold a folder to rename, colour or delete it. Backups keep folder colours.
+- **Unfiled only** in All shows the assessments that are not in a folder yet.
+- Sort from a drop-down by newest, name, or your own order: in **Custom**, press and hold an assessment and drag it (or use Alt + arrow keys). All and each folder keep separate orders.
 - Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress or scores. Restoring adds to the library and asks for new names where a name is already in use.
 - View an assessment's text from its outline, edit it, and share or download it as a `.txt` file that can be imported again.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.

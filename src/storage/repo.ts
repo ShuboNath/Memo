@@ -105,15 +105,19 @@ export async function listFolders(profileId: string): Promise<Folder[]> {
   return all.filter((f) => !f.deletedAt).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 }
 
-export async function createFolder(profileId: string, name: string): Promise<Folder> {
+export async function createFolder(profileId: string, name: string, colour = ''): Promise<Folder> {
   const count = await db.folders.where('profileId').equals(profileId).count();
-  const f: Folder = { id: newId(), profileId, name: name.trim() || 'New folder', order: count, createdAt: now(), updatedAt: now(), deletedAt: null };
+  const f: Folder = { id: newId(), profileId, name: name.trim() || 'New folder', colour, order: count, createdAt: now(), updatedAt: now(), deletedAt: null };
   await db.folders.add(f);
   return f;
 }
 
 export async function renameFolder(id: string, name: string): Promise<void> {
   await db.folders.update(id, { name: name.trim() || 'Folder', updatedAt: now() });
+}
+
+export async function setFolderColour(id: string, colour: string): Promise<void> {
+  await db.folders.update(id, { colour, updatedAt: now() });
 }
 
 /** Moves the folder and the assessments inside it to the recycle bin. */
@@ -449,7 +453,7 @@ export async function resetAssessment(assessmentId: string): Promise<void> {
 export interface RestoreSet {
   /** Custom orders, by the ids used in the backup file. */
   order?: { all?: string[]; folders: Record<string, string[]> };
-  folders: { id: string; name: string }[];
+  folders: { id: string; name: string; colour?: string }[];
   assessments: {
     id?: string;
     label: string;
@@ -475,7 +479,7 @@ export async function restoreLibrary(profileId: string, set: RestoreSet): Promis
     for (const [i, f] of set.folders.entries()) {
       const id = newId();
       folderIds.set(f.id, id);
-      await db.folders.add({ id, profileId, name: f.name.trim(), order: order + i, createdAt: now(), updatedAt: now(), deletedAt: null });
+      await db.folders.add({ id, profileId, name: f.name.trim(), colour: f.colour ?? '', order: order + i, createdAt: now(), updatedAt: now(), deletedAt: null });
     }
     for (const [i, a] of set.assessments.entries()) {
       const id = newId();

@@ -71,3 +71,14 @@ describe('backup', () => {
     expect(nameProblem(['New'], 0, ['Old'])).toBeNull();
   });
 });
+
+describe('folder colours in backups', () => {
+  it('keeps a known colour and drops an unknown one', () => {
+    const folders = [
+      { id: 'f1', name: 'Bio', colour: 'green' },
+      { id: 'f2', name: 'Art', colour: 'nonsense' }
+    ];
+    const read = readBackup(writeBackup({ folders, assessments: [] })) as any;
+    expect(read.folders.map((f: any) => f.colour)).toEqual(['green', undefined]);
+  });
+});

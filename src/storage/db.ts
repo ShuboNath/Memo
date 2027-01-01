@@ -31,6 +31,8 @@ export interface Folder {
   id: string;
   profileId: string;
   name: string;
+  /** One of FOLDER_COLOURS; absent or '' means the default look. */
+  colour?: string;
   order: number;
   createdAt: number;
   updatedAt: number;

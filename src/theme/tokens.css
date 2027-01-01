@@ -3,6 +3,12 @@
 
 :root,
 [data-theme='light'] {
+  --folder-red: #b3261e;
+  --folder-orange: #a84800;
+  --folder-green: #1e7a34;
+  --folder-teal: #00747a;
+  --folder-purple: #6b3fb5;
+  --folder-pink: #b0246b;
   --primary: #013ea7;
   --accent: #0c65e0;
   --highlight: #3e8dfd;
@@ -25,6 +31,12 @@
 }
 
 [data-theme='dark'] {
+  --folder-red: #ff8a80;
+  --folder-orange: #ffb066;
+  --folder-green: #7dd68e;
+  --folder-teal: #5fd3d9;
+  --folder-purple: #c3a0ff;
+  --folder-pink: #ff93c6;
   --primary: #5b9bff;
   --accent: #3e8dfd;
   --highlight: #7db2ff;

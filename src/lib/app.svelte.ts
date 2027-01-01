@@ -67,6 +67,12 @@ export function dismissToast(): void {
 
 /* -------------------------------------------------------------- dialogs */
 
+export interface ColourField {
+  label: string;
+  value: string;
+  onpick: (colour: string) => void;
+}
+
 export interface DialogSpec {
   title: string;
   message?: string;
@@ -77,6 +83,8 @@ export interface DialogSpec {
   input?: { label: string; value: string };
   /** When set, the dialog shows a list of choices instead of a text field. */
   choices?: { label: string; value: string }[];
+  /** When set, the dialog also shows a colour drop-down. */
+  colour?: ColourField;
   resolve: (value: string | boolean | null) => void;
 }
 
@@ -88,11 +96,12 @@ export function confirmDialog(o: { title: string; message?: string; confirm: str
   });
 }
 
-export function promptDialog(o: { title: string; message?: string; label: string; value?: string; confirm: string }): Promise<string | null> {
+export function promptDialog(o: { title: string; message?: string; label: string; value?: string; confirm: string; colour?: ColourField }): Promise<string | null> {
   return new Promise((resolve) => {
     dialogs.current = {
       title: o.title,
       message: o.message,
+      colour: o.colour,
       confirm: o.confirm,
       input: { label: o.label, value: o.value ?? '' },
       resolve: (v) => resolve(typeof v === 'string' ? v : null)
@@ -100,12 +109,13 @@ export function promptDialog(o: { title: string; message?: string; label: string
   });
 }
 
-export function chooseDialog(o: { title: string; choices: { label: string; value: string }[] }): Promise<string | null> {
+export function chooseDialog(o: { title: string; choices: { label: string; value: string }[]; colour?: ColourField }): Promise<string | null> {
   return new Promise((resolve) => {
     dialogs.current = {
       title: o.title,
       confirm: '',
       choices: o.choices,
+      colour: o.colour,
       resolve: (v) => resolve(typeof v === 'string' ? v : null)
     };
   });
