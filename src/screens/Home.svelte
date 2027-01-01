@@ -353,7 +353,7 @@
   .folders a {
     text-decoration: none;
   }
-  .folders a:not([aria-current]) {
+  .folders a:not([aria-current]):not(.folder-chip) {
     color: inherit;
   }
   .folder-chip {
@@ -361,14 +361,20 @@
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  /* A solid fill with dark text; the open folder also gets a thick ring. */
-  .folders .coloured {
+  /* Every folder is a solid fill. The default blue takes the app's own text
+     colour for it; the lighter colours take dark text. */
+  .folders .folder-chip {
     border: 3px solid var(--fc);
     background: var(--fc);
+    color: var(--on-primary);
+  }
+  .folders .coloured {
     color: var(--folder-text);
   }
-  .folders .coloured[aria-current] {
+  /* The open folder: a ring with a gap, visible on every colour. */
+  .folders .folder-chip[aria-current] {
     border-color: var(--text);
+    box-shadow: inset 0 0 0 2px var(--bg);
   }
   .chip.add {
     padding: 0 10px;
