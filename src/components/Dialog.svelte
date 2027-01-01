@@ -118,6 +118,18 @@
     box-shadow: var(--shadow);
     border: 1px solid var(--border);
   }
+  /* A dialog can open under a finger that is still holding (folder menu), and
+     the phone would then select its text. Typing fields stay selectable. */
+  .scrim,
+  .dialog {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dialog input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
   h2 {
     font-size: 1.2rem;
     margin-bottom: 6px;

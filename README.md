@@ -34,7 +34,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - Press and hold a folder to rename, colour (six choices) or delete it. Backups keep folder colours.
 - The three dots at the end of the folder bar open a window to drag folders into a new order.
 - **Unfiled only** in All shows the assessments that are not in a folder yet.
-- Sort from a drop-down by newest, name, or your own order: in **Custom**, press and hold an assessment and drag it (or use Alt + arrow keys). All and each folder keep separate orders.
+- Sort from a drop-down by newest, name, or your own order: in **Custom**, tap the edit-order button, drag assessments by the three lines (or use the arrow keys on them), then tap **OK** or **Cancel**. All and each folder keep separate orders.
 - Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress or scores. Restoring adds to the library and asks for new names where a name is already in use.
 - View an assessment's text from its outline, edit it, and share or download it as a `.txt` file that can be imported again.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.
@@ -104,7 +104,8 @@ When a new version is published, users who open the app while online see a "new 
 │  ├─ engine/               Shuffling, scoring and answer normalisation
 │  ├─ storage/              The database (db.ts) and the storage functions (repo.ts)
 │  ├─ lib/                  Router, app state, the open assessment, clipboard and download helpers,
-│  │                        backup file format, custom order, drag and auto-grow
+│  │                        backup file format, custom order, folder colours, drag,
+│  │                        press-and-hold and auto-grow
 │  ├─ screens/              One component per screen
 │  ├─ components/           Shared interface pieces
 │  ├─ help/                 Animated examples for the user manual
@@ -168,11 +169,13 @@ A few rules hold across the data:
 - Records use random UUIDs, `createdAt` and `updatedAt` timestamps, and `deletedAt` for the recycle bin.
 - Every record belongs to a profile through `profileId`. Version 1 creates a single profile automatically.
 
-Custom sort orders are kept in `appMeta`, one list of assessment ids for All and one per folder (`order:<profileId>:<folderId or all>`). `src/lib/order.ts` applies them, and `src/lib/dragSort.ts` handles press-and-hold dragging.
+Custom sort orders are kept in `appMeta`, one list of assessment ids for All and one per folder (`order:<profileId>:<folderId or all>`). `src/lib/order.ts` applies them, and `src/lib/dragSort.ts` handles dragging by a handle, in both the assessment list and the folder window.
+
+Each folder record has an `order` (its place in the folder bar) and an optional `colour`. The colour names are in `src/lib/folderColours.ts` and their shades in `src/theme/tokens.css`. No colour means the default blue. If a colour is ever renamed or removed, map the old name in `folderColours.ts` so saved folders and backups still read.
 
 ### Backup files
 
-`src/lib/backup.ts` defines the backup: JSON inside a `.txt` file, marked `"kind": "memo-backup"` with a `version` number. It holds folders, each assessment's name, folder, text and creation date, and the custom orders. It holds no progress, scores or recycle bin items, and does not record which sort button is selected. Restoring only adds records, in one transaction (`restoreLibrary`), so it either succeeds completely or changes nothing.
+`src/lib/backup.ts` defines the backup: JSON inside a `.txt` file, marked `"kind": "memo-backup"` with a `version` number. It holds folders, each assessment's name, folder, text and creation date, and the custom orders. Folders are listed in their bar order and may carry a `colour`; older backups without one still restore. It holds no progress, scores or recycle bin items, and does not record which sort button is selected. Restoring only adds records, in one transaction (`restoreLibrary`), so it either succeeds completely or changes nothing.
 
 Taps are saved immediately. Typed answers are saved after a 400 ms pause and whenever the app is hidden.
 
@@ -419,7 +422,7 @@ New settings can be added to `ProfileSettings` with a default value in `DEFAULT_
 
 - `tests/unit/parser.test.ts` covers extraction, every question type, problem reporting, normalisation, shuffling and scoring.
 - `tests/unit/storage.test.ts` runs the storage layer against an in-memory IndexedDB: first launch, a full attempt with checks and retries, submit, reset, folders, the recycle bin and rebuilding the parse cache.
-- `tests/unit/backup.test.ts` covers writing and restoring backups, rejected files, name clashes and custom orders.
+- `tests/unit/backup.test.ts` covers writing and restoring backups, rejected files, name clashes, custom orders and folder colours.
 - `tests/unit/order.test.ts` covers custom ordering and moving items.
 - `tests/unit/help.test.ts` checks that every button name and icon in the user manual exists, in every language.
 - `tests/e2e/run.mjs` drives the built app in a phone-sized Chromium window through the welcome screens, every question type, reloading, submitting, reviewing, importing, the recycle bin, offline use and dark mode, and saves screenshots. `tests/e2e/languages.mjs` covers language detection, the picker and right-to-left layout, and `tests/e2e/help.mjs` opens the user manual in English and Arabic and checks that the animated examples play, follow a tapped step, pause, and wait for Play when the phone asks for reduced motion.

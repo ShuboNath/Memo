@@ -36,6 +36,8 @@
   /** Saved custom order of each list, keyed by folder id ('' for All). */
   let orders = $state<Record<string, string[]>>({});
   let dragging = $state<string | null>(null);
+  /** The order being edited, not yet saved; `key` is the list it belongs to. */
+  let draft = $state<{ key: string; ids: string[] } | null>(null);
   let arranging = $state(false);
   let showWelcome = $state(false);
   let installDismissed = $state(true);
@@ -52,7 +54,7 @@
     if (q) list = list.filter((i) => i.assessment.label.toLowerCase().includes(q));
     if (sort === 'custom') {
       const byId = new Map(list.map((i) => [i.assessment.id, i]));
-      return customOrder(list.map((i) => i.assessment), orders[folderId ?? ''] ?? []).map((a) => byId.get(a.id)!);
+      return customOrder(list.map((i) => i.assessment), draft?.key === (folderId ?? '') ? draft.ids : (orders[folderId ?? ''] ?? [])).map((a) => byId.get(a.id)!);
     }
     return list.sort((a, b) =>
       sort === 'name' ? a.assessment.label.localeCompare(b.assessment.label) : b.assessment.createdAt - a.assessment.createdAt
@@ -60,23 +62,33 @@
   });
 
   // A search or filter shows only part of a list, so it cannot be rearranged then.
-  const sortable = $derived(sort === 'custom' && !query.trim() && !unfiledOnly && visible.length > 1);
+  const canArrange = $derived(sort === 'custom' && !query.trim() && !unfiledOnly && visible.length > 1);
+  const editing = $derived(canArrange && draft?.key === (folderId ?? ''));
+
+  // Going elsewhere while editing is the same as Cancel.
+  $effect(() => {
+    if (draft && !editing) draft = null;
+  });
+
+  function startEditing() {
+    draft = { key: folderId ?? '', ids: visible.map((i) => i.assessment.id) };
+  }
 
   function move(id: string, to: number) {
-    orders[folderId ?? ''] = moveId(visible.map((i) => i.assessment.id), id, to);
+    if (draft) draft.ids = moveId(visible.map((i) => i.assessment.id), id, to);
   }
 
-  function saveOrder() {
-    dragging = null;
-    repo.saveCustomOrder(app.profile!.id, folderId, visible.map((i) => i.assessment.id));
+  async function saveOrder() {
+    const ids = visible.map((i) => i.assessment.id);
+    orders[folderId ?? ''] = ids;
+    draft = null;
+    await repo.saveCustomOrder(app.profile!.id, folderId, ids);
   }
 
-  /** Alt + arrow keys move an item, for keyboards. */
   function onkey(e: KeyboardEvent, id: string, index: number) {
-    if (!sortable || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
     e.preventDefault();
     move(id, index + (e.key === 'ArrowUp' ? -1 : 1));
-    saveOrder();
   }
 
   async function load() {
@@ -272,11 +284,16 @@
         {t.home.unfiledOnly}
       </label>
     {/if}
+    <div class="sorting">
+      {#if canArrange && !editing}
+        <button class="edit-order" aria-label={t.home.editOrder} title={t.home.editOrder} onclick={startEditing}><Icon name="reorder" size={20} /></button>
+      {/if}
     <select class="sort" bind:value={sort} aria-label={t.a11y.sort}>
       <option value="newest">{t.home.sortNewest}</option>
       <option value="name">{t.home.sortName}</option>
       <option value="custom">{t.home.sortCustom}</option>
     </select>
+    </div>
   </div>
 
   {#if loaded && visible.length === 0}
@@ -290,9 +307,9 @@
     </div>
   {/if}
 
-  {#if sortable}<p class="muted drag-hint">{t.home.dragHint}</p>{/if}
+  {#if editing}<p class="muted drag-hint">{t.home.dragHint}</p>{/if}
 
-  <ul class="list" class:sortable use:dragSort={{ enabled: sortable, onstart: (id) => (dragging = id), onmove: move, onend: saveOrder }}>
+  <ul class="list" class:editing use:dragSort={{ enabled: editing, handle: '.handle', onstart: (id) => (dragging = id), onmove: move, onend: () => (dragging = null) }}>
     {#each visible as item, index (item.assessment.id)}
       <li
         data-id={item.assessment.id}
@@ -300,21 +317,35 @@
         animate:flip={{ duration: dragging === item.assessment.id ? 0 : duration(220) }}
         out:fly={{ x: -40, duration: duration(180) }}
       >
-        <a class="item" draggable="false" href={href('a', item.assessment.id)} onkeydown={(e) => onkey(e, item.assessment.id, index)}>
+        {#if editing}
+          <button class="handle" aria-label="{t.home.editOrder}: {item.assessment.label}" onkeydown={(e) => onkey(e, item.assessment.id, index)}>
+            <Icon name="handle" size={22} />
+          </button>
+        {/if}
+        <svelte:element this={editing ? 'div' : 'a'} class="item" href={editing ? undefined : href('a', item.assessment.id)}>
           <ProgressRing value={ring(item)} colour={item.answered === null && item.lastScore ? 'var(--correct)' : 'var(--accent)'} />
           <div class="grow">
             <strong class="content-text">{item.assessment.label}</strong>
             <span class="muted small">{t.home.questions(item.assessment.questionCount)}</span>
             <span class="muted small">{meta(item)}</span>
           </div>
-        </a>
-        <button class="icon-btn" aria-label="{t.common.more}: {item.assessment.label}" onclick={() => itemMenu(item)}><Icon name="more" /></button>
+        </svelte:element>
+        {#if !editing}
+          <button class="icon-btn" aria-label="{t.common.more}: {item.assessment.label}" onclick={() => itemMenu(item)}><Icon name="more" /></button>
+        {/if}
       </li>
     {/each}
   </ul>
 </div>
 
-<a class="fab btn primary" href={href('import')}><Icon name="plus" />{t.home.import}</a>
+{#if editing}
+  <div class="confirm-bar">
+    <button class="btn" onclick={() => (draft = null)}>{t.common.cancel}</button>
+    <button class="btn primary" onclick={saveOrder}>{t.common.ok}</button>
+  </div>
+{:else}
+  <a class="fab btn primary" href={href('import')}><Icon name="plus" />{t.home.import}</a>
+{/if}
 
 {#if arranging}
   <FolderOrder {folders} onsave={saveFolderOrder} onclose={() => (arranging = false)} />
@@ -368,6 +399,8 @@
     flex: none;
   }
   .folders {
+    user-select: none;
+    -webkit-user-select: none;
     flex: 1;
     min-width: 0;
     display: flex;
@@ -430,7 +463,6 @@
   }
   .sort {
     min-height: 40px;
-    margin-inline-start: auto;
     padding: 0 10px;
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -446,10 +478,53 @@
   .list {
     position: relative;
   }
-  .sortable li {
+  .list.editing {
+    padding-bottom: 90px;
+  }
+  .handle {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    cursor: grab;
+    touch-action: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+  .sorting {
+    display: flex;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+  .edit-order {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .confirm-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .confirm-bar .btn {
+    flex: 1;
+    max-width: 200px;
   }
   .list li.dragging {
     position: relative;

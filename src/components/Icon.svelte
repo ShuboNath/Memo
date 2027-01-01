@@ -10,6 +10,7 @@
     flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
     more: 'M12 6h.01M12 12h.01M12 18h.01',
     handle: 'M4 7h16M4 12h16M4 17h16',
+    reorder: 'M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4',
     book: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M9 7h6',
     trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
     settings:

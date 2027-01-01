@@ -1,69 +1,51 @@
-// Press and hold an item in a list, then drag it up or down. Works with
-// touch and mouse. The list's children need a `data-id`; the component owns
+// Drag an item of a list up or down by its handle. Works with touch and mouse. The list's children need a `data-id`; the component owns
 // the order and changes it when `onmove` asks.
 
 export interface DragSortOptions {
   enabled: boolean;
-  /** When set, a drag starts at once from this part of an item, without holding. */
-  handle?: string;
+  /** Selector of the part of an item that starts a drag. */
+  handle: string;
   onstart: (id: string) => void;
   onmove: (id: string, toIndex: number) => void;
   onend: () => void;
 }
 
-const HOLD_MS = 400;
-/** Moving further than this before the hold ends means the student is scrolling. */
-const SLOP = 8;
 /** Distance from the top or bottom of the screen where the page scrolls by itself. */
 const EDGE = 90;
 
 export function dragSort(list: HTMLElement, options: DragSortOptions) {
   let opts = options;
-  let timer: ReturnType<typeof setTimeout> | undefined;
   let frame = 0;
   let id: string | null = null;
   let dragging = false;
-  let startX = 0;
-  let startY = 0;
   let y = 0;
   /** Where inside the item it was picked up. */
   let grab = 0;
-  let ignoreClick = false;
 
   const items = () => [...list.querySelectorAll<HTMLElement>(':scope > [data-id]')];
 
   function down(e: PointerEvent) {
-    ignoreClick = false;
     if (!opts.enabled || id || e.button !== 0 || !e.isPrimary) return;
     const target = e.target as Element;
     const item = target.closest<HTMLElement>('[data-id]');
-    // Without a handle, buttons such as "more" keep working.
-    if (!item || (opts.handle ? !target.closest(opts.handle) : target.closest('button'))) return;
+    if (!item || !target.closest(opts.handle)) return;
     id = item.dataset.id!;
-    startX = e.clientX;
-    startY = y = e.clientY;
-    const start = () => {
-      dragging = true;
-      ignoreClick = true;
-      grab = startY - item.getBoundingClientRect().top;
-      navigator.vibrate?.(30);
-      opts.onstart(id!);
-      frame = requestAnimationFrame(step);
-    };
-    if (opts.handle) start();
-    else timer = setTimeout(start, HOLD_MS);
+    dragging = true;
+    y = e.clientY;
+    grab = y - item.getBoundingClientRect().top;
+    navigator.vibrate?.(30);
+    opts.onstart(id);
+    frame = requestAnimationFrame(step);
   }
 
   function move(e: PointerEvent) {
-    if (!id || !e.isPrimary) return;
-    y = e.clientY;
-    if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) > SLOP) end();
+    if (id && e.isPrimary) y = e.clientY;
   }
 
   /** Once per frame while dragging: scroll near the edges, follow the finger, swap places. */
   function step() {
-    // A list with a handle scrolls inside itself; otherwise the page scrolls.
-    if (opts.handle) {
+    // A list that scrolls inside itself does so; otherwise the page scrolls.
+    if (getComputedStyle(list).overflowY !== 'visible') {
       const box = list.getBoundingClientRect();
       if (y < box.top + 30) list.scrollTop -= 6;
       else if (y > box.bottom - 30) list.scrollTop += 6;
@@ -86,7 +68,6 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
   }
 
   function end() {
-    clearTimeout(timer);
     cancelAnimationFrame(frame);
     const wasDragging = dragging;
     for (const el of items()) el.style.transform = '';
@@ -95,21 +76,12 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
     if (wasDragging) opts.onend();
   }
 
-  // The page must not scroll under a drag, and holding a link must not open
-  // the browser's own menu or start its own drag.
+  // The page must not scroll under a drag, and holding must not open a menu.
   const touchmove = (e: TouchEvent) => dragging && e.cancelable && e.preventDefault();
   const menu = (e: Event) => opts.enabled && e.preventDefault();
-  const click = (e: Event) => {
-    if (!ignoreClick) return;
-    e.preventDefault();
-    e.stopPropagation();
-    ignoreClick = false;
-  };
-
   list.addEventListener('pointerdown', down);
   list.addEventListener('contextmenu', menu);
   list.addEventListener('dragstart', menu);
-  list.addEventListener('click', click, true);
   addEventListener('pointermove', move);
   addEventListener('pointerup', end);
   addEventListener('pointercancel', end);
@@ -124,7 +96,6 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
       list.removeEventListener('pointerdown', down);
       list.removeEventListener('contextmenu', menu);
       list.removeEventListener('dragstart', menu);
-      list.removeEventListener('click', click, true);
       removeEventListener('pointermove', move);
       removeEventListener('pointerup', end);
       removeEventListener('pointercancel', end);

@@ -3,18 +3,44 @@
 export function longPress(node: HTMLElement, callback: () => void) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let fired = false;
+  let holding = false;
   let x = 0;
   let y = 0;
   const cancel = () => clearTimeout(timer);
+  // Lifting the finger can count as a tap on whatever has just opened beneath
+  // it, closing it or pressing one of its buttons. Ignore that one tap.
+  const swallow = (e: Event) => {
+    e.preventDefault();
+    e.stopPropagation();
+    unswallow();
+  };
+  const unswallow = () => {
+    removeEventListener('click', swallow, true);
+    removeEventListener('pointerdown', unswallow, true);
+  };
+
   const fire = () => {
     cancel();
     if (fired) return;
     fired = true;
+    if (holding) {
+      addEventListener('click', swallow, true);
+      addEventListener('pointerdown', unswallow, true);
+    }
+    getSelection()?.removeAllRanges(); // in case the phone had started selecting
     callback();
   };
   const down = (e: PointerEvent) => {
     fired = false;
     if (e.button !== 0) return;
+    holding = true;
+    const release = () => {
+      holding = false;
+      removeEventListener('pointerup', release, true);
+      removeEventListener('pointercancel', release, true);
+    };
+    addEventListener('pointerup', release, true);
+    addEventListener('pointercancel', release, true);
     [x, y] = [e.clientX, e.clientY];
     timer = setTimeout(fire, 500);
   };
