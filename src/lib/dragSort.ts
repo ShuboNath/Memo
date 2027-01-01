@@ -4,6 +4,8 @@
 
 export interface DragSortOptions {
   enabled: boolean;
+  /** When set, a drag starts at once from this part of an item, without holding. */
+  handle?: string;
   onstart: (id: string) => void;
   onmove: (id: string, toIndex: number) => void;
   onend: () => void;
@@ -35,18 +37,21 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
     if (!opts.enabled || id || e.button !== 0 || !e.isPrimary) return;
     const target = e.target as Element;
     const item = target.closest<HTMLElement>('[data-id]');
-    if (!item || target.closest('button')) return; // the "more" button keeps working
+    // Without a handle, buttons such as "more" keep working.
+    if (!item || (opts.handle ? !target.closest(opts.handle) : target.closest('button'))) return;
     id = item.dataset.id!;
     startX = e.clientX;
     startY = y = e.clientY;
-    timer = setTimeout(() => {
+    const start = () => {
       dragging = true;
       ignoreClick = true;
       grab = startY - item.getBoundingClientRect().top;
       navigator.vibrate?.(30);
       opts.onstart(id!);
       frame = requestAnimationFrame(step);
-    }, HOLD_MS);
+    };
+    if (opts.handle) start();
+    else timer = setTimeout(start, HOLD_MS);
   }
 
   function move(e: PointerEvent) {
@@ -57,7 +62,12 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
 
   /** Once per frame while dragging: scroll near the edges, follow the finger, swap places. */
   function step() {
-    if (y < EDGE) scrollBy(0, -Math.ceil((EDGE - y) / 6));
+    // A list with a handle scrolls inside itself; otherwise the page scrolls.
+    if (opts.handle) {
+      const box = list.getBoundingClientRect();
+      if (y < box.top + 30) list.scrollTop -= 6;
+      else if (y > box.bottom - 30) list.scrollTop += 6;
+    } else if (y < EDGE) scrollBy(0, -Math.ceil((EDGE - y) / 6));
     else if (y > innerHeight - EDGE) scrollBy(0, Math.ceil((y - innerHeight + EDGE) / 6));
 
     const all = items();
@@ -65,7 +75,7 @@ export function dragSort(list: HTMLElement, options: DragSortOptions) {
     const el = all[i];
     if (!el) return end();
     // offsetTop ignores transforms, so it is the item's resting place.
-    const top = y - grab - list.getBoundingClientRect().top;
+    const top = y - grab - list.getBoundingClientRect().top + list.scrollTop;
     el.style.transform = `translateY(${top - el.offsetTop}px)`;
     const centre = top + el.offsetHeight / 2;
     const prev = all[i - 1];

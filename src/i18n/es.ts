@@ -61,6 +61,7 @@ export const es: Strings = {
     unfiledOnly: 'Solo sin carpeta',
     allFiled: 'Todo está en una carpeta.',
     colour: 'Color',
+    arrangeFolders: 'Ordenar carpetas',
     dragHint: 'Mantén pulsada una evaluación y arrástrala arriba o abajo.',
     empty: 'Todavía no hay evaluaciones',
     emptyHint: 'Consigue las instrucciones, pide a tu IA que cree una evaluación y luego impórtala aquí.',
@@ -407,6 +408,7 @@ export const es: Strings = {
         steps: [
           "Para crear una carpeta, toca {plus} junto a [[home.all]] en la pantalla de inicio, escribe un nombre y toca [[common.save]].",
           'Para cambiar el nombre o el color de una carpeta, o borrarla, mantén pulsado su nombre.',
+          'Para cambiar el orden de las carpetas, toca {more} al final de la barra, arrastra las rayas arriba o abajo y toca [[common.ok]].',
           "Toca los tres puntos {more} junto a un cuestionario para cambiarle el nombre, moverlo a una carpeta o eliminarlo.",
           "Los cuestionarios eliminados van a la papelera {trash}. Ábrela desde arriba en la pantalla de inicio para restaurar un cuestionario o eliminarlo para siempre.",
           "Usa el cuadro de búsqueda {search} para encontrar un cuestionario por su nombre."

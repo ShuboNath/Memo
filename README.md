@@ -32,6 +32,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - Flags, an outline of every section and question, results by section, a review of each question and a history of past scores.
 - A library with folders, search and a recycle bin.
 - Press and hold a folder to rename, colour (six choices) or delete it. Backups keep folder colours.
+- The three dots at the end of the folder bar open a window to drag folders into a new order.
 - **Unfiled only** in All shows the assessments that are not in a folder yet.
 - Sort from a drop-down by newest, name, or your own order: in **Custom**, press and hold an assessment and drag it (or use Alt + arrow keys). All and each folder keep separate orders.
 - Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress or scores. Restoring adds to the library and asks for new names where a name is already in use.

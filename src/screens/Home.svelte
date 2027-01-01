@@ -11,6 +11,7 @@
   import TopBar from '../components/TopBar.svelte';
   import Icon from '../components/Icon.svelte';
   import ProgressRing from '../components/ProgressRing.svelte';
+  import FolderOrder from '../components/FolderOrder.svelte';
   import Welcome from './Welcome.svelte';
   import { dragSort } from '../lib/dragSort';
   import { longPress } from '../lib/longPress';
@@ -35,6 +36,7 @@
   /** Saved custom order of each list, keyed by folder id ('' for All). */
   let orders = $state<Record<string, string[]>>({});
   let dragging = $state<string | null>(null);
+  let arranging = $state(false);
   let showWelcome = $state(false);
   let installDismissed = $state(true);
 
@@ -100,6 +102,12 @@
   async function closeWelcome() {
     showWelcome = false;
     await repo.setMeta('welcomeSeen', true);
+  }
+
+  async function saveFolderOrder(ids: string[]) {
+    arranging = false;
+    await repo.saveFolderOrder(ids);
+    await load();
   }
 
   async function newFolder() {
@@ -236,6 +244,7 @@
     <input class="input" type="search" placeholder={t.home.search} bind:value={query} aria-label={t.home.search} />
   </div>
 
+  <div class="folder-bar">
   <div class="folders" role="toolbar" aria-label={t.a11y.folders}>
     <a class="chip" href="#/" aria-current={!folderId ? 'page' : undefined}>{t.home.all}</a>
     {#each folders as f (f.id)}
@@ -250,6 +259,10 @@
       >
     {/each}
     <button class="chip add" onclick={newFolder} aria-label={t.home.newFolder}><Icon name="plus" size={18} /></button>
+  </div>
+  {#if folders.length > 1}
+    <button class="icon-btn" aria-label={t.home.arrangeFolders} title={t.home.arrangeFolders} onclick={() => (arranging = true)}><Icon name="more" /></button>
+  {/if}
   </div>
 
   <div class="row">
@@ -303,6 +316,10 @@
 
 <a class="fab btn primary" href={href('import')}><Icon name="plus" />{t.home.import}</a>
 
+{#if arranging}
+  <FolderOrder {folders} onsave={saveFolderOrder} onclose={() => (arranging = false)} />
+{/if}
+
 {#if showWelcome}
   <Welcome onclose={closeWelcome} />
 {/if}
@@ -343,7 +360,16 @@
     border-radius: 999px;
     background: var(--surface);
   }
+  .folder-bar {
+    display: flex;
+    align-items: flex-end;
+  }
+  .folder-bar > button {
+    flex: none;
+  }
   .folders {
+    flex: 1;
+    min-width: 0;
     display: flex;
     gap: 8px;
     overflow-x: auto;

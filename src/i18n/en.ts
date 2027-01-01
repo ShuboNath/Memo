@@ -56,6 +56,7 @@ export const en = {
     unfiledOnly: 'Unfiled only',
     allFiled: 'Everything is in a folder.',
     colour: 'Colour',
+    arrangeFolders: 'Arrange folders',
     dragHint: 'Press and hold an assessment, then drag it up or down.',
     empty: 'No assessments yet',
     emptyHint: 'Get the instructions, ask your AI to make an assessment, then import it here.',
@@ -403,6 +404,7 @@ export const en = {
         steps: [
           'To make a folder, tap {plus} next to [[home.all]] on the home screen, type a name and tap [[common.save]].',
           'To rename, colour or delete a folder, press and hold its name.',
+          'To change the order of folders, tap {more} at the end of the folder bar, drag the lines up or down and tap [[common.ok]].',
           'Tap the three dots {more} next to a quiz to rename it, move it to a folder or delete it.',
           'Deleted quizzes go to the recycle bin {trash}. Open it from the top of the home screen to restore a quiz or delete it for good.',
           'Use the search box {search} to find a quiz by its name.'

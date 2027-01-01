@@ -61,6 +61,7 @@ export const it: Strings = {
     unfiledOnly: 'Solo senza cartella',
     allFiled: 'Tutto è in una cartella.',
     colour: 'Colore',
+    arrangeFolders: 'Riordina cartelle',
     dragHint: 'Tieni premuta una verifica, poi trascinala su o giù.',
     empty: 'Ancora nessuna verifica',
     emptyHint: 'Ottieni le istruzioni, chiedi alla tua IA di creare una verifica, poi importala qui.',
@@ -407,6 +408,7 @@ export const it: Strings = {
         steps: [
           "Per creare una cartella, tocca {plus} accanto a [[home.all]] nella schermata iniziale, scrivi un nome e tocca [[common.save]].",
           'Per rinominare, colorare o eliminare una cartella, tieni premuto il suo nome.',
+          'Per cambiare l’ordine delle cartelle, tocca {more} in fondo alla barra, trascina le lineette e tocca [[common.ok]].',
           "Tocca i tre puntini {more} accanto a un quiz per rinominarlo, spostarlo in una cartella o eliminarlo.",
           "I quiz eliminati vanno nel cestino {trash}. Aprilo dall’alto della schermata iniziale per ripristinare un quiz o eliminarlo per sempre.",
           "Usa la casella di ricerca {search} per trovare un quiz dal nome."

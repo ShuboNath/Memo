@@ -106,14 +106,26 @@ export async function listFolders(profileId: string): Promise<Folder[]> {
 }
 
 export async function createFolder(profileId: string, name: string, colour = ''): Promise<Folder> {
-  const count = await db.folders.where('profileId').equals(profileId).count();
-  const f: Folder = { id: newId(), profileId, name: name.trim() || 'New folder', colour, order: count, createdAt: now(), updatedAt: now(), deletedAt: null };
+  const order = await nextFolderOrder(profileId);
+  const f: Folder = { id: newId(), profileId, name: name.trim() || 'New folder', colour, order, createdAt: now(), updatedAt: now(), deletedAt: null };
   await db.folders.add(f);
   return f;
 }
 
 export async function renameFolder(id: string, name: string): Promise<void> {
   await db.folders.update(id, { name: name.trim() || 'Folder', updatedAt: now() });
+}
+
+export async function saveFolderOrder(ids: string[]): Promise<void> {
+  await db.transaction('rw', db.folders, async () => {
+    for (const [order, id] of ids.entries()) await db.folders.update(id, { order, updatedAt: now() });
+  });
+}
+
+/** A place after every folder, including those in the bin. */
+async function nextFolderOrder(profileId: string): Promise<number> {
+  const all = await db.folders.where('profileId').equals(profileId).toArray();
+  return Math.max(-1, ...all.map((f) => f.order)) + 1;
 }
 
 export async function setFolderColour(id: string, colour: string): Promise<void> {
@@ -474,7 +486,7 @@ export async function restoreLibrary(profileId: string, set: RestoreSet): Promis
     const existing = await db.assessments.where('profileId').equals(profileId).filter((a) => !a.deletedAt).toArray();
     const assessmentIds = new Map<string, string>();
     const restored = (ids: string[]) => ids.flatMap((id) => assessmentIds.get(id) ?? []);
-    const order = await db.folders.where('profileId').equals(profileId).count();
+    const order = await nextFolderOrder(profileId);
     const folderIds = new Map<string, string>();
     for (const [i, f] of set.folders.entries()) {
       const id = newId();

@@ -51,6 +51,7 @@ export const zh: Strings = {
     unfiledOnly: '仅未归类',
     allFiled: '所有内容都已归入文件夹。',
     colour: '颜色',
+    arrangeFolders: '排列文件夹',
     dragHint: '长按某个测评，然后上下拖动。',
     empty: '还没有测验',
     emptyHint: '获取说明文件，请你的 AI 生成测验，然后导入到这里。',
@@ -395,6 +396,7 @@ export const zh: Strings = {
         steps: [
           "要新建文件夹，请点主页 [[home.all]] 旁边的 {plus}，输入名称，然后点 [[common.save]]。",
           '要重命名、设置颜色或删除文件夹，请长按其名称。',
+          '要调整文件夹顺序，请点文件夹栏末尾的 {more}，拖动横线，然后点 [[common.ok]]。',
           "点测验旁边的三个点 {more}，可以重命名、移到文件夹或删除。",
           "删除的测验会进入回收站 {trash}。从主页顶部打开回收站，可以恢复测验或永久删除。",
           "用搜索框 {search} 按名称查找测验。"

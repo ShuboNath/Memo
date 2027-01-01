@@ -52,6 +52,7 @@ export const tr: Strings = {
     unfiledOnly: 'Yalnızca klasörsüz',
     allFiled: 'Her şey bir klasörde.',
     colour: 'Renk',
+    arrangeFolders: 'Klasörleri sırala',
     dragHint: 'Bir değerlendirmeyi basılı tutup yukarı veya aşağı sürükleyin.',
     empty: 'Henüz sınav yok',
     emptyHint: 'Talimatları al, yapay zekandan bir sınav hazırlamasını iste ve sonra buraya aktar.',
@@ -397,6 +398,7 @@ export const tr: Strings = {
         steps: [
           "Klasör oluşturmak için ana ekranda [[home.all]] yanındaki {plus} düğmesine dokun, bir ad yaz ve [[common.save]] düğmesine dokun.",
           'Bir klasörü yeniden adlandırmak, renklendirmek veya silmek için adına basılı tutun.',
+          'Klasör sırasını değiştirmek için çubuğun sonundaki {more} simgesine dokunun, çizgileri sürükleyin ve [[common.ok]] düğmesine dokunun.',
           "Bir sınavın adını değiştirmek, onu bir klasöre taşımak ya da silmek için yanındaki üç noktaya {more} dokun.",
           "Silinen sınavlar çöp kutusuna {trash} gider. Bir sınavı geri yüklemek ya da kalıcı olarak silmek için çöp kutusunu ana ekranın üstünden aç.",
           "Bir sınavı adıyla bulmak için arama kutusunu {search} kullan."
