@@ -48,6 +48,8 @@ export const ar: Strings = {
     all: 'الكل',
     recent: 'المفتوحة مؤخرًا',
     recentClear: 'مسح',
+    recentClearTitle: 'مسح المفتوحة مؤخرًا؟',
+    recentClearMsg: 'تُمسح هذه القائمة فقط. تبقى تقييماتك ودرجاتك.',
     recentEmpty: 'لم يُفتح شيء مؤخرًا.',
     allFolders: 'كل المجلدات',
     newFolder: 'مجلد جديد',

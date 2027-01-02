@@ -45,6 +45,8 @@ export const it: Strings = {
     all: 'Tutte',
     recent: 'Aperte di recente',
     recentClear: 'Cancella',
+    recentClearTitle: 'Cancellare le aperte di recente?',
+    recentClearMsg: 'Viene cancellato solo questo elenco. Le verifiche e i punteggi restano.',
     recentEmpty: 'Nessuna apertura recente.',
     allFolders: 'Tutte le cartelle',
     newFolder: 'Nuova cartella',

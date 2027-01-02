@@ -45,6 +45,8 @@ export const fr: Strings = {
     all: 'Toutes',
     recent: 'Ouvertes récemment',
     recentClear: 'Effacer',
+    recentClearTitle: 'Effacer les ouvertures récentes ?',
+    recentClearMsg: 'Seule cette liste est effacée. Vos évaluations et vos scores sont conservés.',
     recentEmpty: 'Rien d’ouvert récemment.',
     allFolders: 'Tous les dossiers',
     newFolder: 'Nouveau dossier',

@@ -1,7 +1,7 @@
 <script lang="ts">
   // The window listing the assessments opened last.
   import { onMount } from 'svelte';
-  import { app } from '../lib/app.svelte';
+  import { app, confirmDialog, dialogs } from '../lib/app.svelte';
   import { href } from '../lib/router.svelte';
   import * as repo from '../storage/repo';
   import { t, lang } from '../i18n/index.svelte';
@@ -17,6 +17,8 @@
   });
 
   async function clear() {
+    const ok = await confirmDialog({ title: t.home.recentClearTitle, message: t.home.recentClearMsg, confirm: t.home.recentClear, danger: true });
+    if (!ok) return;
     await repo.clearRecent(app.profile!.id);
     list = [];
   }
@@ -24,7 +26,8 @@
   const when = (ts: number) => new Date(ts).toLocaleString(lang.code, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && onclose()} />
+<!-- Capture: Escape on the confirmation must not close this window too. -->
+<svelte:window onkeydowncapture={(e) => e.key === 'Escape' && !dialogs.current && onclose()} />
 
 <div class="scrim" onclick={onclose} role="presentation"></div>
 <div class="wrap">

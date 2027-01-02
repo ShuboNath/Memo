@@ -43,6 +43,8 @@ export const bn: Strings = {
     all: 'সব',
     recent: 'সম্প্রতি খোলা',
     recentClear: 'মুছুন',
+    recentClearTitle: 'সম্প্রতি খোলার তালিকা মুছবেন?',
+    recentClearMsg: 'শুধু এই তালিকা মুছবে। আপনার মূল্যায়ন ও স্কোর থেকে যাবে।',
     recentEmpty: 'সম্প্রতি কিছু খোলা হয়নি।',
     allFolders: 'সব ফোল্ডার',
     newFolder: 'নতুন ফোল্ডার',

@@ -41,6 +41,8 @@ export const zh: Strings = {
     all: '全部',
     recent: '最近打开',
     recentClear: '清除',
+    recentClearTitle: '清除最近打开记录？',
+    recentClearMsg: '只清除此列表，测验和成绩会保留。',
     recentEmpty: '最近没有打开任何内容。',
     allFolders: '所有文件夹',
     newFolder: '新建文件夹',

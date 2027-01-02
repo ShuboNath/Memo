@@ -43,6 +43,8 @@ export const hi: Strings = {
     all: 'सभी',
     recent: 'हाल में खोले गए',
     recentClear: 'साफ़ करें',
+    recentClearTitle: 'हाल में खोले गए की सूची साफ़ करें?',
+    recentClearMsg: 'केवल यह सूची साफ़ होगी। आपके मूल्यांकन और अंक सुरक्षित रहेंगे।',
     recentEmpty: 'हाल में कुछ नहीं खोला गया।',
     allFolders: 'सभी फ़ोल्डर',
     newFolder: 'नया फ़ोल्डर',

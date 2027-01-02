@@ -31,7 +31,7 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - Sections keep the order the AI wrote them in. Questions and answer options are reshuffled on every new attempt.
 - Flags, an outline of every section and question, results by section, a review of each question and a history of past scores.
 - A library with folders, search and a recycle bin.
-- The clock button beside the search box lists the ten assessments opened last, with date and time. **Clear** empties the list only.
+- The clock button beside the search box lists the ten assessments opened last, with date and time. **Clear** empties the list only, after a confirmation.
 - Press and hold a folder to rename, colour (six choices) or delete it. Backups keep folder colours.
 - **Unfiled only** in All shows the assessments that are not in a folder yet. It is ticked each time Mémo opens.
 - With more than two folders, the folder bar shows an **All folders** button that opens a window with every folder, where press and hold works too. The three dots at its top right open a window to drag folders into a new order.

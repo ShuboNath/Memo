@@ -45,6 +45,8 @@ export const es: Strings = {
     all: 'Todas',
     recent: 'Abiertas recientemente',
     recentClear: 'Borrar',
+    recentClearTitle: '¿Borrar las abiertas recientemente?',
+    recentClearMsg: 'Solo se borra esta lista. Tus evaluaciones y puntuaciones se conservan.',
     recentEmpty: 'No has abierto nada últimamente.',
     allFolders: 'Todas las carpetas',
     newFolder: 'Nueva carpeta',

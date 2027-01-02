@@ -45,6 +45,8 @@ export const en = {
     all: 'All',
     recent: 'Recently opened',
     recentClear: 'Clear',
+    recentClearTitle: 'Clear recently opened?',
+    recentClearMsg: 'Only this list is cleared. Your assessments and scores are kept.',
     recentEmpty: 'Nothing opened recently.',
     allFolders: 'All folders',
     newFolder: 'New folder',

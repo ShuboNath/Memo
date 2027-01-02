@@ -45,6 +45,8 @@ export const uk: Strings = {
     all: 'Усі',
     recent: 'Нещодавно відкриті',
     recentClear: 'Очистити',
+    recentClearTitle: 'Очистити список нещодавно відкритих?',
+    recentClearMsg: 'Очищується лише цей список. Ваші тести та результати зберігаються.',
     recentEmpty: 'Нещодавно нічого не відкривали.',
     allFolders: 'Усі папки',
     newFolder: 'Нова папка',

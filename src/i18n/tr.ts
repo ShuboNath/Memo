@@ -41,6 +41,8 @@ export const tr: Strings = {
     all: 'Tümü',
     recent: 'Son açılanlar',
     recentClear: 'Temizle',
+    recentClearTitle: 'Son açılanlar temizlensin mi?',
+    recentClearMsg: 'Yalnızca bu liste temizlenir. Değerlendirmeleriniz ve puanlarınız korunur.',
     recentEmpty: 'Son zamanlarda açılan bir şey yok.',
     allFolders: 'Tüm klasörler',
     newFolder: 'Yeni klasör',
