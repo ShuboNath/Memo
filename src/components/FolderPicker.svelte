@@ -2,10 +2,11 @@
   // The window showing every folder at once, side by side and wrapping.
   import { onMount } from 'svelte';
   import FolderChip from './FolderChip.svelte';
+  import Icon from './Icon.svelte';
   import type { Folder } from '../storage/repo';
   import { t } from '../i18n/index.svelte';
 
-  let { folders, currentId, onmenu, onclose }: { folders: Folder[]; currentId: string | null; onmenu: (f: Folder) => void; onclose: () => void } = $props();
+  let { folders, currentId, onmenu, onarrange, onclose }: { folders: Folder[]; currentId: string | null; onmenu: (f: Folder) => void; onarrange: () => void; onclose: () => void } = $props();
 
   let close: HTMLButtonElement;
 
@@ -17,7 +18,10 @@
 <div class="scrim" onclick={onclose} role="presentation"></div>
 <div class="wrap">
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="picker-title">
-    <h2 id="picker-title">{t.home.allFolders}</h2>
+    <div class="head">
+      <h2 id="picker-title">{t.home.allFolders}</h2>
+      <button type="button" class="icon-btn" aria-label={t.home.arrangeFolders} title={t.home.arrangeFolders} onclick={onarrange}><Icon name="more" /></button>
+    </div>
     <div class="grid">
       {#each folders as f (f.id)}
         <FolderChip folder={f} current={f.id === currentId} {onmenu} onopen={onclose} />
@@ -56,8 +60,15 @@
     user-select: none;
     -webkit-user-select: none;
   }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
   h2 {
     font-size: 1.2rem;
+    margin: 0;
   }
   .grid {
     display: flex;

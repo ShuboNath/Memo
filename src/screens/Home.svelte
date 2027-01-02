@@ -125,9 +125,20 @@
   }
 
   async function saveFolderOrder(ids: string[]) {
-    arranging = false;
     await repo.saveFolderOrder(ids);
     await load();
+    closeArrange();
+  }
+
+  // Arranging starts from the All folders window and goes back to it.
+  function arrange() {
+    picking = false;
+    arranging = true;
+  }
+
+  function closeArrange() {
+    arranging = false;
+    picking = true;
   }
 
   async function newFolder() {
@@ -272,7 +283,6 @@
     <button class="recent" aria-label={t.home.recent} title={t.home.recent} aria-haspopup="dialog" onclick={() => (showRecent = true)}><Icon name="history" /></button>
   </div>
 
-  <div class="folder-bar">
   <div class="folders" role="toolbar" aria-label={t.a11y.folders}>
     <a class="chip" href="#/" aria-current={!folderId ? 'page' : undefined}>{t.home.all}</a>
     {#if collapsed}
@@ -283,10 +293,6 @@
       {/each}
     {/if}
     <button class="chip add" onclick={newFolder} aria-label={t.home.newFolder}><Icon name="plus" size={18} /></button>
-  </div>
-  {#if folders.length > 1}
-    <button class="icon-btn" aria-label={t.home.arrangeFolders} title={t.home.arrangeFolders} onclick={() => (arranging = true)}><Icon name="more" /></button>
-  {/if}
   </div>
 
   <div class="row">
@@ -364,11 +370,11 @@
 {/if}
 
 {#if picking}
-  <FolderPicker {folders} currentId={folderId} onmenu={pickerMenu} onclose={() => (picking = false)} />
+  <FolderPicker {folders} currentId={folderId} onmenu={pickerMenu} onarrange={arrange} onclose={() => (picking = false)} />
 {/if}
 
 {#if arranging}
-  <FolderOrder {folders} onsave={saveFolderOrder} onclose={() => (arranging = false)} />
+  <FolderOrder {folders} onsave={saveFolderOrder} onclose={closeArrange} />
 {/if}
 
 {#if showWelcome}
@@ -430,18 +436,9 @@
     border-radius: 999px;
     background: var(--surface);
   }
-  .folder-bar {
-    display: flex;
-    align-items: flex-end;
-  }
-  .folder-bar > button {
-    flex: none;
-  }
   .folders {
     user-select: none;
     -webkit-user-select: none;
-    flex: 1;
-    min-width: 0;
     display: flex;
     gap: 8px;
     overflow-x: auto;

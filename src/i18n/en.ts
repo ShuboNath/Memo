@@ -409,7 +409,7 @@ export const en = {
         steps: [
           'To make a folder, tap {plus} next to [[home.all]] on the home screen, type a name and tap [[common.save]].',
           'To rename, colour or delete a folder, press and hold its name.',
-          'To change the order of folders, tap {more} at the end of the folder bar, drag the lines up or down and tap [[common.ok]].',
+          'When you have more than two folders, change their order like this: tap [[home.allFolders]], tap {more} at the top of the window, drag the lines up or down and tap [[common.ok]].',
           'Tap the three dots {more} next to a quiz to rename it, move it to a folder or delete it.',
           'Deleted quizzes go to the recycle bin {trash}. Open it from the top of the home screen to restore a quiz or delete it for good.',
           'Use the search box {search} to find a quiz by its name.'

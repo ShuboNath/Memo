@@ -413,7 +413,7 @@ export const it: Strings = {
         steps: [
           "Per creare una cartella, tocca {plus} accanto a [[home.all]] nella schermata iniziale, scrivi un nome e tocca [[common.save]].",
           'Per rinominare, colorare o eliminare una cartella, tieni premuto il suo nome.',
-          'Per cambiare l’ordine delle cartelle, tocca {more} in fondo alla barra, trascina le lineette e tocca [[common.ok]].',
+          'Se hai più di due cartelle, cambia il loro ordine così: tocca [[home.allFolders]], tocca {more} in alto nella finestra, trascina le lineette e tocca [[common.ok]].',
           "Tocca i tre puntini {more} accanto a un quiz per rinominarlo, spostarlo in una cartella o eliminarlo.",
           "I quiz eliminati vanno nel cestino {trash}. Aprilo dall’alto della schermata iniziale per ripristinare un quiz o eliminarlo per sempre.",
           "Usa la casella di ricerca {search} per trovare un quiz dal nome."
