@@ -1,7 +1,10 @@
 <script lang="ts" module>
   // Kept while the app is open, so the filter survives a visit to an assessment.
-  // It starts off on each launch, so nothing seems to be missing.
-  const filter = $state({ unfiledOnly: false });
+  // It starts on at each launch, so All opens on what is not in a folder yet.
+  const filter = $state({ unfiledOnly: true });
+
+  /** More folders than this are shown in a window instead of the folder bar. */
+  const MAX_IN_BAR = 2;
 </script>
 
 <script lang="ts">
@@ -12,10 +15,12 @@
   import Icon from '../components/Icon.svelte';
   import ProgressRing from '../components/ProgressRing.svelte';
   import FolderOrder from '../components/FolderOrder.svelte';
+  import FolderChip from '../components/FolderChip.svelte';
+  import FolderPicker from '../components/FolderPicker.svelte';
+  import RecentPanel from '../components/RecentPanel.svelte';
   import Welcome from './Welcome.svelte';
   import { dragSort } from '../lib/dragSort';
-  import { longPress } from '../lib/longPress';
-  import { colourVar, folderColour } from '../lib/folderColours';
+  import { folderColour } from '../lib/folderColours';
   import { customOrder, moveId } from '../lib/order';
   import * as repo from '../storage/repo';
   import type { Folder, LibraryItem } from '../storage/repo';
@@ -39,10 +44,13 @@
   /** The order being edited, not yet saved; `key` is the list it belongs to. */
   let draft = $state<{ key: string; ids: string[] } | null>(null);
   let arranging = $state(false);
+  let picking = $state(false);
+  let showRecent = $state(false);
   let showWelcome = $state(false);
   let installDismissed = $state(true);
 
   const folder = $derived(folders.find((f) => f.id === folderId) ?? null);
+  const collapsed = $derived(folders.length > MAX_IN_BAR);
 
   // The filter belongs to the All view only.
   const unfiledOnly = $derived(!folderId && filter.unfiledOnly);
@@ -158,6 +166,11 @@
     else if (choice === 'delete') await deleteFolder(f);
   }
 
+  function pickerMenu(f: Folder) {
+    picking = false;
+    folderMenu(f);
+  }
+
   async function renameFolder(f: Folder) {
     const name = await promptDialog({ title: t.home.renameFolder, label: t.home.folderName, value: f.name, confirm: t.common.save });
     if (name) {
@@ -251,25 +264,24 @@
     </div>
   {/if}
 
-  <div class="search">
-    <Icon name="search" size={20} />
-    <input class="input" type="search" placeholder={t.home.search} bind:value={query} aria-label={t.home.search} />
+  <div class="search-bar">
+    <div class="search">
+      <Icon name="search" size={20} />
+      <input class="input" type="search" placeholder={t.home.search} bind:value={query} aria-label={t.home.search} />
+    </div>
+    <button class="recent" aria-label={t.home.recent} title={t.home.recent} aria-haspopup="dialog" onclick={() => (showRecent = true)}><Icon name="history" /></button>
   </div>
 
   <div class="folder-bar">
   <div class="folders" role="toolbar" aria-label={t.a11y.folders}>
     <a class="chip" href="#/" aria-current={!folderId ? 'page' : undefined}>{t.home.all}</a>
-    {#each folders as f (f.id)}
-      <a
-        class="chip folder-chip"
-        class:coloured={folderColour(f.colour)}
-        style:--fc={colourVar(f.colour)}
-        href={href('folder', f.id)}
-        draggable="false"
-        aria-current={folderId === f.id ? 'page' : undefined}
-        use:longPress={() => folderMenu(f)}><Icon name="folder" size={16} />{f.name}</a
-      >
-    {/each}
+    {#if collapsed}
+      <button class="chip" aria-current={folder ? 'true' : undefined} aria-haspopup="dialog" onclick={() => (picking = true)}><Icon name="folder" size={16} />{t.home.allFolders}</button>
+    {:else}
+      {#each folders as f (f.id)}
+        <FolderChip folder={f} current={folderId === f.id} onmenu={folderMenu} />
+      {/each}
+    {/if}
     <button class="chip add" onclick={newFolder} aria-label={t.home.newFolder}><Icon name="plus" size={18} /></button>
   </div>
   {#if folders.length > 1}
@@ -347,6 +359,14 @@
   <a class="fab btn primary" href={href('import')}><Icon name="plus" />{t.home.import}</a>
 {/if}
 
+{#if showRecent}
+  <RecentPanel onclose={() => (showRecent = false)} />
+{/if}
+
+{#if picking}
+  <FolderPicker {folders} currentId={folderId} onmenu={pickerMenu} onclose={() => (picking = false)} />
+{/if}
+
 {#if arranging}
   <FolderOrder {folders} onsave={saveFolderOrder} onclose={() => (arranging = false)} />
 {/if}
@@ -376,9 +396,27 @@
     display: flex;
     flex-direction: column;
   }
-  .search {
-    position: relative;
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 14px;
+  }
+  .recent {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+    position: relative;
     color: var(--text-2);
   }
   .search :global(svg) {
@@ -387,6 +425,7 @@
     top: 14px;
   }
   .search input {
+    width: 100%;
     padding-inline-start: 44px;
     border-radius: 999px;
     background: var(--surface);
@@ -412,28 +451,8 @@
   .folders a {
     text-decoration: none;
   }
-  .folders a:not([aria-current]):not(.folder-chip) {
+  .folders > a:not([aria-current]) {
     color: inherit;
-  }
-  .folder-chip {
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-  /* Every folder is a solid fill. The default blue takes the app's own text
-     colour for it; the lighter colours take dark text. */
-  .folders .folder-chip {
-    border: 3px solid var(--fc);
-    background: var(--fc);
-    color: var(--on-primary);
-  }
-  .folders .coloured {
-    color: var(--folder-text);
-  }
-  /* The open folder: a ring with a gap, visible on every colour. */
-  .folders .folder-chip[aria-current] {
-    border-color: var(--text);
-    box-shadow: inset 0 0 0 2px var(--bg);
   }
   .chip.add {
     padding: 0 10px;

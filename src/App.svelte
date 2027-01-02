@@ -1,6 +1,7 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
   import { app } from './lib/app.svelte';
+  import { recordOpened } from './storage/repo';
   import { route } from './lib/router.svelte';
   import { updates, applyUpdate } from './pwa/update.svelte';
   import { duration } from './theme/theme';
@@ -22,6 +23,13 @@
   // Screens that show one assessment share the key "a/<id>" so moving between
   // its outline and questions does not re-create the whole screen.
   const p = $derived(route.path);
+
+  // Remember each visit to an assessment, for the Recent list. Moving between
+  // its own screens does not count as opening it again.
+  const openId = $derived(p[0] === 'a' ? p[1] : null);
+  $effect(() => {
+    if (app.ready && openId) recordOpened(app.profile!.id, openId);
+  });
   const screen = $derived.by(() => {
     switch (p[0]) {
       case undefined:

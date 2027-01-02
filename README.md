@@ -31,11 +31,13 @@ Everything runs on the device. Mémo has no server, no accounts and no analytics
 - Sections keep the order the AI wrote them in. Questions and answer options are reshuffled on every new attempt.
 - Flags, an outline of every section and question, results by section, a review of each question and a history of past scores.
 - A library with folders, search and a recycle bin.
+- The clock button beside the search box lists the ten assessments opened last, with date and time. **Clear** empties the list only.
 - Press and hold a folder to rename, colour (six choices) or delete it. Backups keep folder colours.
 - The three dots at the end of the folder bar open a window to drag folders into a new order.
-- **Unfiled only** in All shows the assessments that are not in a folder yet.
+- **Unfiled only** in All shows the assessments that are not in a folder yet. It is ticked each time Mémo opens.
+- With more than two folders, the folder bar shows an **All folders** button that opens a window with every folder, where press and hold works too.
 - Sort from a drop-down by newest, name, or your own order: in **Custom**, tap the edit-order button, drag assessments by the three lines (or use the arrow keys on them), then tap **OK** or **Cancel**. All and each folder keep separate orders.
-- Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress or scores. Restoring adds to the library and asks for new names where a name is already in use.
+- Backup and restore (Settings > Storage): every folder and assessment in one `.txt` file, with your custom orders, without progress, scores or the recently opened list. Restoring adds to the library and asks for new names where a name is already in use.
 - View an assessment's text from its outline, edit it, and share or download it as a `.txt` file that can be imported again.
 - Import by pasting, uploading a file or sharing text to Mémo from another Android app. Chat text around the assessment is ignored, and problems are reported with a message the student can send back to the AI.
 - Ten interface languages: English, Spanish, French, Italian, Turkish, Ukrainian, Arabic (right to left), Hindi, Bengali and Simplified Chinese. Mémo starts in the phone's language when it is supported, and the globe button on the home screen switches at any time. The AI is asked to write assessments in the chosen language.
@@ -113,7 +115,7 @@ When a new version is published, users who open the app while online see a "new 
 │  ├─ i18n/                 All text shown on screen
 │  └─ pwa/                  Install prompt and update handling
 └─ tests/
-   ├─ unit/                 Parser, grading, storage, backup and ordering tests
+   ├─ unit/                 Parser, grading, storage, backup, ordering and recently opened tests
    ├─ fixtures/             Sample assessment texts used by the tests
    └─ e2e/                  A scripted walkthrough of the whole app
 ```
@@ -171,11 +173,13 @@ A few rules hold across the data:
 
 Custom sort orders are kept in `appMeta`, one list of assessment ids for All and one per folder (`order:<profileId>:<folderId or all>`). `src/lib/order.ts` applies them, and `src/lib/dragSort.ts` handles dragging by a handle, in both the assessment list and the folder window.
 
+The recently opened list is also kept in `appMeta` (`recent:<profileId>`), as assessment ids with the time each was last opened. `src/App.svelte` records a visit, and `repo.ts` keeps 30 entries and shows the newest 10 that are not deleted. Clearing it changes nothing else.
+
 Each folder record has an `order` (its place in the folder bar) and an optional `colour`. The colour names are in `src/lib/folderColours.ts` and their shades in `src/theme/tokens.css`. No colour means the default blue. If a colour is ever renamed or removed, map the old name in `folderColours.ts` so saved folders and backups still read.
 
 ### Backup files
 
-`src/lib/backup.ts` defines the backup: JSON inside a `.txt` file, marked `"kind": "memo-backup"` with a `version` number. It holds folders, each assessment's name, folder, text and creation date, and the custom orders. Folders are listed in their bar order and may carry a `colour`; older backups without one still restore. It holds no progress, scores or recycle bin items, and does not record which sort button is selected. Restoring only adds records, in one transaction (`restoreLibrary`), so it either succeeds completely or changes nothing.
+`src/lib/backup.ts` defines the backup: JSON inside a `.txt` file, marked `"kind": "memo-backup"` with a `version` number. It holds folders, each assessment's name, folder, text and creation date, and the custom orders. Folders are listed in their bar order and may carry a `colour`; older backups without one still restore. It holds no progress, scores, recycle bin items or recently opened list, and does not record which sort button is selected. Restoring only adds records, in one transaction (`restoreLibrary`), so it either succeeds completely or changes nothing.
 
 Taps are saved immediately. Typed answers are saved after a 400 ms pause and whenever the app is hidden.
 

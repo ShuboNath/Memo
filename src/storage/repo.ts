@@ -46,6 +46,42 @@ export const getCustomOrder = (profileId: string, folderId: string | null) =>
 export const saveCustomOrder = (profileId: string, folderId: string | null, ids: string[]) =>
   setMeta(orderKey(profileId, folderId), ids);
 
+/* ------------------------------------------------------- recently opened */
+
+export interface Recent {
+  assessment: Assessment;
+  openedAt: number;
+}
+
+type Opened = { id: string; at: number };
+
+const recentKey = (profileId: string) => `recent:${profileId}`;
+const RECENT_SHOWN = 10;
+/** More are kept than shown, so the list stays full when some are in the bin. */
+const RECENT_KEPT = 30;
+
+export async function recordOpened(profileId: string, id: string): Promise<void> {
+  await db.transaction('rw', db.appMeta, async () => {
+    const list = await getMeta<Opened[]>(recentKey(profileId), []);
+    await setMeta(recentKey(profileId), [{ id, at: now() }, ...list.filter((o) => o.id !== id)].slice(0, RECENT_KEPT));
+  });
+}
+
+/** Newest first, without assessments that are deleted or in the bin. */
+export async function listRecent(profileId: string): Promise<Recent[]> {
+  const list = await getMeta<Opened[]>(recentKey(profileId), []);
+  const found = await db.assessments.bulkGet(list.map((o) => o.id));
+  return list
+    .flatMap((o, i) => {
+      const a = found[i];
+      return a && !a.deletedAt ? [{ assessment: a, openedAt: o.at }] : [];
+    })
+    .slice(0, RECENT_SHOWN);
+}
+
+/** Forgets the list only. Assessments, progress and scores are not touched. */
+export const clearRecent = (profileId: string) => setMeta(recentKey(profileId), []);
+
 /* -------------------------------------------------------------- profiles */
 
 const PROFILE_COLOURS = ['#0C65E0', '#1E8E3E', '#C2410C', '#7C3AED', '#DB2777', '#0F766E'];
